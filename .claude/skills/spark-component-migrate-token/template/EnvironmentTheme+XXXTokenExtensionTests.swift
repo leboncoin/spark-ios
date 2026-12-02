@@ -1,5 +1,5 @@
 //
-//  EnvironmentTheme+XXXTokenTests.swift
+//  EnvironmentTheme+XXXTokenExtensionTests.swift
 //  SparkComponentXXXTests
 //
 //  Created by {Firstname Lastname} on DD/MM/YYYY.
@@ -15,7 +15,7 @@ import Foundation
 
 // MARK: - Tests
 
-struct EnvironmentThemeXXXTokenTests {
+struct EnvironmentThemeXXXTokenExtensionTests {
 
     // MARK: - Properties
 

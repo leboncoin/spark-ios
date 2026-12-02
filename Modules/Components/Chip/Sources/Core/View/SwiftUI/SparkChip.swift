@@ -46,7 +46,7 @@ import SparkTheming
 /// - **chipVariant** : ``sparkChipVariant(_:)`` (View extension)
 /// - **chipSize** : ``sparkChipSize(_:)`` (View extension)
 /// - **isSelected** : ``sparkIsSelected(_:)`` (View extension)
-/// - **isEnabled** : ``sparkChipAlignment(_:)`` (View extension)
+/// - **isEnabled** : ``disabled(_:)`` (View extension)
 ///
 /// *Note* : If theses values are not set, default values will be applied.
 ///
@@ -132,8 +132,8 @@ public struct SparkChip<Label, ExtraContent>: View where Label: View, ExtraConte
     // MARK: - Properties
 
     private let icon: Image?
-    private let label: () -> Label
-    private let extraContent: () -> ExtraContent
+    private let label: Label
+    private let extraContent: ExtraContent
     private var action: (() -> Void)?
 
     @Environment(\.theme) private var theme
@@ -201,8 +201,8 @@ public struct SparkChip<Label, ExtraContent>: View where Label: View, ExtraConte
     ) {
         self.action = action
         self.icon = icon
-        self.label = label
-        self.extraContent = extraContent
+        self.label = label()
+        self.extraContent = extraContent()
     }
 
     // MARK: - View
@@ -228,7 +228,7 @@ public struct SparkChip<Label, ExtraContent>: View where Label: View, ExtraConte
             content2: {
                 self.icon?
                     .resizable()
-                    .aspectRatio(contentMode: .fit)
+                    .scaledToFit()
                     .accessibilityIdentifier(ChipAccessibilityIdentifier.icon)
                     .sparkFrame(
                         size: self.theme.size.icon,
@@ -249,7 +249,7 @@ public struct SparkChip<Label, ExtraContent>: View where Label: View, ExtraConte
             // Only two can be displayed, the extra content
             // can't automatically parsed to be an image or a text.
             self.icon
-            self.label()
+            self.label
         }
         .accessibilityAddTraits(.isSelected, condition: self.isSelected)
         .accessibilityElement(children: .combine)
@@ -259,13 +259,13 @@ public struct SparkChip<Label, ExtraContent>: View where Label: View, ExtraConte
 
     @ViewBuilder
     private func labelContent() -> some View {
-        if !(self.label() is EmptyView && self.extraContent() is EmptyView) {
+        if !(self.label is EmptyView && self.extraContent is EmptyView) {
             SparkHStack(spacing: self.theme.layout.extraContentSpacing) {
-                self.label()
+                self.label
                     .chipContent(isPressed: self.isPressed)
                     .font(self.theme.typography.title)
 
-                self.extraContent()
+                self.extraContent
                     .chipExtraContent(isPressed: self.isPressed)
             }
         } else {

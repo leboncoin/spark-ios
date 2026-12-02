@@ -1,5 +1,5 @@
 //
-//  EnvironmentTheme+XXXToken.swift
+//  EnvironmentTheme+XXXTokenExtension.swift
 //  SparkComponentXXX
 //
 //  Created by {Firstname Lastname} on DD/MM/YYYY.

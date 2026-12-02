@@ -13,7 +13,7 @@ import Testing
 
 // MARK: - Tests
 
-struct ComponentTokenChipTests {
+struct ComponentTokenChipExtensionTests {
 
     // MARK: - Properties
 

@@ -1,5 +1,5 @@
 //
-//  ComponentToken+XXX.swift
+//  ComponentToken+XXXExtension.swift
 //  SparkComponentXXX
 //
 //  Created by {Firstname Lastname} on DD/MM/YYYY.

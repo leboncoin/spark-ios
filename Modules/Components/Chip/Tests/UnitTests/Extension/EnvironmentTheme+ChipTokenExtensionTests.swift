@@ -15,7 +15,7 @@ import Foundation
 
 // MARK: - Tests
 
-struct EnvironmentThemeChipTokenTests {
+struct EnvironmentThemeChipTokenExtensionTests {
 
     // MARK: - Properties
 

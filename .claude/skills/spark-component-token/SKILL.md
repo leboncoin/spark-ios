@@ -28,7 +28,7 @@ Use the files in the **template** folder as reference to manage the *token* and 
 
 > The template uses `Border`, `Size`, `Typography` and `Animation` purely as illustrations of recurring *patterns* (see Rules below). A real component's token categories are whatever it actually needs — e.g. `Colors`, `Opacity`, `Layout`, `Spacing`, `Icon`, `Animation`, ... Determine the category names and count from the component's design/usage, not from the template names.
 
-> The token is exposed publicly through `theme.component.xxx` (`ComponentToken+XXX.swift`) and consumed by the SwiftUI views through `EnvironmentTheme+XXXToken.swift`. Theses two files are managed by the skill **spark-component-migrate-token**.
+> The token is exposed publicly through `theme.component.xxx` (`ComponentToken+XXXExtension.swift`) and consumed by the SwiftUI views through `EnvironmentTheme+XXXTokenExtension.swift`. Theses two files are managed by the skill **spark-component-migrate-token**.
 
 ## Rules
 

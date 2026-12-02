@@ -22,6 +22,6 @@ struct ChipTokenAnimationTests {
         let token = ChipToken.Animation()
 
         // THEN
-        #expect(token.pressedDuration == 0.1)
+        #expect(token.pressedDuration == 0.15)
     }
 }

@@ -29,8 +29,8 @@ See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the detailed architecture
     - Enum: the enums used to configure the component.
     - Environment: the `EnvironmentValues` used by the SwiftUI component (not by UIKit).
     - Extension:
-      - Token: `ComponentToken+XXXExtension` (public `theme.component.xxx`) and `EnvironmentTheme+XXXTokenExtension` (internal shortcuts `self.theme.colors`, ...).
-      - Others (`Enum`, `Foundation`, `SwiftUI`, ...): internal extensions holding the non-styling rules (formatting, validation, ...).
+      - Root: `ComponentToken+XXXExtension` (public `theme.component.xxx`) and `EnvironmentTheme+XXXTokenExtension` (internal shortcuts `self.theme.colors`, ...).
+      - Subfolders (`Enum`, `Foundation`, `SwiftUI`, ...): internal extensions holding the non-styling rules (formatting, validation, ...).
     - Token: the token values (colors, spacings, sizes, ...) consumed by the views, grouped by category and derived from the theme. State-dependent values are public methods.
     - View: the SwiftUI views (`SparkXXX`), and the UIKit views (`SparkUIXXX`) for legacy components.
     - ViewModifier: private view modifiers reading the tokens from `@Environment(\.theme)`, with an internal `View` extension.
@@ -47,7 +47,7 @@ See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the detailed architecture
 
 - **New component (SwiftUI only)**:
   1. Enum
-  2. Token (+ `ComponentToken+XXX`, `EnvironmentTheme+XXXToken`)
+  2. Token (+ `ComponentToken+XXXExtension`, `EnvironmentTheme+XXXTokenExtension`)
   3. Environment
   4. ViewModifier
   5. View

@@ -1,5 +1,5 @@
 //
-//  ComponentToken+XXXTests.swift
+//  ComponentToken+XXXExtensionTests.swift
 //  SparkComponentXXXTests
 //
 //  Created by {Firstname Lastname} on DD/MM/YYYY.
@@ -14,7 +14,7 @@ import Foundation
 
 // MARK: - Tests
 
-struct ComponentTokenXXXTests {
+struct ComponentTokenXXXExtensionTests {
 
     // MARK: - Properties
 

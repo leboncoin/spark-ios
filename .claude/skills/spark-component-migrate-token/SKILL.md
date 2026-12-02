@@ -14,9 +14,9 @@ Target architecture:
 
 ```
 Theme
- └─ theme.component.xxx            -> ComponentToken+XXX.swift          (public)
+ └─ theme.component.xxx            -> ComponentToken+XXXExtension.swift          (public)
      └─ XXXToken (+ categories)    -> Token/XXXToken(+Category).swift   (public, skill spark-component-token)
-         └─ EnvironmentTheme.xxx   -> EnvironmentTheme+XXXToken.swift   (internal shortcuts)
+         └─ EnvironmentTheme.xxx   -> EnvironmentTheme+XXXTokenExtension.swift   (internal shortcuts)
              └─ ViewModifiers      -> ViewModifier/XXXYyyViewModifier.swift (private struct + internal View extension)
                  └─ SparkXXX (SwiftUI view, no ViewModel)
 ```
@@ -52,12 +52,12 @@ Use the skill **spark-component-token** to create `Sources/Core/Token/XXXToken.s
 
 ## Step 2 — ComponentToken extension
 
-`Sources/Core/Extension/Token/ComponentToken+XXX.swift` — see `template/ComponentToken+XXX.swift`.
+`Sources/Core/Extension/ComponentToken+XXXExtension.swift` — see `template/ComponentToken+XXXExtension.swift`.
 Exposes the token publicly through `theme.component.xxx` (`ComponentToken` is defined in `Modules/Theming/Sources/Core/Component/ComponentToken.swift`).
 
 ## Step 3 — EnvironmentTheme extension
 
-`Sources/Core/Extension/Token/EnvironmentTheme+XXXToken.swift` — see `template/EnvironmentTheme+XXXToken.swift`.
+`Sources/Core/Extension/EnvironmentTheme+XXXTokenExtension.swift` — see `template/EnvironmentTheme+XXXTokenExtension.swift`.
 - **internal** extension (not public) with a private `token` property and one internal property per token category.
 - Allows the views to write `self.theme.colors.xxx` with `@Environment(\.theme) private var theme`.
 
@@ -89,8 +89,8 @@ Only for what was flagged *SwiftUI only* in Step 0:
 - **Swift Testing** for all new tests (see `template/*Tests.swift`):
   - Every `@Test` must have a description, written as the function name in a sentence (e.g. `@Test("Radius should return radius full")`, `@Test("Value should return expected scale", arguments: [...])`). Never use a bare `@Test`.
   - `Tests/UnitTests/Token/XXXToken(+Category)Tests.swift` (skill **spark-component-token**).
-  - `Tests/UnitTests/Extension/ComponentToken+XXXTests.swift`.
-  - `Tests/UnitTests/Extension/EnvironmentTheme+XXXTokenTests.swift`.
+  - `Tests/UnitTests/Extension/ComponentToken+XXXExtensionTests.swift`.
+  - `Tests/UnitTests/Extension/EnvironmentTheme+XXXTokenExtensionTests.swift`.
   - Tests for every new internal extension (`String+XXXExtensionTests.swift`, ...), covering all the cases of the removed use case tests.
 - Update the snapshot tests if they used the ViewModel (skill **spark-component-snapshots-testing**), then re-record and update the DocC images if the rendering changed.
 
@@ -103,8 +103,8 @@ Only for what was flagged *SwiftUI only* in Step 0:
 
 - [ ] Step 0 analysis presented (created / removed / kept for UIKit)
 - [ ] Tokens (spark-component-token)
-- [ ] ComponentToken+XXX
-- [ ] EnvironmentTheme+XXXToken
+- [ ] ComponentToken+XXXExtension
+- [ ] EnvironmentTheme+XXXTokenExtension
 - [ ] View modifiers
 - [ ] SwiftUI views migrated, UIKit untouched
 - [ ] SwiftUI-only UseCases/Models/ViewModels removed (UIKit ones kept)
