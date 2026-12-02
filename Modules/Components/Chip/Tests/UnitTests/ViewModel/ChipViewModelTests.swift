@@ -252,7 +252,7 @@ struct ChipViewModelTests {
         viewModel.setup(stub: stub)
         stub.resetMockedData()
 
-        let givenIntent = ChipIntent.danger
+        let givenIntent = ChipIntent.support
 
         // WHEN
         viewModel.intent = givenIntent
@@ -499,7 +499,7 @@ struct ChipViewModelTests {
         // WHEN
         viewModel.theme = ThemeGeneratedMock.mocked()
         viewModel.alignment = .trailingIcon
-        viewModel.intent = .danger
+        viewModel.intent = .support
         viewModel.variant = .dashed
         viewModel.size = .medium
         viewModel.isSelected = !stub.givenIsSelected
@@ -587,7 +587,8 @@ private final class Stub: ChipViewModelStub {
     let expectedColors = ChipColors(
         background: ColorTokenGeneratedMock.blue(),
         border: ColorTokenGeneratedMock.green(),
-        content: ColorTokenGeneratedMock.orange()
+        content: ColorTokenGeneratedMock.orange(),
+        extraContent: ColorTokenGeneratedMock.purple()
     )
     let expectedBorder = ChipBorder(width: 1, radius: 2, dash: 3)
     let expectedDim: CGFloat = 0.5

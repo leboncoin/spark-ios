@@ -21,6 +21,8 @@ import SparkTheming
 /// - **Typography** (``ChipToken/Typography``): font token of the title
 /// - **Size constants** (``ChipToken/Size``): heights and icon size
 /// - **Alignment** (``ChipToken/Alignment``): order of the icon and the title
+/// - **Scale effect** (``ChipToken/ScaleEffect``): scale when the chip is pressed
+/// - **Animation** (``ChipToken/Animation``): duration of the pressed animation
 ///
 /// > Tip: The token is available from the theme with `theme.component.chip`.
 /// > If you only need specific tokens, use the individual categories directly.
@@ -62,13 +64,13 @@ import SparkTheming
 ///         }
 ///         .sparkPadding(.horizontal, token.layout.horizontalPadding)
 ///         .sparkFrame(height: token.size.height(for: size))
-///         .foregroundStyle(colors.content(intent: .main, variant: variant, isSelected: false, isPressed: false).color)
-///         .background(colors.background(intent: .main, variant: variant, isSelected: false, isPressed: false).color)
+///         .foregroundStyle(colors.content(intent: .support, variant: variant, isSelected: false, isPressed: false).color)
+///         .background(colors.background(intent: .support, variant: variant, isSelected: false, isPressed: false).color)
 ///         .sparkBorder(
 ///             width: token.border.width,
 ///             radius: token.border.radius,
 ///             dash: token.border.dash(variant: variant),
-///             colorToken: colors.border(intent: .main, variant: variant, isSelected: false, isPressed: false)
+///             colorToken: colors.border(intent: .support, variant: variant, isSelected: false, isPressed: false)
 ///         )
 ///         .opacity(token.opacity.value(isEnabled: isEnabled))
 ///     }
@@ -133,6 +135,12 @@ public struct ChipToken: Equatable {
 
     /// The alignment properties (theme-independent).
     public let alignment = Alignment()
+
+    /// The scale effect properties (theme-independent).
+    public let scaleEffect = ScaleEffect()
+
+    /// The animation properties (theme-independent).
+    public let animation = Animation()
 
     // MARK: - Initialization
 

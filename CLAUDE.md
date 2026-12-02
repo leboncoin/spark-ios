@@ -29,7 +29,7 @@ See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the detailed architecture
     - Enum: the enums used to configure the component.
     - Environment: the `EnvironmentValues` used by the SwiftUI component (not by UIKit).
     - Extension:
-      - Token: `ComponentToken+XXX` (public `theme.component.xxx`) and `EnvironmentTheme+XXXToken` (internal shortcuts `self.theme.colors`, ...).
+      - Token: `ComponentToken+XXXExtension` (public `theme.component.xxx`) and `EnvironmentTheme+XXXTokenExtension` (internal shortcuts `self.theme.colors`, ...).
       - Others (`Enum`, `Foundation`, `SwiftUI`, ...): internal extensions holding the non-styling rules (formatting, validation, ...).
     - Token: the token values (colors, spacings, sizes, ...) consumed by the views, grouped by category and derived from the theme. State-dependent values are public methods.
     - View: the SwiftUI views (`SparkXXX`), and the UIKit views (`SparkUIXXX`) for legacy components.
@@ -90,6 +90,7 @@ Always use the matching skill (`.claude/skills`):
 # Best practices
 
 - Add unit tests if not present.
+- Every extension file must end with the *Extension* suffix: `Type+NameExtension.swift` (e.g. `ComponentToken+ChipExtension.swift`, `EnvironmentTheme+ChipTokenExtension.swift`, `String+InputOTPExtension.swift`). Its test file is `Type+NameExtensionTests.swift`.
 - Add Marks to separate the code:
   - `// MARK: - Properties`
   - `// MARK: - Public Properties`

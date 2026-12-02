@@ -13,6 +13,7 @@ import Testing
 
 // MARK: - Tests
 
+// swiftlint:disable type_body_length
 struct ChipTokenColorsTintedTests {
 
     // MARK: - Properties
@@ -25,112 +26,127 @@ struct ChipTokenColorsTintedTests {
 
     // MARK: - Tests
 
-    @Test("Colors with accent intent should return expected colors")
+    @Test("Colors with deprecated accent intent should return support colors")
     func colorsWithAccentIntentShouldReturnExpectedColors() {
         self.expectColors(
             intent: .accent,
             default: .init(
-                background: self.theme.colors.accent.accentContainer,
-                border: self.theme.colors.accent.accentContainer,
-                content: self.theme.colors.accent.onAccentContainer
+                background: ColorTokenDefault.clear,
+                border: self.theme.colors.base.outline,
+                content: self.theme.colors.support.onSupportContainer,
+                extraContent: self.theme.colors.feedback.neutral
             ),
             selected: .init(
-                background: self.theme.colors.accent.accent,
-                border: self.theme.colors.accent.accent,
-                content: self.theme.colors.accent.onAccent
+                background: self.theme.colors.support.support,
+                border: ColorTokenDefault.clear,
+                content: self.theme.colors.support.onSupport,
+                extraContent: self.theme.colors.support.onSupport
             ),
             pressed: .init(
-                background: self.theme.colors.states.accentContainerPressed,
-                border: self.theme.colors.states.accentContainerPressed,
-                content: self.theme.colors.accent.onAccentContainer
+                background: self.theme.colors.support.support.opacity(self.theme.dims.dim5),
+                border: self.theme.colors.base.outline,
+                content: self.theme.colors.support.onSupportContainer,
+                extraContent: self.theme.colors.feedback.neutral
             )
         )
     }
 
-    @Test("Colors with alert intent should return expected colors")
+    @Test("Colors with deprecated alert intent should return support colors")
     func colorsWithAlertIntentShouldReturnExpectedColors() {
         self.expectColors(
             intent: .alert,
             default: .init(
-                background: self.theme.colors.feedback.alertContainer,
-                border: self.theme.colors.feedback.alertContainer,
-                content: self.theme.colors.feedback.onAlertContainer
+                background: ColorTokenDefault.clear,
+                border: self.theme.colors.base.outline,
+                content: self.theme.colors.support.onSupportContainer,
+                extraContent: self.theme.colors.feedback.neutral
             ),
             selected: .init(
-                background: self.theme.colors.feedback.alert,
-                border: self.theme.colors.feedback.alert,
-                content: self.theme.colors.feedback.onAlert
+                background: self.theme.colors.support.support,
+                border: ColorTokenDefault.clear,
+                content: self.theme.colors.support.onSupport,
+                extraContent: self.theme.colors.support.onSupport
             ),
             pressed: .init(
-                background: self.theme.colors.states.alertContainerPressed,
-                border: self.theme.colors.states.alertContainerPressed,
-                content: self.theme.colors.feedback.onAlertContainer
+                background: self.theme.colors.support.support.opacity(self.theme.dims.dim5),
+                border: self.theme.colors.base.outline,
+                content: self.theme.colors.support.onSupportContainer,
+                extraContent: self.theme.colors.feedback.neutral
             )
         )
     }
 
-    @Test("Colors with danger intent should return expected colors")
+    @Test("Colors with deprecated danger intent should return support colors")
     func colorsWithDangerIntentShouldReturnExpectedColors() {
         self.expectColors(
             intent: .danger,
             default: .init(
-                background: self.theme.colors.feedback.errorContainer,
-                border: self.theme.colors.feedback.errorContainer,
-                content: self.theme.colors.feedback.onErrorContainer
+                background: ColorTokenDefault.clear,
+                border: self.theme.colors.base.outline,
+                content: self.theme.colors.support.onSupportContainer,
+                extraContent: self.theme.colors.feedback.neutral
             ),
             selected: .init(
-                background: self.theme.colors.feedback.error,
-                border: self.theme.colors.feedback.error,
-                content: self.theme.colors.feedback.onError
+                background: self.theme.colors.support.support,
+                border: ColorTokenDefault.clear,
+                content: self.theme.colors.support.onSupport,
+                extraContent: self.theme.colors.support.onSupport
             ),
             pressed: .init(
-                background: self.theme.colors.states.errorContainerPressed,
-                border: self.theme.colors.states.errorContainerPressed,
-                content: self.theme.colors.feedback.onErrorContainer
+                background: self.theme.colors.support.support.opacity(self.theme.dims.dim5),
+                border: self.theme.colors.base.outline,
+                content: self.theme.colors.support.onSupportContainer,
+                extraContent: self.theme.colors.feedback.neutral
             )
         )
     }
 
-    @Test("Colors with info intent should return expected colors")
+    @Test("Colors with deprecated info intent should return support colors")
     func colorsWithInfoIntentShouldReturnExpectedColors() {
         self.expectColors(
             intent: .info,
             default: .init(
-                background: self.theme.colors.feedback.infoContainer,
-                border: self.theme.colors.feedback.infoContainer,
-                content: self.theme.colors.feedback.onInfoContainer
+                background: ColorTokenDefault.clear,
+                border: self.theme.colors.base.outline,
+                content: self.theme.colors.support.onSupportContainer,
+                extraContent: self.theme.colors.feedback.neutral
             ),
             selected: .init(
-                background: self.theme.colors.feedback.info,
-                border: self.theme.colors.feedback.info,
-                content: self.theme.colors.feedback.onInfo
+                background: self.theme.colors.support.support,
+                border: ColorTokenDefault.clear,
+                content: self.theme.colors.support.onSupport,
+                extraContent: self.theme.colors.support.onSupport
             ),
             pressed: .init(
-                background: self.theme.colors.states.infoContainerPressed,
-                border: self.theme.colors.states.infoContainerPressed,
-                content: self.theme.colors.feedback.onInfoContainer
+                background: self.theme.colors.support.support.opacity(self.theme.dims.dim5),
+                border: self.theme.colors.base.outline,
+                content: self.theme.colors.support.onSupportContainer,
+                extraContent: self.theme.colors.feedback.neutral
             )
         )
     }
 
-    @Test("Colors with main intent should return expected colors")
+    @Test("Colors with deprecated main intent should return support colors")
     func colorsWithMainIntentShouldReturnExpectedColors() {
         self.expectColors(
             intent: .main,
             default: .init(
-                background: self.theme.colors.main.mainContainer,
-                border: self.theme.colors.main.mainContainer,
-                content: self.theme.colors.main.onMainContainer
+                background: ColorTokenDefault.clear,
+                border: self.theme.colors.base.outline,
+                content: self.theme.colors.support.onSupportContainer,
+                extraContent: self.theme.colors.feedback.neutral
             ),
             selected: .init(
-                background: self.theme.colors.main.main,
-                border: self.theme.colors.main.main,
-                content: self.theme.colors.main.onMain
+                background: self.theme.colors.support.support,
+                border: ColorTokenDefault.clear,
+                content: self.theme.colors.support.onSupport,
+                extraContent: self.theme.colors.support.onSupport
             ),
             pressed: .init(
-                background: self.theme.colors.states.mainContainerPressed,
-                border: self.theme.colors.states.mainContainerPressed,
-                content: self.theme.colors.main.onMainContainer
+                background: self.theme.colors.support.support.opacity(self.theme.dims.dim5),
+                border: self.theme.colors.base.outline,
+                content: self.theme.colors.support.onSupportContainer,
+                extraContent: self.theme.colors.feedback.neutral
             )
         )
     }
@@ -140,19 +156,47 @@ struct ChipTokenColorsTintedTests {
         self.expectColors(
             intent: .neutral,
             default: .init(
-                background: self.theme.colors.feedback.neutralContainer,
-                border: self.theme.colors.feedback.neutralContainer,
-                content: self.theme.colors.feedback.onNeutralContainer
+                background: ColorTokenDefault.clear,
+                border: self.theme.colors.base.outline,
+                content: self.theme.colors.feedback.onNeutralContainer,
+                extraContent: self.theme.colors.feedback.neutral
             ),
             selected: .init(
                 background: self.theme.colors.feedback.neutral,
-                border: self.theme.colors.feedback.neutral,
-                content: self.theme.colors.feedback.onNeutral
+                border: ColorTokenDefault.clear,
+                content: self.theme.colors.feedback.onNeutral,
+                extraContent: self.theme.colors.feedback.onNeutral
             ),
             pressed: .init(
-                background: self.theme.colors.states.neutralContainerPressed,
-                border: self.theme.colors.states.neutralContainerPressed,
-                content: self.theme.colors.feedback.onNeutralContainer
+                background: self.theme.colors.feedback.neutral.opacity(self.theme.dims.dim5),
+                border: self.theme.colors.base.outline,
+                content: self.theme.colors.feedback.onNeutralContainer,
+                extraContent: self.theme.colors.feedback.neutral
+            )
+        )
+    }
+
+    @Test("Colors with deprecated success intent should return support colors")
+    func colorsWithSuccessIntentShouldReturnExpectedColors() {
+        self.expectColors(
+            intent: .success,
+            default: .init(
+                background: ColorTokenDefault.clear,
+                border: self.theme.colors.base.outline,
+                content: self.theme.colors.support.onSupportContainer,
+                extraContent: self.theme.colors.feedback.neutral
+            ),
+            selected: .init(
+                background: self.theme.colors.support.support,
+                border: ColorTokenDefault.clear,
+                content: self.theme.colors.support.onSupport,
+                extraContent: self.theme.colors.support.onSupport
+            ),
+            pressed: .init(
+                background: self.theme.colors.support.support.opacity(self.theme.dims.dim5),
+                border: self.theme.colors.base.outline,
+                content: self.theme.colors.support.onSupportContainer,
+                extraContent: self.theme.colors.feedback.neutral
             )
         )
     }
@@ -162,19 +206,22 @@ struct ChipTokenColorsTintedTests {
         self.expectColors(
             intent: .support,
             default: .init(
-                background: self.theme.colors.support.supportContainer,
-                border: self.theme.colors.support.supportContainer,
-                content: self.theme.colors.support.onSupportContainer
+                background: ColorTokenDefault.clear,
+                border: self.theme.colors.base.outline,
+                content: self.theme.colors.support.onSupportContainer,
+                extraContent: self.theme.colors.feedback.neutral
             ),
             selected: .init(
                 background: self.theme.colors.support.support,
-                border: self.theme.colors.support.support,
-                content: self.theme.colors.support.onSupport
+                border: ColorTokenDefault.clear,
+                content: self.theme.colors.support.onSupport,
+                extraContent: self.theme.colors.support.onSupport
             ),
             pressed: .init(
-                background: self.theme.colors.states.supportContainerPressed,
-                border: self.theme.colors.states.supportContainerPressed,
-                content: self.theme.colors.support.onSupportContainer
+                background: self.theme.colors.support.support.opacity(self.theme.dims.dim5),
+                border: self.theme.colors.base.outline,
+                content: self.theme.colors.support.onSupportContainer,
+                extraContent: self.theme.colors.feedback.neutral
             )
         )
     }
@@ -184,41 +231,22 @@ struct ChipTokenColorsTintedTests {
         self.expectColors(
             intent: .surface,
             default: .init(
-                background: self.theme.colors.base.surface.opacity(self.theme.dims.dim1),
-                border: ColorTokenDefault.clear,
-                content: self.theme.colors.base.surfaceInverse
+                background: self.theme.colors.base.surface,
+                border: self.theme.colors.base.outline,
+                content: self.theme.colors.base.onSurface,
+                extraContent: self.theme.colors.feedback.neutral
             ),
             selected: .init(
-                background: self.theme.colors.base.surface,
-                border: self.theme.colors.base.surface,
-                content: self.theme.colors.base.onSurface
+                background: self.theme.colors.base.surfaceInverse,
+                border: ColorTokenDefault.clear,
+                content: self.theme.colors.base.onSurfaceInverse,
+                extraContent: self.theme.colors.base.onSurfaceInverse
             ),
             pressed: .init(
                 background: self.theme.colors.states.surfacePressed,
-                border: self.theme.colors.states.surfacePressed,
-                content: self.theme.colors.base.surfaceInverse
-            )
-        )
-    }
-
-    @Test("Colors with success intent should return expected colors")
-    func colorsWithSuccessIntentShouldReturnExpectedColors() {
-        self.expectColors(
-            intent: .success,
-            default: .init(
-                background: self.theme.colors.feedback.successContainer,
-                border: self.theme.colors.feedback.successContainer,
-                content: self.theme.colors.feedback.onSuccessContainer
-            ),
-            selected: .init(
-                background: self.theme.colors.feedback.success,
-                border: self.theme.colors.feedback.success,
-                content: self.theme.colors.feedback.onSuccess
-            ),
-            pressed: .init(
-                background: self.theme.colors.states.successContainerPressed,
-                border: self.theme.colors.states.successContainerPressed,
-                content: self.theme.colors.feedback.onSuccessContainer
+                border: self.theme.colors.base.outline,
+                content: self.theme.colors.base.onSurface,
+                extraContent: self.theme.colors.feedback.neutral
             )
         )
     }
@@ -229,6 +257,7 @@ struct ChipTokenColorsTintedTests {
         let background: any ColorToken
         let border: any ColorToken
         let content: any ColorToken
+        let extraContent: any ColorToken
     }
 
     private func expectColors(
@@ -271,10 +300,18 @@ struct ChipTokenColorsTintedTests {
                 isPressed: state.isPressed
             )
 
+            let extraContent = self.token.extraContent(
+                intent: intent,
+                variant: .tinted,
+                isSelected: state.isSelected,
+                isPressed: state.isPressed
+            )
+
             let comment: Comment = "isSelected: \(state.isSelected), isPressed: \(state.isPressed)"
             #expect(background.equals(expected.background), comment, sourceLocation: sourceLocation)
             #expect(border.equals(expected.border), comment, sourceLocation: sourceLocation)
             #expect(content.equals(expected.content), comment, sourceLocation: sourceLocation)
+            #expect(extraContent.equals(expected.extraContent), comment, sourceLocation: sourceLocation)
         }
     }
 }

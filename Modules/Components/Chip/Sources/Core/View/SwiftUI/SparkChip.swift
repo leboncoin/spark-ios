@@ -29,7 +29,7 @@ import SparkTheming
 ///         )
 ///         .sparkTheme(self.theme)
 ///         .sparkChipAlignment(.trailingIcon)
-///         .sparkChipIntent(.main)
+///         .sparkChipIntent(.support)
 ///         .sparkChipVariant(.filled)
 ///         .sparkIsSelected(true)
 ///         .disabled(true)
@@ -59,7 +59,7 @@ import SparkTheming
 ///         SparkChip("My Chip")
 ///         .sparkTheme(self.theme)
 ///         .sparkChipAlignment(.trailingIcon)
-///         .sparkChipIntent(.main)
+///         .sparkChipIntent(.support)
 ///         .sparkChipVariant(.filled)
 ///         .sparkIsSelected(true)
 ///         .disabled(true)
@@ -84,7 +84,7 @@ import SparkTheming
 ///         }
 ///         .sparkTheme(self.theme)
 ///         .sparkChipAlignment(.trailingIcon)
-///         .sparkChipIntent(.main)
+///         .sparkChipIntent(.support)
 ///         .sparkChipVariant(.filled)
 ///         .sparkIsSelected(true)
 ///         .disabled(true)
@@ -138,14 +138,9 @@ public struct SparkChip<Label, ExtraContent>: View where Label: View, ExtraConte
 
     @Environment(\.theme) private var theme
     @Environment(\.chipAlignment) private var alignment
-    @Environment(\.chipIntent) private var intent
-    @Environment(\.chipVariant) private var variant
-    @Environment(\.chipSize) private var size
     @Environment(\.isSelected) private var isSelected
-    @Environment(\.isEnabled) private var isEnabled
 
-    @StateObject private var viewModel = ChipViewModel()
-
+    @State private var isPressed: Bool = false
     @State private var feedbackID: UUID = UUID()
 
     // MARK: - Initialization
@@ -186,7 +181,7 @@ public struct SparkChip<Label, ExtraContent>: View where Label: View, ExtraConte
     ///         )
     ///         .sparkTheme(self.theme)
     ///         .sparkChipAlignment(.trailingIcon)
-    ///         .sparkChipIntent(.main)
+    ///         .sparkChipIntent(.support)
     ///         .sparkChipVariant(.filled)
     ///         .sparkIsSelected(true)
     ///         .disabled(true)
@@ -218,7 +213,7 @@ public struct SparkChip<Label, ExtraContent>: View where Label: View, ExtraConte
                 action()
                 self.feedbackID = .init()
             }, label: self.content)
-                .buttonStyle(PressedButtonStyle(isPressed: self.$viewModel.isPressed))
+                .buttonStyle(PressedButtonStyle(isPressed: self.$isPressed))
         } else {
             self.content()
         }
@@ -226,7 +221,7 @@ public struct SparkChip<Label, ExtraContent>: View where Label: View, ExtraConte
 
     private func content() -> some View {
         ReversibleHStack(
-            spacing: self.viewModel.layout.spacing,
+            spacing: self.theme.layout.spacing(alignment: self.alignment),
             content1: {
                 self.labelContent()
             },
@@ -236,24 +231,18 @@ public struct SparkChip<Label, ExtraContent>: View where Label: View, ExtraConte
                     .aspectRatio(contentMode: .fit)
                     .accessibilityIdentifier(ChipAccessibilityIdentifier.icon)
                     .sparkFrame(
-                        size: self.viewModel.sizes.iconSize,
+                        size: self.theme.size.icon,
                         relativeTo: .title2
                     )
-                    .foregroundStyle(self.viewModel.colors.content)
+                    .chipContent(isPressed: self.isPressed)
                     .accessibilityHidden(true)
             }
         )
-        .isReversed(self.viewModel.isReversed)
-        .sparkPadding(.horizontal, self.viewModel.layout.padding)
-        .sparkFrame(height: self.viewModel.sizes.height)
-        .background(self.viewModel.colors.background)
-        .sparkBorder(
-            width: self.viewModel.border.width,
-            radius: self.viewModel.border.radius,
-            dash: self.viewModel.border.dash,
-            colorToken: self.viewModel.colors.border
-        )
-        .opacity(self.viewModel.dim)
+        .isReversed(self.theme.alignment.isReversed(for: self.alignment))
+        .chipLayout()
+        .chipBackground(isPressed: self.isPressed)
+        .chipPressed(isPressed: self.isPressed)
+        .chipOpacity()
         .sparkSensoryFeedback(.selection, trigger: self.feedbackID)
         .accessibilityIdentifier(ChipAccessibilityIdentifier.view)
         .accessibilityShowsLargeContentViewer {
@@ -266,50 +255,18 @@ public struct SparkChip<Label, ExtraContent>: View where Label: View, ExtraConte
         .accessibilityElement(children: .combine)
         .dynamicTypeSize(...DynamicTypeSize.accessibility3)
         .sparkVisualIdentification()
-        .onAppear() {
-            self.viewModel.setup(
-                theme: self.theme.value,
-                alignment: self.alignment,
-                intent: self.intent,
-                variant: self.variant,
-                size: self.size,
-                isSelected: self.isSelected,
-                isEnabled: self.isEnabled
-            )
-        }
-        .onChange(of: self.theme) {
-            self.viewModel.theme = self.theme.value
-        }
-        .onChange(of: self.alignment) {
-            self.viewModel.alignment = self.alignment
-        }
-        .onChange(of: self.intent) {
-            self.viewModel.intent = self.intent
-        }
-        .onChange(of: self.variant) {
-            self.viewModel.variant = self.variant
-        }
-        .onChange(of: self.size) {
-            self.viewModel.size = self.size
-        }
-        .onChange(of: self.isSelected) {
-            self.viewModel.isSelected = self.isSelected
-        }
-        .onChange(of: self.isEnabled) {
-            self.viewModel.isEnabled = self.isEnabled
-        }
     }
 
     @ViewBuilder
     private func labelContent() -> some View {
         if !(self.label() is EmptyView && self.extraContent() is EmptyView) {
-            SparkHStack(spacing: self.viewModel.layout.extraContentSpacing) {
+            SparkHStack(spacing: self.theme.layout.extraContentSpacing) {
                 self.label()
-                    .foregroundStyle(self.viewModel.colors.content)
-                    .font(self.viewModel.titleFont)
+                    .chipContent(isPressed: self.isPressed)
+                    .font(self.theme.typography.title)
 
                 self.extraContent()
-                    .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+                    .chipExtraContent(isPressed: self.isPressed)
             }
         } else {
             EmptyView()

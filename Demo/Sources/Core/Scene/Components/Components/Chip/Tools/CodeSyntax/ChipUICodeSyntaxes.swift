@@ -29,7 +29,7 @@ struct ChipUICodeSyntaxes {
         """
         let chip = SparkUIChip(theme: theme)
         chip.icon = UIImage(systemName: "star.fill")
-        chip.intent = .main
+        chip.intent = .support
         chip.variant = .filled
         chip.accessibilityLabel = "Chip icon"
         chip.addAction(UIAction(handler: { _ in }), for: .touchUpInside)
@@ -40,7 +40,7 @@ struct ChipUICodeSyntaxes {
         """
         let chip = SparkUIChip(theme: theme)
         chip.text = "My Chip"
-        chip.intent = .main
+        chip.intent = .support
         chip.variant = .filled
         chip.addAction(UIAction(handler: { _ in }), for: .touchUpInside)
         """
@@ -67,7 +67,7 @@ struct ChipUICodeSyntaxes {
         )
         chip.attributedText = attributedText
         chip.icon = UIImage(systemName: "star.fill")
-        chip.intent = .main
+        chip.intent = .support
         chip.variant = .filled
         chip.addAction(UIAction(handler: { _ in }), for: .touchUpInside)
         """
@@ -89,7 +89,7 @@ struct ChipUICodeSyntaxes {
         badgeLabel.clipsToBounds = true
 
         chip.extraContent = badgeLabel
-        chip.intent = .main
+        chip.intent = .support
         chip.variant = .filled
         chip.addAction(UIAction(handler: { _ in }), for: .touchUpInside)
         """
@@ -100,7 +100,7 @@ struct ChipUICodeSyntaxes {
         let chip = SparkUIChip(theme: theme)
         chip.text = "Full Configuration"
         chip.icon = UIImage(systemName: "star.fill")
-        chip.intent = .main
+        chip.intent = .support
         chip.variant = .filled
         chip.alignment = .leadingIcon
         chip.size = .large

@@ -34,7 +34,7 @@ struct ChipCodeSyntaxes {
             }
         )
         .sparkTheme(theme)
-        .sparkChipIntent(.main)
+        .sparkChipIntent(.support)
         .sparkChipVariant(.filled)
         .accessibilityLabel("Chip icon")
         """
@@ -49,7 +49,7 @@ struct ChipCodeSyntaxes {
             }
         )
         .sparkTheme(theme)
-        .sparkChipIntent(.main)
+        .sparkChipIntent(.support)
         .sparkChipVariant(.filled)
         """
     }
@@ -86,7 +86,7 @@ struct ChipCodeSyntaxes {
             }
         )
         .sparkTheme(theme)
-        .sparkChipIntent(.main)
+        .sparkChipIntent(.support)
         .sparkChipVariant(.filled)
         """
     }
@@ -108,7 +108,7 @@ struct ChipCodeSyntaxes {
             }
         )
         .sparkTheme(theme)
-        .sparkChipIntent(.main)
+        .sparkChipIntent(.support)
         .sparkChipVariant(.filled)
         """
     }
@@ -123,7 +123,7 @@ struct ChipCodeSyntaxes {
             }
         )
         .sparkTheme(theme)
-        .sparkChipIntent(.main)
+        .sparkChipIntent(.support)
         .sparkChipVariant(.filled)
         .sparkChipAlignment(.leadingIcon)
         .sparkChipSize(.large)
