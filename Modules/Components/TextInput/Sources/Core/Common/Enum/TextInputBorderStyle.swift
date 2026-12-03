@@ -6,7 +6,9 @@
 //  Copyright © 2023 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import UIKit
+#endif
 
 enum TextInputBorderStyle: CaseIterable {
     case roundedRect
@@ -18,6 +20,7 @@ enum TextInputBorderStyle: CaseIterable {
 
     // MARK: - Initialization
 
+    #if os(iOS)
     init(_ borderStyle: UITextField.BorderStyle) {
         switch borderStyle {
         case .roundedRect:
@@ -26,8 +29,10 @@ enum TextInputBorderStyle: CaseIterable {
             self = .none
         }
     }
+    #endif
 }
 
+#if os(iOS)
 extension UITextField.BorderStyle {
 
     // MARK: - Initialization
@@ -41,3 +46,4 @@ extension UITextField.BorderStyle {
         }
     }
 }
+#endif

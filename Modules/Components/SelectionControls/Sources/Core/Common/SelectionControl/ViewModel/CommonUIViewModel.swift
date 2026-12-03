@@ -6,6 +6,7 @@
 //  Copyright © 2025 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import SwiftUI
 @_spi(SI_SPI) import SparkCommon
 import SparkTheming
@@ -190,3 +191,4 @@ internal class CommonUIViewModel<CompletedAnimation, SelectedValue>: ObservableO
         )
     }
 }
+#endif

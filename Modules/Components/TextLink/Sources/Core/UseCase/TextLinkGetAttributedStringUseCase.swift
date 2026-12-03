@@ -7,7 +7,11 @@
 //
 
 import Foundation
+#if os(iOS)
 import UIKit
+#else
+import AppKit
+#endif
 @_spi(SI_SPI) import SparkCommon
 import SparkTheming
 
@@ -25,6 +29,7 @@ protocol TextLinkGetAttributedStringUseCaseable {
         isHighlighted: Bool
     ) -> AttributedString
 
+    #if os(iOS)
     // sourcery: theme = "Identical"
     func executeUI(
         theme: any Theme,
@@ -35,6 +40,7 @@ protocol TextLinkGetAttributedStringUseCaseable {
         textHighlightRange: NSRange?,
         isHighlighted: Bool
     ) -> NSAttributedString
+    #endif
 }
 
 struct TextLinkGetAttributedStringUseCase: TextLinkGetAttributedStringUseCaseable {
@@ -95,6 +101,7 @@ struct TextLinkGetAttributedStringUseCase: TextLinkGetAttributedStringUseCaseabl
         return attributedString
     }
 
+    #if os(iOS)
     func executeUI(
         theme: any Theme,
         intent: TextLinkIntent,
@@ -150,6 +157,7 @@ struct TextLinkGetAttributedStringUseCase: TextLinkGetAttributedStringUseCaseabl
 
         return attributedString
     }
+    #endif
 
     // MARK: - Private Methods
 

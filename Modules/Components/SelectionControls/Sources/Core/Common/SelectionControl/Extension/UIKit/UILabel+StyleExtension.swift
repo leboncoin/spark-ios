@@ -6,6 +6,7 @@
 //  Copyright © 2025 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import UIKit
 
 extension UILabel {
@@ -24,3 +25,4 @@ extension UILabel {
         self.isHidden = true
     }
 }
+#endif

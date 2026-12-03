@@ -6,6 +6,7 @@
 //  Copyright © 2026 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import UIKit
 
 extension UIImage {
@@ -22,3 +23,4 @@ extension UIImage {
         self.init(icon: iconography)
     }
 }
+#endif

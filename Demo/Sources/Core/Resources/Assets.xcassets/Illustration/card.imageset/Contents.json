@@ -1,7 +1,7 @@
 {
   "images" : [
     {
-      "filename" : "card-h.png",
+      "filename" : "card.png",
       "idiom" : "universal"
     },
     {
@@ -11,7 +11,7 @@
           "value" : "dark"
         }
       ],
-      "filename" : "card-h 1.png",
+      "filename" : "card-dark.png",
       "idiom" : "universal"
     }
   ],

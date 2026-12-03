@@ -1,7 +1,7 @@
 {
   "images" : [
     {
-      "filename" : "Progress Bar.png",
+      "filename" : "progress-bar.png",
       "idiom" : "universal"
     },
     {
@@ -11,7 +11,7 @@
           "value" : "dark"
         }
       ],
-      "filename" : "Progress Bar 1.png",
+      "filename" : "progress-bar-dark.png",
       "idiom" : "universal"
     }
   ],

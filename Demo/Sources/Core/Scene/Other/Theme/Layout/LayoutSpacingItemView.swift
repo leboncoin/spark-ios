@@ -8,6 +8,7 @@
 
 import SwiftUI
 
+/// The spacing preview (displayed in the card and in the details).
 struct LayoutSpacingItemView: View {
 
     // MARK: - Properties
@@ -17,19 +18,9 @@ struct LayoutSpacingItemView: View {
     // MARK: - View
 
     var body: some View {
-        VStack(alignment: .leading) {
-            Text(self.viewModel.name)
-            Text(self.viewModel.description)
-                .font(Font.caption2)
-                .italic()
-                .foregroundColor(.gray)
-
-            if self.viewModel.value > 0 {
-                Rectangle()
-                    .fill(.gray)
-                    .frame(width: self.viewModel.value,
-                           height: 20)
-            }
-        }
+        Rectangle()
+            .fill(.gray)
+            .frame(width: self.viewModel.value, height: 20)
+            .frame(height: 20)
     }
 }

@@ -12,8 +12,13 @@
 	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>en</string>
+		<string>fr</string>
+	</array>
 	<key>CFBundleName</key>
-	<string>$(PRODUCT_NAME)</string>
+	<string>Spark</string>
 	<key>CFBundlePackageType</key>
 	<string>FMWK</string>
 	<key>CFBundleShortVersionString</key>
@@ -24,10 +29,10 @@
 	<string>Spark needs to have access to the camera for some components</string>
 	<key>NSDocumentsFolderUsageDescription</key>
 	<string>Spark needs to have access to the documents in Files for some components</string>
-	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Spark needs to have access to the photo library for some components</string>
 	<key>NSDownloadsFolderUsageDescription</key>
 	<string>Spark needs to have access to the download folder for some components</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Spark needs to have access to the photo library for some components</string>
 	<key>UILaunchScreen</key>
 	<dict>
 		<key>UILaunchScreen</key>

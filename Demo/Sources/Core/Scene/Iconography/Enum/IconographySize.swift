@@ -18,12 +18,12 @@ enum IconographySize: CGFloat, CaseIterable, Hashable {
     // MARK: - Properties
 
     var name: String {
-        switch self {
-        case .xSmall: "Extra small"
-        case .small: "Small"
-        case .medium: "Medium"
-        case .large: "Large"
-        case .xLarge: "Extra large"
+        return switch self {
+        case .xSmall: .iconographySizeExtraSmall
+        case .small: .iconographySizeSmall
+        case .medium: .iconographySizeMedium
+        case .large: .iconographySizeLarge
+        case .xLarge: .iconographySizeExtraLarge
         }
     }
 }

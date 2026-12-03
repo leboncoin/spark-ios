@@ -1,7 +1,7 @@
 {
   "images" : [
     {
-      "filename" : "selection-card-radio 1.svg",
+      "filename" : "radio-card.svg",
       "idiom" : "universal"
     },
     {
@@ -11,7 +11,7 @@
           "value" : "dark"
         }
       ],
-      "filename" : "selection-card-radio.svg",
+      "filename" : "radio-card 1.svg",
       "idiom" : "universal"
     }
   ],

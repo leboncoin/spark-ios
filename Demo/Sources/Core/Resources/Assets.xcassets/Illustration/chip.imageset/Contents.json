@@ -1,7 +1,7 @@
 {
   "images" : [
     {
-      "filename" : "Chip.png",
+      "filename" : "chip.png",
       "idiom" : "universal"
     },
     {
@@ -11,7 +11,7 @@
           "value" : "dark"
         }
       ],
-      "filename" : "Chip 1.png",
+      "filename" : "chip-dark.png",
       "idiom" : "universal"
     }
   ],

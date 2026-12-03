@@ -6,6 +6,7 @@
 //  Copyright © 2023 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import Combine
 import SwiftUI
 import UIKit
@@ -510,3 +511,4 @@ private extension UIView {
         return spacer
     }
 }
+#endif

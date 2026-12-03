@@ -6,6 +6,7 @@
 //  Copyright © 2023 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import Combine
 import SwiftUI
 import UIKit
@@ -448,3 +449,4 @@ private extension CheckboxUIView {
         self.stackView.insertArrangedSubview(alignment == .left ? self.controlView : self.textLabel, at: 0)
     }
 }
+#endif

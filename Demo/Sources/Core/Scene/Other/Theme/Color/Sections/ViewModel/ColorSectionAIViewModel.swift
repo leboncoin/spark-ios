@@ -19,10 +19,10 @@ struct ColorSectionAIViewModel: ColorSectionViewModelable {
         self.name = "AI"
         self.itemViewModels = [
             [
-                .init(name: "ai", colorToken: color.ai),
-                .init(name: "onAI", colorToken: color.onAI),
-                .init(name: "aiContainer", colorToken: color.aiContainer),
-                .init(name: "onAIContainer", colorToken: color.onAIContainer)
+                .init(group: "ai", name: "ai", colorToken: color.ai),
+                .init(group: "ai", name: "onAI", colorToken: color.onAI),
+                .init(group: "ai", name: "aiContainer", colorToken: color.aiContainer),
+                .init(group: "ai", name: "onAIContainer", colorToken: color.onAIContainer)
             ]
         ]
     }

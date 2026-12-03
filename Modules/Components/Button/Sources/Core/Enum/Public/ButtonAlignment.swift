@@ -6,7 +6,7 @@
 //  Copyright © 2026 Leboncoin. All rights reserved.
 //
 
-import UIKit
+import SwiftUI
 
 /// The alignment of the switch.
 public enum ButtonAlignment: CaseIterable {

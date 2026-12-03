@@ -19,7 +19,7 @@ struct DevModeView: View {
 
     var body: some View {
         VStack {
-            Text("Replace me with your UI content")
+            Text(String.devModePlaceholder)
 
             Spacer()
         }

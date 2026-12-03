@@ -8,7 +8,9 @@
 
 import SparkTheming
 import SwiftUI
+#if os(iOS)
 import UIKit
+#endif
 
 public struct SkyTypography: Typography {
 

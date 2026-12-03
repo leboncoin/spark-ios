@@ -8,6 +8,7 @@
 
 import SwiftUI
 
+/// The dim preview (displayed in the card and in the details).
 struct DimItemView: View {
 
     // MARK: - Properties
@@ -17,17 +18,9 @@ struct DimItemView: View {
     // MARK: - View
 
     var body: some View {
-        VStack(alignment: .leading) {
-            Text(self.viewModel.name)
-            Text(self.viewModel.description)
-                .font(Font.caption2)
-                .italic()
-                .foregroundColor(.gray)
-
-            Rectangle()
-                .fill(.gray)
-                .frame(height: 50)
-                .opacity(viewModel.value)
-        }
+        RoundedRectangle(cornerRadius: Radius.small.rawValue)
+            .fill(.gray)
+            .frame(height: 50)
+            .opacity(self.viewModel.value)
     }
 }

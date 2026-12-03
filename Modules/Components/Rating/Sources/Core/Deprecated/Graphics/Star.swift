@@ -7,12 +7,24 @@
 //
 
 import Foundation
+#if os(iOS)
 import UIKit
+#else
+import AppKit
+#endif
+
+// MARK: - Type Alias
+
+#if os(iOS)
+typealias StarEdgeInsets = UIEdgeInsets
+#else
+typealias StarEdgeInsets = NSEdgeInsets
+#endif
 
 @available(*, deprecated, message: "Not used anymore by the new SparkRatingInput/SparkRatingDisplay or SparkUIRatingInput/SparkUIRatingDisplay")
 protocol CGPathShape {
     func cgPath(rect: CGRect) -> CGPath
-    var insets: UIEdgeInsets { get }
+    var insets: StarEdgeInsets { get }
 }
 
 /// A star shape to calculate the CGPath of a star.
@@ -25,7 +37,7 @@ final class Star: CGPathShape {
     private let cornerRadiusSize: CGFloat
 
     /// the outermost points of the star.
-    var insets = UIEdgeInsets(top: 0, left: 0, bottom: 0, right: 0)
+    var insets = StarEdgeInsets(top: 0, left: 0, bottom: 0, right: 0)
 
     // MARK: - Initializer
     init(numberOfVertices: Int,
@@ -40,7 +52,7 @@ final class Star: CGPathShape {
     func cgPath(rect: CGRect) -> CGPath {
         let path = CGMutablePath()
 
-        self.insets = UIEdgeInsets(top: rect.minY, left: rect.minX, bottom: rect.maxY, right: rect.maxX)
+        self.insets = StarEdgeInsets(top: rect.minY, left: rect.minX, bottom: rect.maxY, right: rect.maxX)
 
         // the size of each angle step
         let angleStep = ((.pi * 2) / CGFloat(self.numberOfVertices))

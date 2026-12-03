@@ -7,7 +7,9 @@
 //
 
 import SwiftUI
+#if os(iOS)
 import UIKit
+#endif
 
 struct RainbowTypography: Typography {
 
@@ -60,5 +62,7 @@ private struct RainbowTypographyToken: TypographyFontToken {
     // MARK: - Properties
 
     let font: Font = .body
+    #if os(iOS)
     let uiFont: UIFont = .systemFont(ofSize: 14)
+    #endif
 }

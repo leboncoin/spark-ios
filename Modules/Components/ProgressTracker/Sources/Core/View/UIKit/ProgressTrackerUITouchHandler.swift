@@ -6,6 +6,7 @@
 //  Copyright © 2024 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import Combine
 import Foundation
 import UIKit
@@ -219,3 +220,5 @@ final class ProgressTrackerContinuousUITouchHandler: ProgressTrackerUITouchHandl
     }
 
 }
+
+#endif

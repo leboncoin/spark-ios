@@ -6,6 +6,7 @@
 //  Copyright © 2025 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 @testable import SparkComponentIcon
 
 @_spi(SI_SPI) public enum IconTestingSize: CaseIterable {
@@ -29,3 +30,4 @@
         }
     }
 }
+#endif

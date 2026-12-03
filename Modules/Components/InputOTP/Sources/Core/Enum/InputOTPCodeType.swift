@@ -7,7 +7,9 @@
 //
 
 import Foundation
+#if os(iOS)
 import UIKit
+#endif
 
 /// The type of code for the input OTP.
 @frozen
@@ -21,6 +23,7 @@ public enum InputOTPCodeType: CaseIterable {
     /// The default value. Equals to **.number**.
     public static let `default`: InputOTPCodeType = .number
 
+    #if os(iOS)
     internal var keyboardType: UIKeyboardType {
         return switch self {
         case .number: .numberPad
@@ -28,4 +31,5 @@ public enum InputOTPCodeType: CaseIterable {
         case .alphanumeric: .asciiCapable
         }
     }
+    #endif
 }

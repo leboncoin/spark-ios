@@ -16,13 +16,24 @@ struct ThemeView: View {
 
     // MARK: - Enum
 
-    private enum Styles: String, CaseIterable {
+    enum Styles: String, CaseIterable, Hashable {
         case border
         case colors
         case dims
         case elevation
         case layout
         case typography
+
+        var name: String {
+            return switch self {
+            case .border: .themeBorder
+            case .colors: .themeColors
+            case .dims: .themeDims
+            case .elevation: .themeElevation
+            case .layout: .themeLayout
+            case .typography: .themeTypography
+            }
+        }
     }
 
     // MARK: - View

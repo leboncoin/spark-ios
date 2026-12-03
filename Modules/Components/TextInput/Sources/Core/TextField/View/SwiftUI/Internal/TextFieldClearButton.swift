@@ -26,7 +26,7 @@ struct TextFieldClearButton: View {
                     height: Constants.clearButtonSize,
                     relativeTo: .title2
                 )
-                .foregroundColor(Color(uiColor: .tertiaryLabel))
+                .foregroundColor(Constants.tertiaryLabelColor)
                 .frame(maxHeight: .infinity)
                 .scaledFrame(width: TextInputConstants.height)
                 .aspectRatio(1, contentMode: .fit)
@@ -46,4 +46,11 @@ private enum Constants {
     static let clearButtonSize: CGFloat = 17
     static let clearButtonImageName = "multiply.circle.fill"
     static let clearButtonLabelKey: LocalizedStringKey = "accessibility_clear_button_label"
+    static var tertiaryLabelColor: Color {
+        #if os(iOS)
+        return Color(uiColor: .tertiaryLabel)
+        #else
+        return Color(nsColor: .tertiaryLabelColor)
+        #endif
+    }
 }

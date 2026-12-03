@@ -6,6 +6,7 @@
 //  Copyright © 2023 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import Combine
 import Foundation
 import UIKit
@@ -641,3 +642,4 @@ public final class TabUIView: UIControl {
         }
     }
 }
+#endif

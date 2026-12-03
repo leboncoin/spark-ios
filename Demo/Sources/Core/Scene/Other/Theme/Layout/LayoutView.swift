@@ -19,12 +19,14 @@ struct LayoutView: View {
     // MARK: - View
 
     var body: some View {
-        List(self.viewModel.spacingItemViewModels, id: \.self) {
+        ThemeTokenListView(
+            title: .themeLayout,
+            sections: [.init(title: .themeSpacing, items: self.viewModel.spacingItemViewModels)]
+        ) {
             LayoutSpacingItemView(viewModel: $0)
         }
         .onChange(of: self.theme, initial: true) {
             self.viewModel.theme = self.theme.value
         }
-        .navigationBarTitle("Layout")
     }
 }

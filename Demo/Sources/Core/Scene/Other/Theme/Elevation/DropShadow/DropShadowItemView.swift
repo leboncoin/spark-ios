@@ -8,6 +8,7 @@
 
 import SwiftUI
 
+/// The drop shadow preview (displayed in the card and in the details).
 struct DropShadowItemView: View {
 
     // MARK: - Properties
@@ -18,19 +19,10 @@ struct DropShadowItemView: View {
     // MARK: - View
 
     var body: some View {
-        VStack(alignment: .leading) {
-            Text(self.itemViewModel.name)
-            Text(self.itemViewModel.description)
-                .font(Font.caption2)
-                .italic()
-                .foregroundColor(.gray)
-                .lineLimit(nil)
-                .fixedSize(horizontal: false, vertical: true)
-            self.backgroundColor
-                .frame(height: 50)
-                .cornerRadius(5)
-                .shadow(self.itemViewModel.shadow)
-        }
-        .padding(.bottom, self.itemViewModel.bottomPadding)
+        RoundedRectangle(cornerRadius: Radius.small.rawValue)
+            .fill(self.backgroundColor)
+            .frame(height: 50)
+            .shadow(self.itemViewModel.shadow)
+            .padding(.vertical, Spacing.medium.rawValue)
     }
 }

@@ -6,6 +6,7 @@
 //  Copyright © 2025 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import UIKit
 
 extension UIStackView {
@@ -18,3 +19,4 @@ extension UIStackView {
         self.alignment(textInArrangedSubviews: attributedText?.string)
     }
 }
+#endif

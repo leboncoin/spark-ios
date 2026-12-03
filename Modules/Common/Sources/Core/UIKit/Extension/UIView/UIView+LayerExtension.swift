@@ -6,6 +6,7 @@
 //  Copyright © 2023 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import UIKit
 import SparkTheming
 
@@ -31,3 +32,4 @@ import SparkTheming
         self.layer.masksToBounds = masksToBounds
     }
 }
+#endif

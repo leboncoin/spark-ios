@@ -6,6 +6,7 @@
 //  Copyright © 2026 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import Foundation
 @testable import SparkComponentFileUpload
 
@@ -61,3 +62,4 @@ import Foundation
         )
     }
 }
+#endif

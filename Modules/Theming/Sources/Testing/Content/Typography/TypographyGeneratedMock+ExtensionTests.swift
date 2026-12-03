@@ -6,6 +6,7 @@
 //  Copyright © 2023 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import Foundation
 import SwiftUI
 import UIKit
@@ -150,3 +151,4 @@ public extension TypographyFontTokenGeneratedMock {
         return fontToken
     }
 }
+#endif

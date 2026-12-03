@@ -6,6 +6,7 @@
 //  Copyright © 2025 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import UIKit
 
 /// A property wrapper for UIKit only that scales frame values based on the device's screen metrics
@@ -97,3 +98,4 @@ import UIKit
         self._frame.scaledValue(for: traitCollection)
     }
 }
+#endif

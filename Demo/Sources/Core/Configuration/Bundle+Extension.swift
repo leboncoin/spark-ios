@@ -6,8 +6,8 @@
 //  Copyright © 2026 Leboncoin. All rights reserved.
 //
 
+import CoreText
 import Foundation
-import UIKit
 
 extension Bundle {
 

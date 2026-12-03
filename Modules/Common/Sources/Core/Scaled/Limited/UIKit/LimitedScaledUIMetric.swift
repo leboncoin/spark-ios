@@ -6,6 +6,7 @@
 //  Copyright © 2025 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import UIKit
 
 /// LimitedScaledUIMetric is a property wrapper for UIKit. It scales values according
@@ -197,3 +198,4 @@ import UIKit
         }
     }
 }
+#endif

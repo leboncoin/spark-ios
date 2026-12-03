@@ -6,6 +6,7 @@
 //  Copyright © 2025 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import UIKit
 import SparkTheming
 @_spi(SI_SPI) import SparkCommon
@@ -419,3 +420,4 @@ public final class SparkUICard: UIControl {
         return false
     }
 }
+#endif

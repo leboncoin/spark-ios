@@ -6,6 +6,7 @@
 //  Copyright © 2023 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import SparkTheming
 
 public extension ColorToken {
@@ -13,3 +14,4 @@ public extension ColorToken {
         return self.color == .clear && self.uiColor == .clear
     }
 }
+#endif

@@ -16,9 +16,17 @@ struct TabApportionsSizeViewDeprecated: View {
     @ObservedObject private var viewModel: TabViewModelDeprecated<TabItemContent>
     @Binding private var selectedIndex: Int
     @ScaledMetric private var factor: CGFloat = 1.0
-    @State private var screenWidth: CGFloat = UIScreen.main.bounds.width
+    @State private var screenWidth: CGFloat = Self.mainScreenWidth
     @State private var axis: Axis.Set = .horizontal
     @State private var apportionsContentWidth: CGFloat = 0
+
+    private static var mainScreenWidth: CGFloat {
+        #if os(iOS)
+        return UIScreen.main.bounds.width
+        #else
+        return NSScreen.main?.frame.width ?? .zero
+        #endif
+    }
 
     private var lineHeight: CGFloat {
         return self.viewModel.tabsAttributes.lineHeight * self.factor

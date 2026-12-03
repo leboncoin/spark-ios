@@ -37,10 +37,12 @@ struct FileUploadPreviewFileViewer: View {
                     FileUploadPreviewWebViewer(url: self.fileDetails.url)
                 }
             }
+            #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
+            #endif
             .navigationTitle(self.filename)
             .toolbar {
-                ToolbarItem(placement: .navigationBarTrailing) {
+                ToolbarItem(placement: .closePlacement) {
                     Button(action: {
                         self.isPresented = false
                     }) {
@@ -50,12 +52,32 @@ struct FileUploadPreviewFileViewer: View {
                 }
             }
             .toolbar(self.showNavigationBar ? .visible : .hidden)
+            #if os(iOS)
             .ignoresSafeArea()
+            #endif
             .onTapGesture {
                 withOptionalAnimation {
                     self.showNavigationBar.toggle()
                 }
             }
         }
+        #if os(macOS)
+        .frame(minWidth: 600, minHeight: 400)
+        #endif
+    }
+}
+
+// MARK: - Extension
+
+private extension ToolbarItemPlacement {
+
+    // MARK: - Properties
+
+    static var closePlacement: Self {
+        #if os(macOS)
+        return .cancellationAction
+        #else
+        return .topBarTrailing
+        #endif
     }
 }

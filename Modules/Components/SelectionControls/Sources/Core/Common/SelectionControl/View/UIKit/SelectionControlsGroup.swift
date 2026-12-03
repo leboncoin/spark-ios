@@ -6,6 +6,7 @@
 //  Copyright © 2025 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import UIKit
 import Combine
 import SwiftUI
@@ -183,3 +184,4 @@ public class SelectionControlsGroup<ID>: UIControl where ID: SelectionControlsGr
         }
     }
 }
+#endif

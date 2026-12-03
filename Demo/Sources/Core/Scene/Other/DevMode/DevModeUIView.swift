@@ -6,6 +6,7 @@
 //  Copyright © 2025 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import SwiftUI
 @_spi(SI_SPI) import SparkCommon
 
@@ -40,7 +41,7 @@ final class DevModeUIViewController: UIViewController {
 
     private var label: UILabel = {
         let label = UILabel()
-        label.text = "Replace me with your UI content"
+        label.text = .devModePlaceholder
         label.numberOfLines = 0
         label.textAlignment = .center
         return label
@@ -69,3 +70,4 @@ final class DevModeUIViewController: UIViewController {
         fatalError("init(coder:) has not been implemented")
     }
 }
+#endif

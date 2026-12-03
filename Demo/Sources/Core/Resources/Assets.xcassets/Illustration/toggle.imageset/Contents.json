@@ -1,7 +1,7 @@
 {
   "images" : [
     {
-      "filename" : "switch.png",
+      "filename" : "toggle.png",
       "idiom" : "universal"
     },
     {
@@ -11,7 +11,7 @@
           "value" : "dark"
         }
       ],
-      "filename" : "switch 1.png",
+      "filename" : "toggle-dark.png",
       "idiom" : "universal"
     }
   ],

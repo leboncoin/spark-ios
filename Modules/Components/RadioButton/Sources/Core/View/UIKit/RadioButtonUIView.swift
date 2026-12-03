@@ -6,6 +6,7 @@
 //  Copyright © 2023 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import Combine
 import SwiftUI
 import UIKit
@@ -537,3 +538,4 @@ public extension RadioButtonUIView {
                                                  for: axis)
     }
 }
+#endif

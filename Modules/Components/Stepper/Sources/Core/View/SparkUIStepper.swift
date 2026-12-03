@@ -6,6 +6,7 @@
 //  Copyright © 2025 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import SwiftUI
 import SparkComponentButton
 import SparkResources
@@ -650,3 +651,4 @@ extension IconButtonUIView {
         self.accessibilityIdentifier = accessibilityIdentifier
     }
 }
+#endif

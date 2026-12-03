@@ -6,6 +6,7 @@
 //  Copyright © 2023 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 @testable import SparkComponentProgressBar
 import Foundation
 
@@ -23,3 +24,4 @@ extension ProgressBarIndeterminateAnimatedData {
         )
     }
 }
+#endif

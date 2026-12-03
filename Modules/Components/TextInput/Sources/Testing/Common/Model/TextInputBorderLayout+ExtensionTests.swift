@@ -6,6 +6,7 @@
 //  Copyright © 2024 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import Foundation
 @testable import SparkComponentTextInput
 
@@ -14,3 +15,4 @@ extension TextInputBorderLayout {
         return .init(radius: radius, width: width)
     }
 }
+#endif

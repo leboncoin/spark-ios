@@ -9,100 +9,73 @@
 import SwiftUI
 @_spi(SI_SPI) import SparkTheming
 
+// MARK: - Configuration
+
+/// The values of the custom typography, shared between the cell and the sidebar.
+struct TypographyCustomConfiguration: Hashable {
+
+    // MARK: - Properties
+
+    var size: CGFloat = 16
+    var weight: TypographyFontWeight = .regular
+    var style: TypographyFontStyle = .body
+}
+
+// MARK: - View
+
+/// The preview of the custom typography (displayed in the custom cell).
 struct TypographyCustomView: View {
 
     // MARK: - Properties
 
     @Environment(\.theme) private var theme
 
-    @State private var size: CGFloat = 16
-    @State private var weight: TypographyFontWeight = .regular
-    @State private var style: TypographyFontStyle = .body
-    @State private var text = "Abg"
-    @State private var compareFonts = true
+    let configuration: TypographyCustomConfiguration
 
     // MARK: - View
 
     var body: some View {
-        VStack(spacing: .medium) {
-            Form {
-                Section("Content") {
-
-                    HStack(spacing: .medium) {
-
-                        VStack {
-                            Text(self.text)
-                                .font(self.theme.value.typography.custom(
-                                    size: self.size,
-                                    weight: self.weight,
-                                    style: self.style
-                                ))
-
-                            if self.compareFonts {
-                                self.fontDescriptionText("spark")
-                            }
-                        }
-                        .frame(maxWidth: .infinity)
-
-                        // Show the native fonts
-                        if self.compareFonts {
-
-                            Divider()
-
-                            VStack {
-                                Text(self.text)
-                                    .font(.system(
-                                        size: self.size,
-                                        weight: .init(from: self.weight)
-                                    ))
-
-                                self.fontDescriptionText("native")
-                            }
-                            .frame(maxWidth: .infinity)
-                        }
-                    }
-                }
-
-                Section("Configuration") {
-                    SliderConfigurationItemView(
-                        name: "size",
-                        selectedValue: self.$size,
-                        range: 8...100,
-                        step: 2,
-                        showValue: true
-                    )
-
-                    EnumConfigurationItemView(
-                        name: "weight",
-                        values: TypographyFontWeight.allCases,
-                        selectedValue: self.$weight
-                    )
-
-                    EnumConfigurationItemView(
-                        name: "style",
-                        values: TypographyFontStyle.allCases,
-                        selectedValue: self.$style
-                    )
-
-                    ToggleConfigurationItemView(
-                        name: "Compare fonts",
-                        isOn: self.$compareFonts
-                    )
-
-                    TextFieldConfigurationItemView(
-                        name: "text",
-                        text: self.$text
-                    )
-                }
-            }
-
-        }
-        .navigationBarTitle("Custom Typography")
+        Text("custom")
+            .font(self.theme.value.typography.custom(
+                size: self.configuration.size,
+                weight: self.configuration.weight,
+                style: self.configuration.style
+            ).font)
     }
+}
 
-    private func fontDescriptionText(_ value: String) -> some View {
-        Text(value)
-            .foregroundStyle(.gray)
-            .italic()
+// MARK: - Configuration View
+
+/// The configuration of the custom typography (displayed in the sidebar).
+struct TypographyCustomConfigurationView: View {
+
+    // MARK: - Properties
+
+    @Binding var configuration: TypographyCustomConfiguration
+
+    // MARK: - View
+
+    var body: some View {
+        Section {
+            SliderConfigurationItemView(
+                name: "size",
+                selectedValue: self.$configuration.size,
+                range: 8...100,
+                step: 2,
+                showValue: true
+            )
+
+            EnumConfigurationItemView(
+                name: "weight",
+                values: TypographyFontWeight.allCases,
+                selectedValue: self.$configuration.weight
+            )
+
+            EnumConfigurationItemView(
+                name: "style",
+                values: TypographyFontStyle.allCases,
+                selectedValue: self.$configuration.style
+            )
+        }
     }
 }

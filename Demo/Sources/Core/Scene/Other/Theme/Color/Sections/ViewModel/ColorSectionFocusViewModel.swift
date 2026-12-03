@@ -19,10 +19,10 @@ struct ColorSectionFocusViewModel: ColorSectionViewModelable {
         self.name = "Focus"
         self.itemViewModels = [
             [
-                .init(name: "focus", colorToken: color.focus),
-                .init(name: "onFocus", colorToken: color.onFocus),
-                .init(name: "focusContainer", colorToken: color.focusContainer),
-                .init(name: "onFocusContainer", colorToken: color.onFocusContainer)
+                .init(group: "focus", name: "focus", colorToken: color.focus),
+                .init(group: "focus", name: "onFocus", colorToken: color.onFocus),
+                .init(group: "focus", name: "focusContainer", colorToken: color.focusContainer),
+                .init(group: "focus", name: "onFocusContainer", colorToken: color.onFocusContainer)
             ]
         ]
     }

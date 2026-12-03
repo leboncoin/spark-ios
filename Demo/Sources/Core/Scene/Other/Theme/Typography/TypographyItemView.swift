@@ -20,10 +20,13 @@ struct TypographyItemView: View {
         VStack(alignment: .leading) {
             Text(self.viewModel.name)
                 .font(self.viewModel.font)
-            Text(self.viewModel.description)
-                .font(Font.caption2)
-                .italic()
-                .foregroundColor(.gray)
+            if !self.viewModel.description.isEmpty {
+                Text(self.viewModel.description)
+                    .font(Font.caption2)
+                    .italic()
+                    .foregroundColor(.gray)
+            }
         }
+        .frame(maxHeight: .infinity, alignment: .center)
     }
 }

@@ -6,6 +6,7 @@
 //  Copyright © 2024 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import UIKit
 import Combine
 import SparkTheming
@@ -437,3 +438,4 @@ public final class TextEditorUIView: UITextView {
         }
     }
 }
+#endif

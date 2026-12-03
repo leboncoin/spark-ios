@@ -18,9 +18,7 @@ struct TextLinkTypographies: Equatable {
     // MARK: - Equatable
 
     static func == (lhs: TextLinkTypographies, rhs: TextLinkTypographies) -> Bool {
-        return lhs.normal.font == rhs.normal.font &&
-        lhs.normal.uiFont == rhs.normal.uiFont &&
-        lhs.highlight.font == rhs.highlight.font &&
-        lhs.highlight.uiFont == rhs.highlight.uiFont
+        return lhs.normal.equals(rhs.normal) &&
+        lhs.highlight.equals(rhs.highlight)
     }
 }

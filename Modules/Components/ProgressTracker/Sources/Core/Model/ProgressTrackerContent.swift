@@ -7,7 +7,9 @@
 //
 
 import Foundation
+#if os(iOS)
 import UIKit
+#endif
 import SwiftUI
 
 /// A model representing the content of a single Progress Tracker Indicator
@@ -20,6 +22,7 @@ protocol ProgressTrackerContentIndicating {
     init()
 }
 
+#if os(iOS)
 /// The content model of the UIKit progress tracker indicator
 struct ProgressTrackerUIIndicatorContent: ProgressTrackerContentIndicating, Equatable {
     typealias TextType = NSAttributedString
@@ -27,6 +30,7 @@ struct ProgressTrackerUIIndicatorContent: ProgressTrackerContentIndicating, Equa
     var indicatorImage: UIImage?
     var label: String?
 }
+#endif
 
 /// The content model of tje SwiftUI progress tracker indicator
 struct ProgressTrackerIndicatorContent: ProgressTrackerContentIndicating, Equatable {

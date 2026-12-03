@@ -7,7 +7,9 @@
 //
 
 import SwiftUI
+#if os(iOS)
 import UIKit
+#endif
 
 /// The scaled border type.
 /// Use only on **SwiftUI** for a custom cornerRadius or borderRadius.
@@ -18,12 +20,14 @@ public enum ScaledBorderType {
 
     // MARK: - Properties
 
+    #if os(iOS)
     internal var uiKitRelativeTo: UIFont.TextStyle {
         switch self {
         case .radius: .body
         case .dash, .width: .caption2
         }
     }
+    #endif
 
     internal var swiftUIRelativeTo: Font.TextStyle? {
         switch self {

@@ -18,7 +18,7 @@ struct FileUploadPreviewWebViewer: View {
     // MARK: - View
 
     var body: some View {
-        if #available(iOS 26.0, *) {
+        if #available(iOS 26.0, macOS 26.0, *) {
             WebView(url: self.url)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         } else {
@@ -30,6 +30,24 @@ struct FileUploadPreviewWebViewer: View {
 
 // MARK: - View Representable
 
+#if os(macOS)
+private struct WebViewRepresentable: NSViewRepresentable {
+
+    // MARK: - Properties
+
+    let url: URL
+
+    // MARK: - View
+
+    func makeNSView(context: Context) -> WKWebView {
+        return WKWebView()
+    }
+
+    func updateNSView(_ webView: WKWebView, context: Context) {
+        webView.load(url: self.url)
+    }
+}
+#else
 private struct WebViewRepresentable: UIViewRepresentable {
 
     // MARK: - Properties
@@ -43,7 +61,19 @@ private struct WebViewRepresentable: UIViewRepresentable {
     }
 
     func updateUIView(_ webView: WKWebView, context: Context) {
-        let request = URLRequest(url: self.url)
-        webView.load(request)
+        webView.load(url: self.url)
+    }
+}
+#endif
+
+// MARK: - Extension
+
+private extension WKWebView {
+
+    // MARK: - Methods
+
+    func load(url: URL) {
+        let request = URLRequest(url: url)
+        self.load(request)
     }
 }

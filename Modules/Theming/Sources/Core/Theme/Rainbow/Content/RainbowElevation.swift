@@ -6,7 +6,9 @@
 //  Copyright © 2025 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import UIKit
+#endif
 import SwiftUI
 
 struct RainbowElevation: Elevation {
@@ -86,6 +88,8 @@ private struct RainbowElevationShadow: ElevationShadow {
 }
 
 private struct RainbowColorToken: ColorToken {
+    #if os(iOS)
     let uiColor: UIColor = .red
+    #endif
     let color: Color = .red
 }

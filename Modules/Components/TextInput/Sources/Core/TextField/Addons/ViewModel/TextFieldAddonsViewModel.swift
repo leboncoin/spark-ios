@@ -6,6 +6,7 @@
 //  Copyright © 2024 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import Foundation
 import Combine
 @_spi(SI_SPI) import SparkCommon
@@ -92,3 +93,4 @@ final class TextFieldAddonsViewModel: ObservableObject, Updateable {
         }
     }
 }
+#endif

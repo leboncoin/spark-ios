@@ -6,6 +6,7 @@
 //  Copyright © 2024 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import UIKit
 
 public extension UIViewController {
@@ -39,3 +40,4 @@ public extension UIViewController {
         self.present(popoverViewControllerToPresent, animated: flag, completion: completion)
     }
 }
+#endif

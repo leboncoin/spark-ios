@@ -93,19 +93,28 @@ public struct MainView<OtherTab>: View where OtherTab: View {
             // Icon
             IconographyView()
                 .tabItem {
-                    Image(systemName: "photo.circle.fill")
-                    Text("Icons")
+                    Image(systemName: OperatingSystem.value(iOS: "photo.circle.fill", macOS: "photo"))
+                    Text(String.tabIcons)
                 }
 
             // Other Tab (used by SparkKit)
             self.otherTab?()
 
+            #if os(macOS)
+            // Themes
+            ThemesView()
+                .tabItem {
+                    Image(systemName: "paintpalette")
+                    Text(String.tabThemes)
+                }
+            #else
             // Other
             OtherView()
                 .tabItem {
                     Image(systemName: "ellipsis.circle")
-                    Text("Other")
+                    Text(String.tabOther)
                 }
+            #endif
         }
         .tint(Color.level1)
     }

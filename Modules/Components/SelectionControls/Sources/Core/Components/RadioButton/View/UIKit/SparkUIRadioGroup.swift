@@ -6,6 +6,7 @@
 //  Copyright © 2025 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import UIKit
 import Combine
 import SwiftUI
@@ -265,3 +266,4 @@ private extension SparkUIRadioButton {
         self.setIsSelected(isSelected, animated: animated)
     }
 }
+#endif

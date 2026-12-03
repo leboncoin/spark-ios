@@ -6,6 +6,7 @@
 //  Copyright © 2026 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 @testable import SparkTheming
 
 public extension ColorsNewGeneratedMock {
@@ -36,3 +37,4 @@ public extension ColorsNewGeneratedMock {
         return mock
     }
 }
+#endif

@@ -1,7 +1,7 @@
 {
   "images" : [
     {
-      "filename" : "gauge.png",
+      "filename" : "segmented-gauge.png",
       "idiom" : "universal"
     },
     {
@@ -11,7 +11,7 @@
           "value" : "dark"
         }
       ],
-      "filename" : "gauge 1.png",
+      "filename" : "segmented-gauge-dark.png",
       "idiom" : "universal"
     }
   ],

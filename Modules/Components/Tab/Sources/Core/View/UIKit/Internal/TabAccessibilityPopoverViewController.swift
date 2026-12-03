@@ -6,6 +6,7 @@
 //  Copyright © 2026 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import UIKit
 @_spi(SI_SPI) import SparkCommon
 
@@ -205,3 +206,4 @@ final class TabAccessibilityPopoverViewController: UIViewController, UIPopoverPr
         return .none
     }
 }
+#endif

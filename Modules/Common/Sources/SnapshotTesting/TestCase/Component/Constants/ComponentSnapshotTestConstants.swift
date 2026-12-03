@@ -6,6 +6,7 @@
 //  Copyright © 2023 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import UIKit
 
 /// The constants shared by all the component snapshot tests.
@@ -41,3 +42,4 @@ import UIKit
         public static let `default`: [UIContentSizeCategory] = [.large]
     }
 }
+#endif

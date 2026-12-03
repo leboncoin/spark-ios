@@ -6,6 +6,7 @@
 //  Copyright © 2024 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import UIKit
 
 final class ProgressTrackerAccessibilityUIControl: UIControl {
@@ -18,3 +19,4 @@ final class ProgressTrackerAccessibilityUIControl: UIControl {
         }
     }
 }
+#endif

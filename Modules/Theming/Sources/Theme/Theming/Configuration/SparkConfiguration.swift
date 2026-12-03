@@ -8,7 +8,7 @@
 
 import SparkTheming
 import Foundation
-import UIKit
+import SwiftUI
 
 public struct SparkConfiguration {
 

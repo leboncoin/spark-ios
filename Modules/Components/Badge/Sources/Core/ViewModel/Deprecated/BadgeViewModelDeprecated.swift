@@ -6,7 +6,6 @@
 //  Copyright © 2023 Leboncoin. All rights reserved.
 //
 
-import UIKit
 import Combine
 import SwiftUI
 import SparkTheming

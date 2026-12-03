@@ -6,12 +6,16 @@
 //  Copyright © 2025 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import UIKit
+#endif
 import SwiftUI
 
 // sourcery: AutoMockable
 public protocol TypographyFontToken: Hashable, Equatable {
+    #if os(iOS)
     var uiFont: UIFont { get }
+    #endif
     var font: Font { get }
 }
 
@@ -52,7 +56,9 @@ public extension Optional where Wrapped == any TypographyFontToken {
 // MARK: - Clear Token
 
 @_spi(SI_SPI) public struct TypographyFontTokenClear: TypographyFontToken {
+    #if os(iOS)
     public let uiFont: UIFont = .systemFont(ofSize: 14)
+    #endif
     public let font: Font = .body
 
     public init() {

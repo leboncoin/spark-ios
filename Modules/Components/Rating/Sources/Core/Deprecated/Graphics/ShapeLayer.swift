@@ -6,6 +6,7 @@
 //  Copyright © 2023 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import Foundation
 import UIKit
 
@@ -90,3 +91,4 @@ private extension UIEdgeInsets {
         return UIEdgeInsets(top: self.top, left: self.left - padding, bottom: self.bottom, right: self.right + padding)
     }
 }
+#endif

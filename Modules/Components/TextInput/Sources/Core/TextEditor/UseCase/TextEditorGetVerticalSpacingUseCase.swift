@@ -6,6 +6,7 @@
 //  Copyright © 2023 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import Foundation
 import SparkTheming
 @_spi(SI_SPI) import SparkCommon
@@ -25,3 +26,4 @@ final class TextEditorGetVerticalSpacingUseCase: TextEditorGetVerticalSpacingUse
         return (height - (font.uiFont.lineHeight)) / 2
     }
 }
+#endif

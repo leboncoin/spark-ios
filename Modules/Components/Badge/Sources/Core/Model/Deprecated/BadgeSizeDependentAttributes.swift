@@ -19,7 +19,6 @@ struct BadgeSizeDependentAttributes: Equatable {
     static func == (lhs: BadgeSizeDependentAttributes, rhs: BadgeSizeDependentAttributes) -> Bool {
         return lhs.offset == rhs.offset &&
         lhs.height == rhs.height &&
-        lhs.font.font == rhs.font.font &&
-        lhs.font.uiFont == rhs.font.uiFont
+        lhs.font.font == rhs.font.font
     }
 }

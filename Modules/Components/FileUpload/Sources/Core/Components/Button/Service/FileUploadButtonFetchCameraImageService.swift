@@ -12,6 +12,7 @@ struct FileUploadButtonFetchCameraImageService {
 
     // MARK: - Methods
 
+    #if os(iOS)
     func execute(_ image: UIImage) -> FileUpload {
         // Generate unique identifier for the camera photo
         let id = UUID().uuidString
@@ -59,4 +60,5 @@ struct FileUploadButtonFetchCameraImageService {
             )
         }
     }
+    #endif
 }

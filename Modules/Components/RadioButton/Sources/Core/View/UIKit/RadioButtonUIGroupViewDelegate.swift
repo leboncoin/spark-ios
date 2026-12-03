@@ -6,6 +6,7 @@
 //  Copyright © 2023 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import Foundation
 
 /// Delegate that receives changes of radio button ui group view
@@ -13,3 +14,4 @@ import Foundation
 public protocol RadioButtonUIGroupViewDelegate: AnyObject {
     func radioButtonGroup<ID: Hashable & Equatable & CustomStringConvertible>(_ radioButtonGroup: some RadioButtonUIGroupView<ID>, didChangeSelection item: ID)
 }
+#endif

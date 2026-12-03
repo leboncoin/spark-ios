@@ -1,7 +1,7 @@
 {
   "images" : [
     {
-      "filename" : "Tab.png",
+      "filename" : "tab.png",
       "idiom" : "universal"
     },
     {
@@ -11,7 +11,7 @@
           "value" : "dark"
         }
       ],
-      "filename" : "Tab 1.png",
+      "filename" : "tab-dark.png",
       "idiom" : "universal"
     }
   ],

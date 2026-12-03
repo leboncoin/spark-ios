@@ -169,6 +169,7 @@ public struct SparkFileUploadButton<Label>: View where Label: View {
             )
             self.files.appendIfUnique(newFiles)
         }
+        #if os(iOS)
         .fullScreenCover(isPresented: self.$showCamera) {
             FileUploadCameraPicker(isPresented: self.$showCamera) { image in
                 let newFile = self.services.fetchCameraImage.execute(image)
@@ -176,6 +177,7 @@ public struct SparkFileUploadButton<Label>: View where Label: View {
             }
             .ignoresSafeArea()
         }
+        #endif
         .task(id: self.photoSelection) {
             // Clear from current selection
             self.services.clearFiles.execute(
@@ -223,6 +225,7 @@ public struct SparkFileUploadButton<Label>: View where Label: View {
 
     @ViewBuilder
     private func photosButton() -> some View {
+        #if os(iOS)
         // Photos + Camera -> Menu
         if UIImagePickerController.isSourceTypeAvailable(.camera) {
             self.menu()
@@ -232,6 +235,12 @@ public struct SparkFileUploadButton<Label>: View where Label: View {
                 self.showPhotos = true
             })
         }
+        #else
+        // Photos only -> Button
+        self.button(action: {
+            self.showPhotos = true
+        })
+        #endif
     }
 
     @ViewBuilder
@@ -291,12 +300,14 @@ public struct SparkFileUploadButton<Label>: View where Label: View {
         if self.contentType.showPhotos {
 
             // Camera
+            #if os(iOS)
             if UIImagePickerController.isSourceTypeAvailable(.camera) {
                 Button(.buttonFromCamera, image: Image(spark: \.cameraOutline)) {
                     self.showCamera = true
                 }
                 .tint(.primary)
             }
+            #endif
 
             Button(.buttonFromPhotosApp, image: Image(spark: \.imageOutline)) {
                 self.showPhotos = true

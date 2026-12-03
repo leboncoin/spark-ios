@@ -6,6 +6,7 @@
 //  Copyright © 2025 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import UIKit
 
 /// A protocol for UIKit only that defines a value that can be scaled according to the current UI metrics
@@ -27,3 +28,4 @@ public protocol ScaledUIMetricable {
     /// - Returns: The scaled value adjusted according to the trait collection
     func scaledValue(for traitCollection: UITraitCollection?) -> Value
 }
+#endif

@@ -6,6 +6,7 @@
 //  Copyright © 2023 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import UIKit
 import Combine
 import SwiftUI
@@ -935,3 +936,4 @@ public final class SwitchUIView: UIView {
                                                  for: axis)
     }
 }
+#endif

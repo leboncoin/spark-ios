@@ -6,6 +6,7 @@
 //  Copyright © 2023 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import UIKit
 import Combine
 @_spi(SI_SPI) import SparkCommon
@@ -289,3 +290,4 @@ public final class SliderUIControl<V>: UIControl where V: BinaryFloatingPoint, V
         self.viewModel.decrementValue()
     }
 }
+#endif

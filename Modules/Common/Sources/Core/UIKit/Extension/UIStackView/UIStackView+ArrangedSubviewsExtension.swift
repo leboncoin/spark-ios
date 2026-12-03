@@ -6,6 +6,7 @@
 //  Copyright © 2023 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import Foundation
 import UIKit
 
@@ -34,3 +35,4 @@ import UIKit
         }
     }
 }
+#endif

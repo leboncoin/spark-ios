@@ -6,6 +6,7 @@
 //  Copyright © 2023 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import UIKit
 
 /// The custom UILabel which set the correct text or attributedText from the state of the UIControl.
@@ -211,3 +212,4 @@ import UIKit
         return self.storedAttributedText == attributedText
     }
 }
+#endif

@@ -16,7 +16,9 @@
 /// ```swift
 /// let button = SparkUIButton(theme: theme, style: MyCustomButtonStyle())
 /// ```
+#if os(iOS)
 public protocol SparkUIButtonStyle {
     /// Apply the style on the button passed in parameter.
     func apply(on button: SparkUIButton)
 }
+#endif

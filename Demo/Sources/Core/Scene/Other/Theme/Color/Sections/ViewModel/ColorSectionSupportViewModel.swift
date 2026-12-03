@@ -19,12 +19,12 @@ struct ColorSectionSupportViewModel: ColorSectionViewModelable {
         self.name = "Support"
         self.itemViewModels = [
             [
-                .init(name: "support", colorToken: color.support),
-                .init(name: "onSupport", colorToken: color.onSupport),
-                .init(name: "supportVariant", colorToken: color.supportVariant),
-                .init(name: "onSupportVariant", colorToken: color.onSupportVariant),
-                .init(name: "supportContainer", colorToken: color.supportContainer),
-                .init(name: "onSupportContainer", colorToken: color.onSupportContainer)
+                .init(group: "support", name: "support", colorToken: color.support),
+                .init(group: "support", name: "onSupport", colorToken: color.onSupport),
+                .init(group: "support", name: "supportVariant", colorToken: color.supportVariant),
+                .init(group: "support", name: "onSupportVariant", colorToken: color.onSupportVariant),
+                .init(group: "support", name: "supportContainer", colorToken: color.supportContainer),
+                .init(group: "support", name: "onSupportContainer", colorToken: color.onSupportContainer)
             ]
         ]
     }

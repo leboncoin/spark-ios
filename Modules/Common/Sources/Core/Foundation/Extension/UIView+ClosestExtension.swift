@@ -7,8 +7,11 @@
 //
 
 import Foundation
+#if os(iOS)
 import UIKit
+#endif
 
+#if os(iOS)
 @_spi(SI_SPI) public extension Array where Element: UIView {
 
     /// Returns the index of the array of views which is closest to the point.
@@ -16,6 +19,7 @@ import UIKit
         return self.map(\.frame).index(closestTo: location)
     }
 }
+#endif
 
 @_spi(SI_SPI) public extension Array where Element == CGRect {
     /// Returns the index of the array of rects which is closest to the point.

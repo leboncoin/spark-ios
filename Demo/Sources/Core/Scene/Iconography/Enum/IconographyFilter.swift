@@ -16,10 +16,18 @@ enum IconographyFilter: String, CaseIterable, Hashable {
     // MARK: - Properties
 
     var name: String {
-        switch self {
-        case .all: "All"
-        case .criteria: "Criteria"
-        case .global: "Global"
+        return switch self {
+        case .all: .iconographyFilterAll
+        case .criteria: .iconographyFilterCriteria
+        case .global: .iconographyFilterGlobal
+        }
+    }
+
+    var icon: String {
+        return switch self {
+        case .all: "square.grid.2x2"
+        case .criteria: "line.3.horizontal.decrease.circle"
+        case .global: "globe"
         }
     }
 }

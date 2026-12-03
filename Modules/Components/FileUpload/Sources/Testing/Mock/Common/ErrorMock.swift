@@ -6,6 +6,7 @@
 //  Copyright © 2026 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import Foundation
 
 enum ErrorMock: LocalizedError {
@@ -17,3 +18,4 @@ enum ErrorMock: LocalizedError {
         return "Error mocked !"
     }
 }
+#endif

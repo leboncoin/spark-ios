@@ -6,6 +6,7 @@
 //  Copyright © 2025 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import UIKit
 import SparkTheming
 
@@ -18,3 +19,4 @@ public extension UILabel {
         self.textColor = token.uiColor
     }
 }
+#endif

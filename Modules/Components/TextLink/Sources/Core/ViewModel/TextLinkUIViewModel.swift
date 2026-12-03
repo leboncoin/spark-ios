@@ -6,6 +6,7 @@
 //  Copyright © 2025 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import SwiftUI
 import SparkTheming
 
@@ -56,3 +57,4 @@ final class TextLinkUIViewModel: TextLinkCommonViewModel {
         )
     }
 }
+#endif

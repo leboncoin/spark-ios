@@ -6,6 +6,7 @@
 //  Copyright © 2023 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 @_spi(SI_SPI) @testable import SparkCommon
 import SwiftUI
 import UIKit
@@ -53,3 +54,4 @@ private extension AttributedString {
         return attributedString
     }
 }
+#endif

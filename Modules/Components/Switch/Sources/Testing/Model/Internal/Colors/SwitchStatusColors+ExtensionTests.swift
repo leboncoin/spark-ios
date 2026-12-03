@@ -6,6 +6,7 @@
 //  Copyright © 2023 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 @testable import SparkComponentSwitch
 import SparkTheming
 @_spi(SI_SPI) import SparkThemingTesting
@@ -24,3 +25,4 @@ extension SwitchStatusColors {
         )
     }
 }
+#endif

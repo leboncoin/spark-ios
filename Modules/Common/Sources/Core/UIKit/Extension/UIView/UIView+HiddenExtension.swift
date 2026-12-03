@@ -6,6 +6,7 @@
 //  Copyright © 2023 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import UIKit
 
 @_spi(SI_SPI) public extension UIView {
@@ -13,3 +14,4 @@ import UIKit
         return !self.isHidden
     }
 }
+#endif

@@ -9,8 +9,7 @@ This document provides comprehensive documentation for all Claude Code skills av
 3. [Component Development Skills](#component-development-skills)
 4. [Quality Assurance Skills](#quality-assurance-skills)
 5. [Git & Deployment Skills](#git--deployment-skills)
-6. [Demo App Skills](#demo-app-skills)
-7. [Release Skills](#release-skills)
+6. [Release Skills](#release-skills)
 
 ---
 
@@ -336,6 +335,25 @@ All component development skills support parameter-based targeting:
 
 ---
 
+### spark-demo-showcase
+
+**Purpose**: Create the documentation page of a component in the demo app, or migrate its current demo (`ComponentViewable`) to the new architecture (`ComponentShowcaseView`).
+
+**Usage**: `/spark-demo-showcase [component-name]`
+
+**Location**: `Demo/Sources/Core/Scene/Components/Components/{Name}/SwiftUI`
+
+**Reference**: `Components/Avatar`
+
+**Workflow**:
+1. Analyse the public API (inits, modifiers, enums) and the current demo
+2. Create the Model, ComponentView, Code, ConfigurationView, ShowcaseView and Links files
+3. Add the localized strings (`String+LocalizedExtension.swift`, `Localizable.xcstrings`)
+4. Plug the view in `ComponentsView+ComponentExtension.swift`
+5. Build with `make build-demo-app`
+
+---
+
 ### spark-component-snapshots-testing
 
 **Purpose**: Create or update snapshot tests for component.
@@ -424,27 +442,6 @@ description
 
 Co-Authored-By: Claude <noreply@anthropic.com>
 ```
-
----
-
-## Demo App Skills
-
-### spark-update-demo-code-syntax
-
-**Purpose**: Add or update code syntax examples in demo app for all components.
-
-**Usage**: `/spark-update-demo-code-syntax`
-
-**Prerequisites**: Must be run from `spark-ios-demo` folder
-
-**Location**: `Sources/Scene/Components/XXX/Tools/CodeSyntax`
-
-**Process** (for each component in `Sources/Scene/Components/`):
-1. Get all code syntaxes from component init documentation
-2. Put syntaxes in `XXXCodeSyntaxes` (SwiftUI) and `XXXUICodeSyntaxes` (UIKit)
-3. Create private static var for each syntax found
-
-**Applies to**: Both SwiftUI and UIKit views (if they exist)
 
 ---
 

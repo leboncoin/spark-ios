@@ -6,6 +6,7 @@
 //  Copyright © 2023 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 @testable import SparkTheming
 
 public extension DimsGeneratedMock {
@@ -34,3 +35,4 @@ public extension DimsGeneratedMock {
         return mock
     }
 }
+#endif

@@ -20,6 +20,7 @@ internal struct HighlightedRectangle: InsettableShape {
     // MARK: - Path
 
     func path(in rect: CGRect) -> Path {
+        #if os(iOS)
         let corners: UIRectCorner = self.isHighlighted ? [
             .topLeft,
             .topRight,
@@ -40,6 +41,18 @@ internal struct HighlightedRectangle: InsettableShape {
         )
 
         return Path(path.cgPath)
+        #else
+        let rect = rect.insetBy(dx: self.inset, dy: self.inset)
+        let radius = self.cornerRadius > 0 ? (self.cornerRadius - self.inset) : 0
+
+        return UnevenRoundedRectangle(
+            topLeadingRadius: radius,
+            bottomLeadingRadius: self.isHighlighted ? 0 : radius,
+            bottomTrailingRadius: radius,
+            topTrailingRadius: radius,
+            style: .circular
+        ).path(in: rect)
+        #endif
     }
 
     // MARK: - Insets

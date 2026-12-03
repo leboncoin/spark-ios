@@ -8,7 +8,6 @@
 
 import SparkTheming
 import Foundation
-import UIKit
 
 public struct DemoConfiguration {
 

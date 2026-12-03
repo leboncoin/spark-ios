@@ -7,7 +7,7 @@
 //
 
 import Combine
-import UIKit
+import SwiftUI
 @_spi(SI_SPI) import SparkCommon
 import SparkTheming
 

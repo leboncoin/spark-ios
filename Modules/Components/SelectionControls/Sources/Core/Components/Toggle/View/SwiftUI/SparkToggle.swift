@@ -302,7 +302,7 @@ public struct SparkToggle<Label>: View where Label: View {
                 self.viewModel.setup(
                     theme: self.deprecatedTheme ?? self.theme.value,
                     isOn: self.isOn,
-                    isOnOffSwitchLabelsEnabled: UIAccessibility.isOnOffSwitchLabelsEnabled,
+                    isOnOffSwitchLabelsEnabled: Self.isOnOffSwitchLabelsEnabled,
                     contrast: self.contrast,
                     isEnabled: self.isEnabled,
                     isCustomLabel: Label.self != EmptyView.self && Label.self != Text.self
@@ -314,14 +314,26 @@ public struct SparkToggle<Label>: View where Label: View {
             .onChange(of: self.isOn) {
                 self.viewModel.isOn = self.isOn
             }
+            #if os(iOS)
             .onChange(of: UIAccessibility.isOnOffSwitchLabelsEnabled) {
                 self.viewModel.isOnOffSwitchLabelsEnabled = UIAccessibility.isOnOffSwitchLabelsEnabled
             }
+            #endif
             .onChange(of: self.contrast) {
                 self.viewModel.contrast = self.contrast
             }
             .onChange(of: self.isEnabled) {
                 self.viewModel.isEnabled = self.isEnabled
             }
+    }
+
+    // MARK: - Private Properties
+
+    private static var isOnOffSwitchLabelsEnabled: Bool {
+        #if os(iOS)
+        return UIAccessibility.isOnOffSwitchLabelsEnabled
+        #else
+        return false
+        #endif
     }
 }

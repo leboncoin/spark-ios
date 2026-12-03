@@ -6,6 +6,7 @@
 //  Copyright © 2025 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import Foundation
 
 @_spi(SI_SPI) public extension CaseIterable where Self: Equatable {
@@ -16,3 +17,4 @@ import Foundation
         return Self.allCases.filter { $0 != self }.randomElement()!
     }
 }
+#endif

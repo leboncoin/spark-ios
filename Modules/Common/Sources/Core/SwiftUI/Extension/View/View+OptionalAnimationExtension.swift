@@ -14,7 +14,13 @@ import SwiftUI
 /// This function sets the given **Animation** as the **Transaction/animation**
 /// property of the thread's current **Transaction**.
 public func withOptionalAnimation<Result>(_ animation: Animation? = .default, _ body: () throws -> Result) rethrows -> Result {
-    if UIAccessibility.isReduceMotionEnabled {
+    #if os(iOS)
+    let isReduceMotionEnabled = UIAccessibility.isReduceMotionEnabled
+    #else
+    let isReduceMotionEnabled = NSWorkspace.shared.accessibilityDisplayShouldReduceMotion
+    #endif
+
+    if isReduceMotionEnabled {
         return try body()
     } else {
         return try withAnimation(animation, body)

@@ -6,6 +6,7 @@
 //  Copyright © 2025 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 @testable import SparkTheming
 
 public extension ElevationGeneratedMock {
@@ -86,3 +87,4 @@ public extension ElevationShadowGeneratedMock {
         return mock
     }
 }
+#endif

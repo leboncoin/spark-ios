@@ -6,6 +6,7 @@
 //  Copyright © 2023 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import UIKit
 
 /// The custom UIImageView which set the correct image from the state of the UIControl.
@@ -84,3 +85,4 @@ import UIKit
         self.storedImage = self.imageStates.value(for: status)
     }
 }
+#endif

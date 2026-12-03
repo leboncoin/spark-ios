@@ -6,6 +6,7 @@
 //  Copyright © 2023 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import UIKit
 
 /// Toggle view used for the radio button. When the toggle is pressed, a halo is rendered around the toggle.
@@ -106,3 +107,4 @@ private extension UIBezierPath {
         return UIBezierPath(arcCenter: arcCenter, radius: radius, startAngle: 0, endAngle: CGFloat.pi * 2, clockwise: true)
     }
 }
+#endif

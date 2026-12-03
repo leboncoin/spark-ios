@@ -12,20 +12,27 @@ final class ColorViewModel: ObservableObject {
 
     // MARK: - Properties
 
-    @Published private(set) var sectionViewModels = [any ColorSectionViewModelable]()
+    @Published private(set) var sections = [ThemeTokenSection<ColorItemViewModel>]()
 
     var theme: (any Theme)? {
         didSet {
-            self.updateSectionViewModels()
+            self.updateSections()
         }
     }
 
     // MARK: - Methods
 
-    private func updateSectionViewModels() {
+    private func updateSections() {
         guard let theme = self.theme else {
             return
         }
-        self.sectionViewModels = ColorSectionType.allCases.map { $0.viewModel(theme: theme) }
+
+        self.sections = ColorSectionType.allCases.map {
+            let viewModel = $0.viewModel(theme: theme)
+            return ThemeTokenSection(
+                title: viewModel.name,
+                items: Array(viewModel.itemViewModels.joined())
+            )
+        }
     }
 }

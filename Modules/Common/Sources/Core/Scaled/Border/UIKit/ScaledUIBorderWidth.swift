@@ -6,6 +6,7 @@
 //  Copyright © 2025 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import UIKit
 
 /// A property wrapper for UIKit only that scales border width values based on the device's screen metrics
@@ -102,3 +103,4 @@ import UIKit
         return self._width.scaledValue(for: traitCollection)
     }
 }
+#endif
