@@ -15,9 +15,9 @@ import UIKit
 import SwiftUI
 
 enum TabScenarioOtherSnapshotTests: String, CaseIterable {
-    case test1
-    case test2
-    case test3
+    case testAddSegment
+    case testInsertSegment
+    case testRemoveSegment
 
     // MARK: - Type Alias
 
@@ -27,25 +27,21 @@ enum TabScenarioOtherSnapshotTests: String, CaseIterable {
 
     func configuration() -> [TabConfigurationOtherSnapshotTests] {
         switch self {
-        case .test1:
-            return self.test1()
-        case .test2:
-            return self.test2()
-        case .test3:
-            return self.test3()
+        case .testAddSegment:
+            return self.testAddSegment()
+        case .testInsertSegment:
+            return self.testInsertSegment()
+        case .testRemoveSegment:
+            return self.testRemoveSegment()
         }
     }
 
     // MARK: - Scenarios
 
-    /// Test 1
+    /// Add Segment
     ///
     /// Description: To test addSegment operations
-    ///
-    /// Content:
-    ///  - operation: addSegment
-    ///  - contentType: all
-    private func test1() -> [TabConfigurationOtherSnapshotTests] {
+    private func testAddSegment() -> [TabConfigurationOtherSnapshotTests] {
         let contentTypes = TabUIOperationContentType.allCases
 
         return contentTypes.map { contentType in
@@ -57,15 +53,10 @@ enum TabScenarioOtherSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 2
+    /// Insert Segment
     ///
     /// Description: To test insertSegment operations at different positions
-    ///
-    /// Content:
-    ///  - operation: insertSegment
-    ///  - insertPosition: all
-    ///  - contentType: default
-    private func test2() -> [TabConfigurationOtherSnapshotTests] {
+    private func testInsertSegment() -> [TabConfigurationOtherSnapshotTests] {
         let insertPositions = TabUIInsertPosition.allCases
 
         return insertPositions.map { insertPosition in
@@ -77,14 +68,10 @@ enum TabScenarioOtherSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 3
+    /// Remove Segment
     ///
     /// Description: To test removeSegment operations at different positions
-    ///
-    /// Content:
-    ///  - operation: removeSegment
-    ///  - removePosition: all
-    private func test3() -> [TabConfigurationOtherSnapshotTests] {
+    private func testRemoveSegment() -> [TabConfigurationOtherSnapshotTests] {
         let removePositions = TabUIRemovePosition.allCases
 
         return removePositions.map { removePosition in

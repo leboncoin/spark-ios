@@ -13,10 +13,10 @@ import UIKit
 import SwiftUI
 
 enum RatingInputScenarioSnapshotTests: String, CaseIterable {
-    case test1
-    case test2
-    case test3
-    case test4
+    case testStates
+    case testValues
+    case testModes
+    case testA11ySizes
     case documentation
 
     // MARK: - Properties
@@ -33,14 +33,14 @@ enum RatingInputScenarioSnapshotTests: String, CaseIterable {
 
     func configuration() -> [RatingInputConfigurationSnapshotTests] {
         switch self {
-        case .test1:
-            return self.test1()
-        case .test2:
-            return self.test2()
-        case .test3:
-            return self.test3()
-        case .test4:
-            return self.test4()
+        case .testStates:
+            return self.testStates()
+        case .testValues:
+            return self.testValues()
+        case .testModes:
+            return self.testModes()
+        case .testA11ySizes:
+            return self.testA11ySizes()
         case .documentation:
             return self.documentation()
         }
@@ -48,16 +48,10 @@ enum RatingInputScenarioSnapshotTests: String, CaseIterable {
 
     // MARK: - Scenarios
 
-    /// Test 1
+    /// States
     ///
     /// Description: To test enabled/disabled & light/dark
-    ///
-    /// Content:
-    ///  - enabled: all
-    ///  - value : default
-    ///  - mode : default
-    ///  - size : default
-    private func test1() -> [RatingInputConfigurationSnapshotTests] {
+    private func testStates() -> [RatingInputConfigurationSnapshotTests] {
         let areDisabled = Bool.allCases
 
         return areDisabled.map { isDisabled in
@@ -68,16 +62,10 @@ enum RatingInputScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 2
+    /// Values
     ///
     /// Description: To test all values
-    ///
-    /// Content:
-    ///  - enabled: default
-    ///  - value : all
-    ///  - mode : default
-    ///  - size : default
-    private func test2() -> [RatingInputConfigurationSnapshotTests] {
+    private func testValues() -> [RatingInputConfigurationSnapshotTests] {
         let values = RatingValues.inputAllCases
 
         return values.map { value in
@@ -88,16 +76,10 @@ enum RatingInputScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 3
+    /// Modes
     ///
     /// Description: To light/dark
-    ///
-    /// Content:
-    ///  - enabled: default
-    ///  - value : default
-    ///  - mode : all
-    ///  - size : default
-    private func test3() -> [RatingInputConfigurationSnapshotTests] {
+    private func testModes() -> [RatingInputConfigurationSnapshotTests] {
         return [
             .init(
                 scenario: self,
@@ -106,16 +88,10 @@ enum RatingInputScenarioSnapshotTests: String, CaseIterable {
         ]
     }
 
-    /// Test 4
+    /// A11y sizes
     ///
     /// Description: To all a11y sizes
-    ///
-    /// Content:
-    ///  - enabled: default
-    ///  - value : default
-    ///  - mode : default
-    ///  - size : all
-    private func test4() -> [RatingInputConfigurationSnapshotTests] {
+    private func testA11ySizes() -> [RatingInputConfigurationSnapshotTests] {
         return [
             .init(
                 scenario: self,

@@ -15,10 +15,10 @@ import UIKit
 import SwiftUI
 
 enum BadgeScenarioSnapshotTests: String, CaseIterable {
-    case test1
-    case test2
-    case test3
-    case test4
+    case testIntents
+    case testSizesContentsAndBorders
+    case testA11ySizes
+    case testAttach
     case documentation
 
     // MARK: - Type Alias
@@ -35,14 +35,14 @@ enum BadgeScenarioSnapshotTests: String, CaseIterable {
 
     func configuration() -> [BadgeConfigurationSnapshotTests] {
         switch self {
-        case .test1:
-            return self.test1()
-        case .test2:
-            return self.test2()
-        case .test3:
-            return self.test3()
-        case .test4:
-            return self.test4()
+        case .testIntents:
+            return self.testIntents()
+        case .testSizesContentsAndBorders:
+            return self.testSizesContentsAndBorders()
+        case .testA11ySizes:
+            return self.testA11ySizes()
+        case .testAttach:
+            return self.testAttach()
         case .documentation:
             return self.documentation()
         }
@@ -50,18 +50,10 @@ enum BadgeScenarioSnapshotTests: String, CaseIterable {
 
     // MARK: - Scenarios
 
-    /// Test 1
+    /// Intents
     ///
     /// Description: To test all intents
-    ///
-    /// Content:
-    ///  - intents: all
-    ///  - size: default
-    ///  - content: default
-    ///  - isBorder: default
-    ///  - mode: all
-    ///  - size: default
-    private func test1() -> [BadgeConfigurationSnapshotTests] {
+    private func testIntents() -> [BadgeConfigurationSnapshotTests] {
         let intents = BadgeIntent.allCases
 
         return intents.map { intent in
@@ -73,18 +65,10 @@ enum BadgeScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 2
+    /// SizesContentsAndBorders
     ///
     /// Description: To test all sizes + content + isBorder
-    ///
-    /// Content:
-    ///  - intents: default
-    ///  - size: all
-    ///  - content: all
-    ///  - isBorder: all
-    ///  - mode: default
-    ///  - size: default
-    private func test2() -> [BadgeConfigurationSnapshotTests] {
+    private func testSizesContentsAndBorders() -> [BadgeConfigurationSnapshotTests] {
         let sizes = BadgeSize.allCases
         let contents = BadgeContent.allCases
         let isBorders = Bool.allCases
@@ -103,18 +87,10 @@ enum BadgeScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 3
+    /// A11ySizes
     ///
     /// Description: To test a11y sizes
-    ///
-    /// Content:
-    ///  - intents: default
-    ///  - size: all
-    ///  - content: value + withoutValue
-    ///  - isBorder: default
-    ///  - mode: default
-    ///  - size: all
-    private func test3() -> [BadgeConfigurationSnapshotTests] {
+    private func testA11ySizes() -> [BadgeConfigurationSnapshotTests] {
         let sizes = BadgeSize.allCases
 
         return sizes.map { size in
@@ -126,13 +102,10 @@ enum BadgeScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 4
+    /// Attach
     ///
     /// Description: To test attach
-    ///
-    /// Content:
-    ///  - attachPosition: all
-    private func test4() -> [BadgeConfigurationSnapshotTests] {
+    private func testAttach() -> [BadgeConfigurationSnapshotTests] {
         let positions = BadgePosition.allCases
 
         return positions.map { position in

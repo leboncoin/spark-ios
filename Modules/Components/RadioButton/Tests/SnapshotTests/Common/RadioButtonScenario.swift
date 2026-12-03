@@ -11,34 +11,34 @@ import Foundation
 @_spi(SI_SPI) @testable import SparkCommonSnapshotTesting
 
 enum RadioButtonScenario: String {
-    case test1
-    case test2
-    case test3
-    case test4
-    case test5
+    case testIntents
+    case testLayoutsAndAlignments
+    case testA11ySizes
+    case testExpandedContainer
+    case testTapArea
 
     var configurations: [RadioButtonScenarioConfiguration] {
         switch self {
-        case .test1:
-            return self.createTest1Configurations()
-        case .test2:
-            return self.createTest2Configurations()
-        case .test3:
-            return self.createTest3Configurations()
-        case .test4:
-            return self.createTest4Configurations()
-        case .test5:
-            return self.createTest5Configurations()
+        case .testIntents:
+            return self.createTestIntentsConfigurations()
+        case .testLayoutsAndAlignments:
+            return self.createTestLayoutsAndAlignmentsConfigurations()
+        case .testA11ySizes:
+            return self.createTestA11ySizesConfigurations()
+        case .testExpandedContainer:
+            return self.createTestExpandedContainerConfigurations()
+        case .testTapArea:
+            return self.createTestTapAreaConfigurations()
         }
     }
 
-    private func createTest1Configurations() -> [RadioButtonScenarioConfiguration] {
+    private func createTestIntentsConfigurations() -> [RadioButtonScenarioConfiguration] {
         var configurations = [RadioButtonScenarioConfiguration]()
         let radioButtons = self.createRadioButtonConfigurations()
         for intent in RadioButtonIntent.allCases {
             configurations.append(
                 .init(
-                    description: "Test1",
+                    description: "TestIntents",
                     intent: intent,
                     radioButtons: radioButtons,
                     groupLayout: .vertical,
@@ -53,14 +53,14 @@ enum RadioButtonScenario: String {
         return configurations
     }
 
-    private func createTest2Configurations() -> [RadioButtonScenarioConfiguration] {
+    private func createTestLayoutsAndAlignmentsConfigurations() -> [RadioButtonScenarioConfiguration] {
         var configurations = [RadioButtonScenarioConfiguration]()
         let radioButtons = self.createRadioButtonConfigurations(highlightIsSelected: true)
         for groupLayout in [RadioButtonGroupLayout.horizontal, .vertical] {
             for labelAlignment in [RadioButtonLabelAlignment.leading, .trailing] {
                 configurations.append(
                     .init(
-                        description: "Test2",
+                        description: "TestLayoutsAndAlignments",
                         intent: .main,
                         radioButtons: radioButtons,
                         groupLayout: groupLayout,
@@ -76,13 +76,13 @@ enum RadioButtonScenario: String {
         return configurations
     }
 
-    private func createTest3Configurations() -> [RadioButtonScenarioConfiguration] {
+    private func createTestA11ySizesConfigurations() -> [RadioButtonScenarioConfiguration] {
         var configurations = [RadioButtonScenarioConfiguration]()
         let radioButtons = self.createRadioButtonConfigurations()
         for groupLayout in [RadioButtonGroupLayout.horizontal, .vertical] {
             configurations.append(
                 .init(
-                    description: "Test3",
+                    description: "TestA11ySizes",
                     intent: .danger,
                     radioButtons: radioButtons,
                     groupLayout: groupLayout,
@@ -97,13 +97,13 @@ enum RadioButtonScenario: String {
         return configurations
     }
 
-    private func createTest4Configurations() -> [RadioButtonScenarioConfiguration] {
+    private func createTestExpandedContainerConfigurations() -> [RadioButtonScenarioConfiguration] {
         var configurations = [RadioButtonScenarioConfiguration]()
         let radioButtons = self.createRadioButtonConfigurations()
         for groupLayout in [RadioButtonGroupLayout.horizontal, .vertical] {
             configurations.append(
                 .init(
-                    description: "Test4",
+                    description: "TestExpandedContainer",
                     intent: .main,
                     radioButtons: radioButtons,
                     groupLayout: groupLayout,
@@ -118,14 +118,14 @@ enum RadioButtonScenario: String {
         return configurations
     }
 
-    private func createTest5Configurations() -> [RadioButtonScenarioConfiguration] {
+    private func createTestTapAreaConfigurations() -> [RadioButtonScenarioConfiguration] {
         var configurations = [RadioButtonScenarioConfiguration]()
         let radioButtons = self.createRadioButtonConfigurations()
         for groupLayout in [RadioButtonGroupLayout.horizontal, .vertical] {
             for labelAlignment in [RadioButtonLabelAlignment.leading, .trailing] {
                 configurations.append(
                     .init(
-                        description: "Test5",
+                        description: "TestTapArea",
                         intent: .main,
                         radioButtons: radioButtons,
                         groupLayout: groupLayout,

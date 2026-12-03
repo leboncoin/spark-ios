@@ -15,13 +15,13 @@ import UIKit
 import SwiftUI
 
 enum InputOTPScenarioSnapshotTests: String, CaseIterable {
-    case test1
-    case test2
-    case test3
-    case test4
-    case test5
-    case test6
-    case test7
+    case testValues
+    case testDigits
+    case testCodeTypes
+    case testError
+    case testEnabledStates
+    case testModes
+    case testA11ySizes
     case documentation
 
     // MARK: - Type Alias
@@ -38,20 +38,20 @@ enum InputOTPScenarioSnapshotTests: String, CaseIterable {
 
     func configuration() -> [InputOTPConfigurationSnapshotTests] {
         switch self {
-        case .test1:
-            return self.test1()
-        case .test2:
-            return self.test2()
-        case .test3:
-            return self.test3()
-        case .test4:
-            return self.test4()
-        case .test5:
-            return self.test5()
-        case .test6:
-            return self.test6()
-        case .test7:
-            return self.test7()
+        case .testValues:
+            return self.testValues()
+        case .testDigits:
+            return self.testDigits()
+        case .testCodeTypes:
+            return self.testCodeTypes()
+        case .testError:
+            return self.testError()
+        case .testEnabledStates:
+            return self.testEnabledStates()
+        case .testModes:
+            return self.testModes()
+        case .testA11ySizes:
+            return self.testA11ySizes()
         case .documentation:
             return self.documentation()
         }
@@ -59,11 +59,11 @@ enum InputOTPScenarioSnapshotTests: String, CaseIterable {
 
     // MARK: - Scenarios
 
-    /// Test 1.
+    /// Values
     ///
     /// Description: Test all value variations from empty to full
     ///
-    private func test1() -> [InputOTPConfigurationSnapshotTests] {
+    private func testValues() -> [InputOTPConfigurationSnapshotTests] {
         let values = ["", "1", "12", "123", "1234", "12345", "123456"]
 
         return values.map { value in
@@ -74,11 +74,11 @@ enum InputOTPScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 2
+    /// Digits
     ///
     /// Description: Test all digit configurations with mocked values
     ///
-    private func test2() -> [InputOTPConfigurationSnapshotTests] {
+    private func testDigits() -> [InputOTPConfigurationSnapshotTests] {
         let digits = InputOTPDigits.allCases
 
         return digits.map { digit in
@@ -90,11 +90,11 @@ enum InputOTPScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 3
+    /// CodeTypes
     ///
     /// Description: Test all code type configurations with mocked values
     ///
-    private func test3() -> [InputOTPConfigurationSnapshotTests] {
+    private func testCodeTypes() -> [InputOTPConfigurationSnapshotTests] {
         let codeTypes = InputOTPCodeType.allCases
 
         return codeTypes.map { codeType in
@@ -106,11 +106,11 @@ enum InputOTPScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 4
+    /// Error
     ///
     /// Description: Test error state
     ///
-    private func test4() -> [InputOTPConfigurationSnapshotTests] {
+    private func testError() -> [InputOTPConfigurationSnapshotTests] {
         let onErrorStates = [false, true]
 
         return onErrorStates.map { onError in
@@ -121,11 +121,11 @@ enum InputOTPScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 5
+    /// EnabledStates
     ///
     /// Description: Test enabled/disabled states
     ///
-    private func test5() -> [InputOTPConfigurationSnapshotTests] {
+    private func testEnabledStates() -> [InputOTPConfigurationSnapshotTests] {
         let isEnabledStates = [true, false]
 
         return isEnabledStates.map { isEnabled in
@@ -136,11 +136,11 @@ enum InputOTPScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 6
+    /// Modes
     ///
     /// Description: Test all display modes
     ///
-    private func test6() -> [InputOTPConfigurationSnapshotTests] {
+    private func testModes() -> [InputOTPConfigurationSnapshotTests] {
         return [
             .init(
                 scenario: self,
@@ -149,11 +149,11 @@ enum InputOTPScenarioSnapshotTests: String, CaseIterable {
         ]
     }
 
-    /// Test 7
+    /// A11ySizes
     ///
     /// Description: Test all accessibility sizes
     ///
-    private func test7() -> [InputOTPConfigurationSnapshotTests] {
+    private func testA11ySizes() -> [InputOTPConfigurationSnapshotTests] {
         return [
             .init(
                 scenario: self,

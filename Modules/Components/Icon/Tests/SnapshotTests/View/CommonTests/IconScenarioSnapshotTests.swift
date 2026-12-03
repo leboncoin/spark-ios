@@ -16,8 +16,8 @@ import UIKit
 import SwiftUI
 
 enum IconScenarioSnapshotTests: String, CaseIterable {
-    case test1
-    case test2
+    case testIntents
+    case testSizes
     case documentation
 
     // MARK: - Type Alias
@@ -34,10 +34,10 @@ enum IconScenarioSnapshotTests: String, CaseIterable {
 
     func configuration() -> [IconConfigurationSnapshotTests] {
         switch self {
-        case .test1:
-            return self.test1()
-        case .test2:
-            return self.test2()
+        case .testIntents:
+            return self.testIntents()
+        case .testSizes:
+            return self.testSizes()
         case .documentation:
             return self.documentation()
         }
@@ -45,16 +45,10 @@ enum IconScenarioSnapshotTests: String, CaseIterable {
 
     // MARK: - Scenarios
 
-    /// Test 1
+    /// Intents
     ///
     /// Description: To test all intents
-    ///
-    /// Content:
-    ///  - intents: all
-    ///  - sizes: default
-    ///  - mode: all
-    ///  - size: default
-    private func test1() -> [IconConfigurationSnapshotTests] {
+    private func testIntents() -> [IconConfigurationSnapshotTests] {
         let intents = IconTestingIntent.allCases
 
         return intents.map { intent in
@@ -66,16 +60,10 @@ enum IconScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 2
+    /// Sizes
     ///
     /// Description: To test all sizes
-    ///
-    /// Content:
-    ///  - intents: default
-    ///  - sizes: all
-    ///  - mode: default
-    ///  - size: all
-    private func test2() -> [IconConfigurationSnapshotTests] {
+    private func testSizes() -> [IconConfigurationSnapshotTests] {
         let sizes = IconTestingSize.allCases
 
         return sizes.map { size in

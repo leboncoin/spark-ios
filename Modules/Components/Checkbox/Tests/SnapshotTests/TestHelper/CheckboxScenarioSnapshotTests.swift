@@ -11,10 +11,10 @@ import UIKit
 @_spi(SI_SPI) import SparkCommonSnapshotTesting
 
 enum CheckboxScenarioSnapshotTests: String, CaseIterable {
-    case test1
-    case test2
-    case test3
-    case test4
+    case testIntents
+    case testStates
+    case testLabelResilience
+    case testA11ySizes
 
     // MARK: - Type Alias
 
@@ -24,32 +24,23 @@ enum CheckboxScenarioSnapshotTests: String, CaseIterable {
 
     func configuration(isSwiftUIComponent: Bool = false) -> [CheckboxConfigurationSnapshotTests] {
         switch self {
-        case .test1:
-            return self.test1()
-        case .test2:
-            return self.test2(isSwiftUIComponent: isSwiftUIComponent)
-        case .test3:
-            return self.test3()
-        case .test4:
-            return self.test4()
+        case .testIntents:
+            return self.testIntents()
+        case .testStates:
+            return self.testStates(isSwiftUIComponent: isSwiftUIComponent)
+        case .testLabelResilience:
+            return self.testLabelResilience()
+        case .testA11ySizes:
+            return self.testA11ySizes()
         }
     }
 
     // MARK: - Scenarios
 
-    /// Test 1
+    /// Intents
     ///
     /// Description: To test all intents
-    ///
-    /// Content:
-    ///  - intent: all
-    ///  - selectionState: selected
-    ///  - state: enabled
-    ///  - alignment: left
-    ///  - text: normal text
-    ///  - modes: all
-    ///  - sizes (accessibility): default
-    private func test1() -> [CheckboxConfigurationSnapshotTests] {
+    private func testIntents() -> [CheckboxConfigurationSnapshotTests] {
         let intents = CheckboxIntent.allCases
 
         return intents.map { intent in
@@ -67,19 +58,10 @@ enum CheckboxScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 2
+    /// States
     ///
     /// Description: To test all states (content and component)
-    ///
-    /// Content:
-    ///  - intent: all
-    ///  - selectionState: selected
-    ///  - state: enabled
-    ///  - alignment: left
-    ///  - text: normal text
-    ///  - modes: all
-    ///  - sizes (accessibility): default
-    private func test2(isSwiftUIComponent: Bool) -> [CheckboxConfigurationSnapshotTests] {
+    private func testStates(isSwiftUIComponent: Bool) -> [CheckboxConfigurationSnapshotTests] {
         let selectionStates = CheckboxSelectionState.allCases
         let states = isSwiftUIComponent ? [.enabled, .disabled] : CheckboxState.allCases
 
@@ -100,19 +82,10 @@ enum CheckboxScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 3
+    /// LabelResilience
     ///
     /// Description: To test label resilience
-    ///
-    /// Content:
-    ///  - intent: all
-    ///  - selectionState: selected
-    ///  - state: enabled
-    ///  - alignment: left
-    ///  - text: normal text
-    ///  - modes: all
-    ///  - sizes (accessibility): default
-    private func test3() -> [CheckboxConfigurationSnapshotTests] {
+    private func testLabelResilience() -> [CheckboxConfigurationSnapshotTests] {
         let texts = TextType.allCases
         let alignments = CheckboxAlignment.allCases
 
@@ -133,19 +106,10 @@ enum CheckboxScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 4
+    /// A11ySizes
     ///
     /// Description: To test a11y sizes
-    ///
-    /// Content:
-    ///  - intent: all
-    ///  - selectionState: selected
-    ///  - state: enabled
-    ///  - alignment: left
-    ///  - text: normal text
-    ///  - modes: all
-    ///  - sizes (accessibility): default
-    private func test4() -> [CheckboxConfigurationSnapshotTests] {
+    private func testA11ySizes() -> [CheckboxConfigurationSnapshotTests] {
         return [.init(
             scenario: self,
             intent: .main,

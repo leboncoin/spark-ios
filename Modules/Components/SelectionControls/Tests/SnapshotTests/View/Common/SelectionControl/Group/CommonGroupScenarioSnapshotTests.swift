@@ -14,11 +14,11 @@ import UIKit
 import SwiftUI
 
 enum CommonGroupScenarioSnapshotTests: String, CaseIterable {
-    case test1
-    case test2
-    case test3
-    case test4
-    case test5
+    case testStatus
+    case testIntents
+    case testLabelLengths
+    case testModes
+    case testA11ySizes
     case documentation
 
     // MARK: - Type Alias
@@ -29,16 +29,16 @@ enum CommonGroupScenarioSnapshotTests: String, CaseIterable {
 
     func configuration() throws -> [CommonGroupConfigurationSnapshotTests] {
         switch self {
-        case .test1:
-            return self.test1()
-        case .test2:
-            return self.test2()
-        case .test3:
-            return self.test3()
-        case .test4:
-            return self.test4()
-        case .test5:
-            return self.test5()
+        case .testStatus:
+            return self.testStatus()
+        case .testIntents:
+            return self.testIntents()
+        case .testLabelLengths:
+            return self.testLabelLengths()
+        case .testModes:
+            return self.testModes()
+        case .testA11ySizes:
+            return self.testA11ySizes()
         case .documentation:
             return self.documentation()
         }
@@ -52,18 +52,10 @@ enum CommonGroupScenarioSnapshotTests: String, CaseIterable {
 
     // MARK: - Scenarios
 
-    /// Test 1
+    /// Status
     ///
     /// Description: To test all status
-    ///
-    /// Content:
-    /// - status : **all**
-    /// - content resilience : short label
-    /// - axis: default
-    /// - intent: default
-    /// - mode : light
-    /// - a11y size : medium
-    private func test1() -> [CommonGroupConfigurationSnapshotTests] {
+    private func testStatus() -> [CommonGroupConfigurationSnapshotTests] {
         let statutes = CommonStatus.allCases
 
         return statutes.map { status in
@@ -77,18 +69,10 @@ enum CommonGroupScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 2
+    /// Intents
     ///
     /// Description: To test all intent
-    ///
-    /// Content:
-    /// - status : enabled
-    /// - content resilience : short label
-    /// - axis: default
-    /// - intent: **all**
-    /// - mode : light
-    /// - a11y size : medium
-    private func test2() -> [CommonGroupConfigurationSnapshotTests] {
+    private func testIntents() -> [CommonGroupConfigurationSnapshotTests] {
         let intents = CheckboxIntent.allCases
 
         return intents.map { intent in
@@ -102,18 +86,10 @@ enum CommonGroupScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 3
+    /// Label Lengths
     ///
     /// Description: To test different length of labels
-    ///
-    /// Content:
-    /// - status : enabled
-    /// - **content resilience : **all**
-    /// - **axis**: **all**
-    /// - intent: default
-    /// - mode : light
-    /// - a11y size : medium
-    private func test3() -> [CommonGroupConfigurationSnapshotTests] {
+    private func testLabelLengths() -> [CommonGroupConfigurationSnapshotTests] {
         let contentResiliences = CommonGroupContentResilience.allCases
         let axises = CheckboxGroupAxis.allCases
 
@@ -130,18 +106,10 @@ enum CommonGroupScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 4
+    /// Modes
     ///
     /// Description: To test dark and light mode
-    ///
-    /// Content:
-    /// - status : enabled
-    /// - content resilience : short label
-    /// - axis: default
-    /// - intent: default
-    /// - **mode : **all**
-    /// - a11y size : medium
-    private func test4() -> [CommonGroupConfigurationSnapshotTests] {
+    private func testModes() -> [CommonGroupConfigurationSnapshotTests] {
         let modes = ComponentSnapshotTestConstants.Modes.all
 
         return modes.map { mode in
@@ -156,18 +124,10 @@ enum CommonGroupScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 5
+    /// A11y sizes
     ///
     /// Description: To test a11y sizes
-    ///
-    /// Content:
-    /// - status : enabled
-    /// - content resilience : short label
-    /// - axis: default
-    /// - intent: default
-    /// - mode : light
-    /// - **a11y size : **all**
-    private func test5() -> [CommonGroupConfigurationSnapshotTests] {
+    private func testA11ySizes() -> [CommonGroupConfigurationSnapshotTests] {
         let sizes = ComponentSnapshotTestConstants.Sizes.all
 
         return sizes.map { size in

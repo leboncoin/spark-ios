@@ -16,11 +16,11 @@ import UIKit
 import SwiftUI
 
 enum SegmentedGaugeScenarioSnapshotTests: String, CaseIterable {
-    case test1
-    case test2
-    case test3
-    case test4
-    case test5
+    case testAlignments
+    case testSegmentsAndMarker
+    case testSizes
+    case testTypesAndModes
+    case testContents
 
     case documentation
 
@@ -38,16 +38,16 @@ enum SegmentedGaugeScenarioSnapshotTests: String, CaseIterable {
 
     func configuration() -> [SegmentedGaugeConfigurationSnapshotTests] {
         switch self {
-        case .test1:
-            return self.test1()
-        case .test2:
-            return self.test2()
-        case .test3:
-            return self.test3()
-        case .test4:
-            return self.test4()
-        case .test5:
-            return self.test5()
+        case .testAlignments:
+            return self.testAlignments()
+        case .testSegmentsAndMarker:
+            return self.testSegmentsAndMarker()
+        case .testSizes:
+            return self.testSizes()
+        case .testTypesAndModes:
+            return self.testTypesAndModes()
+        case .testContents:
+            return self.testContents()
         case .documentation:
             return self.documentation()
         }
@@ -55,20 +55,10 @@ enum SegmentedGaugeScenarioSnapshotTests: String, CaseIterable {
 
     // MARK: - Scenarios
 
-    /// Test 1
+    /// Alignments
     ///
     /// Description: Test all alignments
-    ///
-    /// Content:
-    ///  - alignment: all
-    ///  - content: default
-    ///  - withMarker: default
-    ///  - segments: default
-    ///  - size: default
-    ///  - type: default
-    ///  - mode: default
-    ///  - size: all
-    private func test1() -> [SegmentedGaugeConfigurationSnapshotTests] {
+    private func testAlignments() -> [SegmentedGaugeConfigurationSnapshotTests] {
         let alignments = SegmentedGaugeAlignment.allCases
 
         return alignments.map { alignment in
@@ -80,20 +70,10 @@ enum SegmentedGaugeScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 2
+    /// Segments And Marker
     ///
     /// Description: Test all segments and all withMarker
-    ///
-    /// Content:
-    ///  - alignment: default
-    ///  - content: default
-    ///  - withMarker: all
-    ///  - segments: all
-    ///  - size: default
-    ///  - type: default
-    ///  - mode: default
-    ///  - size: default
-    private func test2() -> [SegmentedGaugeConfigurationSnapshotTests] {
+    private func testSegmentsAndMarker() -> [SegmentedGaugeConfigurationSnapshotTests] {
         let segments = SegmentedGaugeSegments.allCases
         let withMarkers = Bool.allCases
 
@@ -108,20 +88,10 @@ enum SegmentedGaugeScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 3
+    /// Sizes
     ///
     /// Description: Test all sizes
-    ///
-    /// Content:
-    ///  - alignment: default
-    ///  - content: default
-    ///  - withMarker: default
-    ///  - segments: default
-    ///  - size: all
-    ///  - type: default
-    ///  - mode: default
-    ///  - size: default
-    private func test3() -> [SegmentedGaugeConfigurationSnapshotTests] {
+    private func testSizes() -> [SegmentedGaugeConfigurationSnapshotTests] {
         let sizes = SegmentedGaugeSize.allCases
 
         return sizes.map { size in
@@ -133,20 +103,10 @@ enum SegmentedGaugeScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 4
+    /// Types And Modes
     ///
     /// Description: Test all type and withMarker and all modes
-    ///
-    /// Content:
-    ///  - alignment: default
-    ///  - content: default
-    ///  - withMarker: true
-    ///  - segments: all
-    ///  - size: default
-    ///  - type: all
-    ///  - mode: all
-    ///  - size: default
-    private func test4() -> [SegmentedGaugeConfigurationSnapshotTests] {
+    private func testTypesAndModes() -> [SegmentedGaugeConfigurationSnapshotTests] {
         let types = SegmentedGaugeTestingType.allCases
 
         return types.map { type in
@@ -159,20 +119,10 @@ enum SegmentedGaugeScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 5
+    /// Contents
     ///
     /// Description: Test all segments and all withMarker
-    ///
-    /// Content:
-    ///  - alignment: default
-    ///  - content: all
-    ///  - withMarker: default
-    ///  - segments: default
-    ///  - size: default
-    ///  - type: default
-    ///  - mode: default
-    ///  - size: default
-    private func test5() -> [SegmentedGaugeConfigurationSnapshotTests] {
+    private func testContents() -> [SegmentedGaugeConfigurationSnapshotTests] {
         let titles = SegmentedGaugeTitle.allCases
         let descriptions = SegmentedGaugeDescription.allCases
 

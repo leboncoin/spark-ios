@@ -15,14 +15,14 @@ import UIKit
 import SwiftUI
 
 enum CardScenarioSnapshotTests: String, CaseIterable {
-    case test1
-    case test2
-    case test3
-    case test4
-    case test5
-    case test6
-    case test7
-    case test8
+    case testIntents
+    case testVariants
+    case testPaddingsAndHeaderPositions
+    case testHighlighted
+    case testDisabled
+    case testElevation
+    case testHeaders
+    case testA11ySizes
     case documentation
 
     // MARK: - Type Alias
@@ -31,7 +31,7 @@ enum CardScenarioSnapshotTests: String, CaseIterable {
 
     // MARK: - Properties
 
-    static var uiKitAllCases: [Self] = Self.allCases.filter { $0 != .test6 }
+    static var uiKitAllCases: [Self] = Self.allCases.filter { $0 != .testElevation }
 
     var isDocumentation: Bool {
         self == .documentation
@@ -41,22 +41,22 @@ enum CardScenarioSnapshotTests: String, CaseIterable {
 
     func configuration() -> [CardConfigurationSnapshotTests] {
         switch self {
-        case .test1:
-            return self.test1()
-        case .test2:
-            return self.test2()
-        case .test3:
-            return self.test3()
-        case .test4:
-            return self.test4()
-        case .test5:
-            return self.test5()
-        case .test6:
-            return self.test6()
-        case .test7:
-            return self.test7()
-        case .test8:
-            return self.test8()
+        case .testIntents:
+            return self.testIntents()
+        case .testVariants:
+            return self.testVariants()
+        case .testPaddingsAndHeaderPositions:
+            return self.testPaddingsAndHeaderPositions()
+        case .testHighlighted:
+            return self.testHighlighted()
+        case .testDisabled:
+            return self.testDisabled()
+        case .testElevation:
+            return self.testElevation()
+        case .testHeaders:
+            return self.testHeaders()
+        case .testA11ySizes:
+            return self.testA11ySizes()
         case .documentation:
             return self.documentation()
         }
@@ -64,11 +64,11 @@ enum CardScenarioSnapshotTests: String, CaseIterable {
 
     // MARK: - Scenarios
 
-    /// Test 1
+    /// Intents
     ///
     /// Description: Test all intent
     ///
-    private func test1() -> [CardConfigurationSnapshotTests] {
+    private func testIntents() -> [CardConfigurationSnapshotTests] {
         let intents = CardIntent.allCases
 
         return intents.map { intent in
@@ -80,11 +80,11 @@ enum CardScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 2
+    /// Variants
     ///
     /// Description: Test all variant
     ///
-    private func test2() -> [CardConfigurationSnapshotTests] {
+    private func testVariants() -> [CardConfigurationSnapshotTests] {
         let variants = CardVariant.allCases
 
         return variants.map { variant in
@@ -96,11 +96,11 @@ enum CardScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 3
+    /// PaddingsAndHeaderPositions
     ///
     /// Description: Test all padding for all header position.
     ///
-    private func test3() -> [CardConfigurationSnapshotTests] {
+    private func testPaddingsAndHeaderPositions() -> [CardConfigurationSnapshotTests] {
         let paddings = CardPadding.allCases
         let headerPositions = CardHeaderPosition.allCases
 
@@ -116,11 +116,11 @@ enum CardScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 4
+    /// Highlighted
     ///
     /// Description: Test all isHighlighted
     ///
-    private func test4() -> [CardConfigurationSnapshotTests] {
+    private func testHighlighted() -> [CardConfigurationSnapshotTests] {
         let variants = CardVariant.allCases
         let isHighlighted = Bool.allCases
 
@@ -135,11 +135,11 @@ enum CardScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 5
+    /// Disabled
     ///
     /// Description: Test with isDisabled
     ///
-    private func test5() -> [CardConfigurationSnapshotTests] {
+    private func testDisabled() -> [CardConfigurationSnapshotTests] {
         let isDisabled = Bool.allCases
 
         return isDisabled.map { isDisabled in
@@ -151,11 +151,11 @@ enum CardScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 6
+    /// Elevation
     ///
     /// Description: Test with elevation
     ///
-    private func test6() -> [CardConfigurationSnapshotTests] {
+    private func testElevation() -> [CardConfigurationSnapshotTests] {
         let isElevation = Bool.allCases
 
         return isElevation.map { isElevation in
@@ -166,11 +166,11 @@ enum CardScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 7
+    /// Headers
     ///
     /// Description: Test headers. **SwiftUI only**
     ///
-    private func test7() -> [CardConfigurationSnapshotTests] {
+    private func testHeaders() -> [CardConfigurationSnapshotTests] {
         let positions = CardHeaderPosition.allCases
         let types = CardHeaderContentType.allCases
         let variants = CardVariant.allCases
@@ -190,11 +190,11 @@ enum CardScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 8
+    /// A11ySizes
     ///
     /// Description: Test all A11Y size
     ///
-    private func test8() -> [CardConfigurationSnapshotTests] {
+    private func testA11ySizes() -> [CardConfigurationSnapshotTests] {
         return [
             .init(
                 scenario: self,

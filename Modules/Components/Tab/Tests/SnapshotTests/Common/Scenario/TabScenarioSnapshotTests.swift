@@ -15,13 +15,13 @@ import UIKit
 import SwiftUI
 
 enum TabScenarioSnapshotTests: String, CaseIterable {
-    case test1
-    case test2
-    case test3
-    case test4
-    case test5
-    case test6
-    case test7
+    case testIntents
+    case testSizes
+    case testApportionsSegmentWidths
+    case testContents
+    case testSelectedIndex
+    case testA11ySizes
+    case testModes
     case documentation
 
     // MARK: - Type Alias
@@ -38,20 +38,20 @@ enum TabScenarioSnapshotTests: String, CaseIterable {
 
     func configuration() -> [TabConfigurationSnapshotTests] {
         switch self {
-        case .test1:
-            return self.test1()
-        case .test2:
-            return self.test2()
-        case .test3:
-            return self.test3()
-        case .test4:
-            return self.test4()
-        case .test5:
-            return self.test5()
-        case .test6:
-            return self.test6()
-        case .test7:
-            return self.test7()
+        case .testIntents:
+            return self.testIntents()
+        case .testSizes:
+            return self.testSizes()
+        case .testApportionsSegmentWidths:
+            return self.testApportionsSegmentWidths()
+        case .testContents:
+            return self.testContents()
+        case .testSelectedIndex:
+            return self.testSelectedIndex()
+        case .testA11ySizes:
+            return self.testA11ySizes()
+        case .testModes:
+            return self.testModes()
         case .documentation:
             return self.documentation()
         }
@@ -59,17 +59,10 @@ enum TabScenarioSnapshotTests: String, CaseIterable {
 
     // MARK: - Scenarios
 
-    /// Test 1
+    /// Intents
     ///
     /// Description: To test all intents
-    ///
-    /// Content:
-    ///  - intents: all
-    ///  - size: default
-    ///  - apportionsSegmentWidthsByContent: default
-    ///  - content: .allValues
-    ///  - mode: all
-    private func test1() -> [TabConfigurationSnapshotTests] {
+    private func testIntents() -> [TabConfigurationSnapshotTests] {
         let intents = TabIntent.allCases
 
         return intents.map { intent in
@@ -82,17 +75,10 @@ enum TabScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 2
+    /// Sizes
     ///
     /// Description: To test all sizes
-    ///
-    /// Content:
-    ///  - intents: default
-    ///  - size: all
-    ///  - apportionsSegmentWidthsByContent: default
-    ///  - content: .allValues
-    ///  - mode: default
-    private func test2() -> [TabConfigurationSnapshotTests] {
+    private func testSizes() -> [TabConfigurationSnapshotTests] {
         let sizes = TabSize.allCases
 
         return sizes.map { size in
@@ -104,17 +90,10 @@ enum TabScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 3
+    /// Apportions Segment Widths
     ///
     /// Description: To test apportionsSegmentWidthsByContent
-    ///
-    /// Content:
-    ///  - intents: default
-    ///  - size: default
-    ///  - apportionsSegmentWidthsByContent: all (true and false)
-    ///  - content: .allValues
-    ///  - mode: default
-    private func test3() -> [TabConfigurationSnapshotTests] {
+    private func testApportionsSegmentWidths() -> [TabConfigurationSnapshotTests] {
         let apportionsSegmentWidthsByContents = Bool.allCases
 
         return apportionsSegmentWidthsByContents.map { apportionsSegmentWidthsByContent in
@@ -126,18 +105,10 @@ enum TabScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 4
+    /// Contents
     ///
     /// Description: To test all contents
-    ///
-    /// Content:
-    ///  - intents: default
-    ///  - size: default
-    ///  - apportionsSegmentWidthsByContent: default
-    ///  - content: all
-    ///  - contentType: all
-    ///  - mode: default
-    private func test4() -> [TabConfigurationSnapshotTests] {
+    private func testContents() -> [TabConfigurationSnapshotTests] {
         let contentTypes = TabContentType.allCases
         let contents = TabContent.allCases
 
@@ -152,19 +123,10 @@ enum TabScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 5
+    /// Selected Index
     ///
     /// Description: To test selectedIndex
-    ///
-    /// Content:
-    ///  - intents: default
-    ///  - size: default
-    ///  - apportionsSegmentWidthsByContent: default
-    ///  - content: .allValues
-    ///  - contentType: text
-    ///  - selectedIndex: all (-1, 1, 2)
-    ///  - mode: default
-    private func test5() -> [TabConfigurationSnapshotTests] {
+    private func testSelectedIndex() -> [TabConfigurationSnapshotTests] {
         let selectedIndices = [-1, 1, 2]
 
         return selectedIndices.map { selectedIndex in
@@ -177,19 +139,10 @@ enum TabScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 6
+    /// A11y sizes
     ///
     /// Description: To test a11y sizes
-    ///
-    /// Content:
-    ///  - intents: default
-    ///  - size: default
-    ///  - apportionsSegmentWidthsByContent: default
-    ///  - content: .allValues
-    ///  - contentType: text
-    ///  - mode: default
-    ///  - size: all
-    private func test6() -> [TabConfigurationSnapshotTests] {
+    private func testA11ySizes() -> [TabConfigurationSnapshotTests] {
         return [
             .init(
                 scenario: self,
@@ -200,18 +153,10 @@ enum TabScenarioSnapshotTests: String, CaseIterable {
         ]
     }
 
-    /// Test 7
+    /// Modes
     ///
     /// Description: To test modes
-    ///
-    /// Content:
-    ///  - intents: default
-    ///  - size: default
-    ///  - apportionsSegmentWidthsByContent: default
-    ///  - content: .allValues
-    ///  - contentType: text
-    ///  - mode: all
-    private func test7() -> [TabConfigurationSnapshotTests] {
+    private func testModes() -> [TabConfigurationSnapshotTests] {
         return [
             .init(
                 scenario: self,

@@ -14,12 +14,12 @@ import UIKit
 import SwiftUI
 
 enum TextEditorScenarioSnapshotTests: String, CaseIterable {
-    case test1
-    case test2
-    case test3
-    case test4
-    case test5
-    case test6
+    case testStatesAndTextLengths
+    case testA11ySizesAndHeights
+    case testDarkMode
+    case testHeightsAndContentResilience
+    case testStatesAndPlaceholderLengths
+    case testFocusIntents
 //        case documentation
 
     // MARK: - Type Alias
@@ -30,18 +30,18 @@ enum TextEditorScenarioSnapshotTests: String, CaseIterable {
 
     func configuration(isSwiftUIComponent: Bool) throws -> [TextEditorConfigurationSnapshotTests] {
         switch self {
-        case .test1:
-            return self.test1(isSwiftUIComponent: isSwiftUIComponent)
-        case .test2:
-            return self.test2()
-        case .test3:
-            return self.test3(isSwiftUIComponent: isSwiftUIComponent)
-        case .test4:
-            return self.test4(isSwiftUIComponent: isSwiftUIComponent)
-        case .test5:
-            return self.test5(isSwiftUIComponent: isSwiftUIComponent)
-        case .test6:
-            return self.test6()
+        case .testStatesAndTextLengths:
+            return self.testStatesAndTextLengths(isSwiftUIComponent: isSwiftUIComponent)
+        case .testA11ySizesAndHeights:
+            return self.testA11ySizesAndHeights()
+        case .testDarkMode:
+            return self.testDarkMode(isSwiftUIComponent: isSwiftUIComponent)
+        case .testHeightsAndContentResilience:
+            return self.testHeightsAndContentResilience(isSwiftUIComponent: isSwiftUIComponent)
+        case .testStatesAndPlaceholderLengths:
+            return self.testStatesAndPlaceholderLengths(isSwiftUIComponent: isSwiftUIComponent)
+        case .testFocusIntents:
+            return self.testFocusIntents()
 //        case .documentation:
 //            return self.documentation()
         }
@@ -49,20 +49,10 @@ enum TextEditorScenarioSnapshotTests: String, CaseIterable {
 
     // MARK: - Scenarios
 
-    /// Test 1
+    /// States And Text Lengths
     ///
     /// Description: To test all states with all lenght of text
-    ///
-    /// Content:
-    /// - **states : all**
-    /// - **content resilience : all**
-    /// - a11y sizes : default
-    /// - mode : default
-    /// - height : flexible
-    /// - placeholder: none
-    /// - intent: neutral
-    /// - focus: none
-    private func test1(isSwiftUIComponent: Bool) -> [TextEditorConfigurationSnapshotTests] {
+    private func testStatesAndTextLengths(isSwiftUIComponent: Bool) -> [TextEditorConfigurationSnapshotTests] {
         let states = TextInputState.allCases
         let contentResiliences = TextInputContentResilience.allCases(isSwiftUIComponent: isSwiftUIComponent)
 
@@ -81,20 +71,10 @@ enum TextEditorScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 2
+    /// A11y sizes And Heights
     ///
     /// Description: To test all a11y sizes for different height
-    ///
-    /// Content:
-    /// - states : enabled
-    /// - content resilience : filled with small
-    /// - **a11y sizes : all**
-    /// - mode : default
-    /// - **height : all**
-    /// - placeholder: none
-    /// - intent: neutral
-    /// - focus: none
-    private func test2() -> [TextEditorConfigurationSnapshotTests] {
+    private func testA11ySizesAndHeights() -> [TextEditorConfigurationSnapshotTests] {
         let heights = TextEditorHeight.allCases
 
         return heights.map { height -> TextEditorConfigurationSnapshotTests in
@@ -111,20 +91,10 @@ enum TextEditorScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 3
+    /// Dark Mode
     ///
     /// Description: To test dark mode for all states
-    ///
-    /// Content:
-    /// - **states : all**
-    /// - content resilience : filled with small text
-    /// - a11y sizes : default
-    /// - mode : dark
-    /// - height : flexible
-    /// - placeholder: none
-    /// - intent: neutral
-    /// - focus: none
-    private func test3(isSwiftUIComponent: Bool) -> [TextEditorConfigurationSnapshotTests] {
+    private func testDarkMode(isSwiftUIComponent: Bool) -> [TextEditorConfigurationSnapshotTests] {
         let states = TextInputState.allCases
 
         return states.map { state -> TextEditorConfigurationSnapshotTests in
@@ -141,20 +111,10 @@ enum TextEditorScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 4
+    /// Heights And Content Resilience
     ///
     /// Description: To test different height for different content resilience
-    ///
-    /// Content:
-    /// - states : enabled
-    /// - **content resilience : all**
-    /// - a11y sizes : default
-    /// - mode : default
-    /// - **height : all**
-    /// - placeholder: none
-    /// - intent: neutral
-    /// - focus: none
-    private func test4(isSwiftUIComponent: Bool) -> [TextEditorConfigurationSnapshotTests] {
+    private func testHeightsAndContentResilience(isSwiftUIComponent: Bool) -> [TextEditorConfigurationSnapshotTests] {
         let contentResiliences = TextInputContentResilience.allCases(isSwiftUIComponent: isSwiftUIComponent)
         let heights = TextEditorHeight.allCases
 
@@ -173,20 +133,10 @@ enum TextEditorScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 5
+    /// States And Placeholder Lengths
     ///
     /// Description: To test all states with all lenght of placeholder
-    ///
-    /// Content:
-    /// - **states : all**
-    /// - content resilience : none
-    /// - a11y sizes : default
-    /// - mode : default
-    /// - height : flexible
-    /// - **placeholder: all**
-    /// - intent: neutral
-    /// - focus: none
-    private func test5(isSwiftUIComponent: Bool) -> [TextEditorConfigurationSnapshotTests] {
+    private func testStatesAndPlaceholderLengths(isSwiftUIComponent: Bool) -> [TextEditorConfigurationSnapshotTests] {
         let states = TextInputState.allCases
         let placeholders = TextInputPlaceholder.allCases(isSwiftUIComponent: isSwiftUIComponent)
 
@@ -205,20 +155,10 @@ enum TextEditorScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 6
+    /// Focus Intents
     ///
     /// Description: To test all intents with focus state
-    ///
-    /// Content:
-    /// - states : enabled
-    /// - content resilience : small
-    /// - a11y sizes : default
-    /// - mode : default
-    /// - height : flexible
-    /// - placeholder: all
-    /// - **intent: all**
-    /// - **focus: enabled**
-    private func test6() -> [TextEditorConfigurationSnapshotTests] {
+    private func testFocusIntents() -> [TextEditorConfigurationSnapshotTests] {
         let intents = TextEditorIntent.allCases
 
         return intents.map { intent in

@@ -14,11 +14,11 @@ import UIKit
 import SwiftUI
 
 enum StepperScenarioSnapshotTests: String, CaseIterable {
-    case test1
-    case test2
-    case test3
-    case test4
-    case test5
+    case testStates
+    case testContentResilience
+    case testDarkMode
+    case testLargeWidth
+    case testA11ySizes
 
     // MARK: - Type Alias
 
@@ -28,32 +28,25 @@ enum StepperScenarioSnapshotTests: String, CaseIterable {
 
     func configuration() throws -> [StepperConfigurationSnapshotTests] {
         switch self {
-        case .test1:
-            return self.test1()
-        case .test2:
-            return self.test2()
-        case .test3:
-            return self.test3()
-        case .test4:
-            return self.test4()
-        case .test5:
-            return self.test5()
+        case .testStates:
+            return self.testStates()
+        case .testContentResilience:
+            return self.testContentResilience()
+        case .testDarkMode:
+            return self.testDarkMode()
+        case .testLargeWidth:
+            return self.testLargeWidth()
+        case .testA11ySizes:
+            return self.testA11ySizes()
         }
     }
 
     // MARK: - Scenarios
 
-    /// Test 1
+    /// States
     ///
     /// Description: To test all states
-    ///
-    /// Content:
-    /// - **state : all**
-    /// - content resilience : number only
-    /// - largeWidth : false
-    /// - mode : light
-    /// - a11y size : medium
-    private func test1() -> [StepperConfigurationSnapshotTests] {
+    private func testStates() -> [StepperConfigurationSnapshotTests] {
         let states = StepperState.allCases
 
         return states.map { state -> StepperConfigurationSnapshotTests in
@@ -66,17 +59,10 @@ enum StepperScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 2
+    /// Content Resilience
     ///
     /// Description: To test content resilience
-    ///
-    /// Content:
-    /// - state : enabled
-    /// - **content resilience : all**
-    /// - largeWidth : false
-    /// - mode : light
-    /// - a11y size : medium
-    private func test2() -> [StepperConfigurationSnapshotTests] {
+    private func testContentResilience() -> [StepperConfigurationSnapshotTests] {
         let contentResiliences = StepperContentResilience.allCases
 
         return contentResiliences.map { contentResilience -> StepperConfigurationSnapshotTests in
@@ -89,17 +75,10 @@ enum StepperScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 3
+    /// Dark Mode
     ///
     /// Description: To test dark mode
-    ///
-    /// Content:
-    /// - **state : enabled & disabled**
-    /// - content resilience : number only
-    /// - largeWidth : false
-    /// - **mode : all**
-    /// - a11y size : medium
-    private func test3() -> [StepperConfigurationSnapshotTests] {
+    private func testDarkMode() -> [StepperConfigurationSnapshotTests] {
         let states: [StepperState] = [
             .enabled,
             .disabled
@@ -116,17 +95,10 @@ enum StepperScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 4
+    /// Large Width
     ///
     /// Description: To test large width
-    ///
-    /// Content:
-    /// - state : enabled
-    /// - content resilience : number only
-    /// - **largeWidth : true**
-    /// - mode : all
-    /// - a11y size : medium
-    private func test4() -> [StepperConfigurationSnapshotTests] {
+    private func testLargeWidth() -> [StepperConfigurationSnapshotTests] {
         return [
             .init(
                 scenario: self,
@@ -137,17 +109,10 @@ enum StepperScenarioSnapshotTests: String, CaseIterable {
         ]
     }
 
-    /// Test 5
+    /// A11y sizes
     ///
     /// Description: To test a11y sizes
-    ///
-    /// Content:
-    /// - state : enabled
-    /// - content resilience : number only
-    /// - largeWidth : false
-    /// - mode : light
-    /// - **a11y size : xs & xxxl**
-    private func test5() -> [StepperConfigurationSnapshotTests] {
+    private func testA11ySizes() -> [StepperConfigurationSnapshotTests] {
         return [
             .init(
                 scenario: self,

@@ -12,9 +12,9 @@ import UIKit
 import SwiftUI
 
 enum ProgressBarScenarioSnapshotTests: String, CaseIterable {
-    case test1
-    case test2
-    case test3
+    case testIntents
+    case testShapesAndA11ySizes
+    case testValuesAndA11ySizes
     case documentation
 
     // MARK: - Properties
@@ -31,12 +31,12 @@ enum ProgressBarScenarioSnapshotTests: String, CaseIterable {
 
     func configuration() -> [ProgressBarConfigurationSnapshotTests] {
         switch self {
-        case .test1:
-            return self.test1()
-        case .test2:
-            return self.test2()
-        case .test3:
-            return self.test3()
+        case .testIntents:
+            return self.testIntents()
+        case .testShapesAndA11ySizes:
+            return self.testShapesAndA11ySizes()
+        case .testValuesAndA11ySizes:
+            return self.testValuesAndA11ySizes()
         case .documentation:
             return self.documentation()
         }
@@ -44,17 +44,10 @@ enum ProgressBarScenarioSnapshotTests: String, CaseIterable {
 
     // MARK: - Scenarios
 
-    /// Test 1
+    /// Intents
     ///
     /// Description: To test all intents
-    ///
-    /// Content:
-    ///  - intents: all
-    ///  - value : 0.5
-    ///  - shape: default
-    ///  - mode : all
-    ///  - size : default
-    private func test1() -> [ProgressBarConfigurationSnapshotTests] {
+    private func testIntents() -> [ProgressBarConfigurationSnapshotTests] {
         let intents = ProgressBarIntent.allCases
 
         return intents.map { intent -> ProgressBarConfigurationSnapshotTests in
@@ -66,17 +59,10 @@ enum ProgressBarScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 2
+    /// ShapesAndA11ySizes
     ///
     /// Description: To test all shapes for all a11y sizes
-    ///
-    /// Content:
-    /// - intent: main
-    /// - value : 0.5
-    /// - shapes: all
-    /// - mode : default
-    /// - sizes : all
-    private func test2() -> [ProgressBarConfigurationSnapshotTests] {
+    private func testShapesAndA11ySizes() -> [ProgressBarConfigurationSnapshotTests] {
         let shapes = ProgressBarShape.allCases
 
         return shapes.map { shape -> ProgressBarConfigurationSnapshotTests in
@@ -88,17 +74,10 @@ enum ProgressBarScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 3
+    /// ValuesAndA11ySizes
     ///
     /// Description: To test some values for all a11y sizes
-    ///
-    /// Content:
-    /// - intent: support
-    /// - value : 0 + 0.3 + 0.75 + 1
-    /// - shape: default
-    /// - mode : default
-    /// - sizes : all
-    private func test3() -> [ProgressBarConfigurationSnapshotTests] {
+    private func testValuesAndA11ySizes() -> [ProgressBarConfigurationSnapshotTests] {
         let valuesPossibilities = [0, 0.3, 0.75, 1]
 
         return valuesPossibilities.map { value -> ProgressBarConfigurationSnapshotTests in

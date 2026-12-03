@@ -13,12 +13,12 @@ import SwiftUI
 @_spi(SI_SPI) import SparkCommonTesting
 
 enum TagScenarioSnapshotTests: String, CaseIterable {
-    case test1
-    case test2
-    case test3
-    case test4
-    case test5
-    case test6
+    case testIntents
+    case testSizesAndHighlighted
+    case testVariantsAndHighlighted
+    case testFilledVariantColors
+    case testContentResilience
+    case testA11ySizes
     case documentation
 
     // MARK: - Type Alias
@@ -35,18 +35,18 @@ enum TagScenarioSnapshotTests: String, CaseIterable {
 
     func configuration(isSwiftUIComponent: Bool) -> [TagConfigurationSnapshotTests] {
         switch self {
-        case .test1:
-            return self.test1()
-        case .test2:
-            return self.test2()
-        case .test3:
-            return self.test3()
-        case .test4:
-            return self.test4()
-        case .test5:
-            return self.test5()
-        case .test6:
-            return self.test6()
+        case .testIntents:
+            return self.testIntents()
+        case .testSizesAndHighlighted:
+            return self.testSizesAndHighlighted()
+        case .testVariantsAndHighlighted:
+            return self.testVariantsAndHighlighted()
+        case .testFilledVariantColors:
+            return self.testFilledVariantColors()
+        case .testContentResilience:
+            return self.testContentResilience()
+        case .testA11ySizes:
+            return self.testA11ySizes()
         case .documentation:
             return self.documentation()
         }
@@ -54,11 +54,11 @@ enum TagScenarioSnapshotTests: String, CaseIterable {
 
     // MARK: - Scenarios
 
-    /// Test 1
+    /// Intents
     ///
     /// Description: To test all intents
     ///
-    private func test1() -> [TagConfigurationSnapshotTests] {
+    private func testIntents() -> [TagConfigurationSnapshotTests] {
         let intents = TagIntent.allCases
 
         return intents.map {
@@ -70,11 +70,11 @@ enum TagScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 2
+    /// Sizes And Highlighted
     ///
     /// Description: To test all size & isHighlighted
     ///
-    private func test2() -> [TagConfigurationSnapshotTests] {
+    private func testSizesAndHighlighted() -> [TagConfigurationSnapshotTests] {
         let sizes = TagSize.allCases
         let isHighlighteds = Bool.allCases
 
@@ -91,11 +91,11 @@ enum TagScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 2
+    /// Variants And Highlighted
     ///
     /// Description: To test all variants & isHighlighted
     ///
-    private func test3() -> [TagConfigurationSnapshotTests] {
+    private func testVariantsAndHighlighted() -> [TagConfigurationSnapshotTests] {
         let variants = TagVariant.allCases
         let isHighlighteds = Bool.allCases
 
@@ -113,11 +113,11 @@ enum TagScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 3
+    /// Filled Variant Colors
     ///
     /// Description: To test all color for filled variant
     ///
-    private func test4() -> [TagConfigurationSnapshotTests] {
+    private func testFilledVariantColors() -> [TagConfigurationSnapshotTests] {
         let intents = TagIntent.allCases
 
         return intents.map {
@@ -129,11 +129,11 @@ enum TagScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 4
+    /// Content Resilience
     ///
     /// Description: To test content resilience
     ///
-    private func test5() -> [TagConfigurationSnapshotTests] {
+    private func testContentResilience() -> [TagConfigurationSnapshotTests] {
         let contents = TagContentResilience.allCases
         let isIcons = Bool.allCases
 
@@ -153,11 +153,11 @@ enum TagScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 6
+    /// A11y sizes
     ///
     /// Description: To test a11y sizes
     ///
-    private func test6() -> [TagConfigurationSnapshotTests] {
+    private func testA11ySizes() -> [TagConfigurationSnapshotTests] {
         return [
             .init(
                 scenario: self,

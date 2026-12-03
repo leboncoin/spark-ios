@@ -15,11 +15,11 @@ import UIKit
 import SwiftUI
 
 enum AwarenessCardScenarioSnapshotTests: String, CaseIterable {
-    case test1
-    case test2
-    case test3
-    case test4
-    case test5
+    case testIntents
+    case testSubviews
+    case testContentTypes
+    case testSizesWithSubviews
+    case testModes
     case documentation
 
     // MARK: - Type Alias
@@ -36,16 +36,16 @@ enum AwarenessCardScenarioSnapshotTests: String, CaseIterable {
 
     func configuration() -> [AwarenessCardConfigurationSnapshotTests] {
         switch self {
-        case .test1:
-            return self.test1()
-        case .test2:
-            return self.test2()
-        case .test3:
-            return self.test3()
-        case .test4:
-            return self.test4()
-        case .test5:
-            return self.test5()
+        case .testIntents:
+            return self.testIntents()
+        case .testSubviews:
+            return self.testSubviews()
+        case .testContentTypes:
+            return self.testContentTypes()
+        case .testSizesWithSubviews:
+            return self.testSizesWithSubviews()
+        case .testModes:
+            return self.testModes()
         case .documentation:
             return self.documentation()
         }
@@ -53,11 +53,11 @@ enum AwarenessCardScenarioSnapshotTests: String, CaseIterable {
 
     // MARK: - Scenarios
 
-    /// Test 1
+    /// Intents
     ///
     /// Description: Test all intent
     ///
-    private func test1() -> [AwarenessCardConfigurationSnapshotTests] {
+    private func testIntents() -> [AwarenessCardConfigurationSnapshotTests] {
         let intents = CardIntent.allCases
 
         return intents.map { intent in
@@ -68,11 +68,11 @@ enum AwarenessCardScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 2
+    /// Subviews
     ///
     /// Description: Test subviews
     ///
-    private func test2() -> [AwarenessCardConfigurationSnapshotTests] {
+    private func testSubviews() -> [AwarenessCardConfigurationSnapshotTests] {
         let contents = AwarenessCardCardContent.allCases
         let areIcons = Bool.allCases
         let areActions = Bool.allCases
@@ -91,11 +91,11 @@ enum AwarenessCardScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 3
+    /// ContentTypes
     ///
     /// Description: Test all content types
     ///
-    private func test3() -> [AwarenessCardConfigurationSnapshotTests] {
+    private func testContentTypes() -> [AwarenessCardConfigurationSnapshotTests] {
         let contentTypes = AwarenessCardCardContentType.allCases
 
         return contentTypes.map { contentType in
@@ -107,11 +107,11 @@ enum AwarenessCardScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 4
+    /// SizesWithSubviews
     ///
     /// Description: Test sizes with all subviews
     ///
-    private func test4() -> [AwarenessCardConfigurationSnapshotTests] {
+    private func testSizesWithSubviews() -> [AwarenessCardConfigurationSnapshotTests] {
         return [
             .init(
                 scenario: self,
@@ -123,11 +123,11 @@ enum AwarenessCardScenarioSnapshotTests: String, CaseIterable {
         ]
     }
 
-    /// Test 5
+    /// Modes
     ///
     /// Description: Test all modes
     ///
-    private func test5() -> [AwarenessCardConfigurationSnapshotTests] {
+    private func testModes() -> [AwarenessCardConfigurationSnapshotTests] {
         return [
             .init(
                 scenario: self,
