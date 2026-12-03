@@ -13,6 +13,7 @@ struct RadioCardCodeSyntaxes {
             .init(title: "Basic", code: Self.basic),
             .init(title: "With description", code: Self.withDescription),
             .init(title: "With addon", code: Self.withAddon),
+            .init(title: "Error intent", code: Self.errorIntent),
             .init(title: "Vertical orientation", code: Self.vertical),
             .init(title: "Without radio button", code: Self.radioButtonHidden),
             .init(title: "With a disabled card", code: Self.disabled)
@@ -55,6 +56,17 @@ struct RadioCardCodeSyntaxes {
             }
             SparkRadioCard(tag: 1, title: "Virement bancaire")
         }
+        .sparkTheme(theme)
+        """
+    }
+
+    private static var errorIntent: String {
+        """
+        SparkRadioCardGroup(selection: $selection) {
+            SparkRadioCard(tag: 0, title: "Carte bancaire")
+            SparkRadioCard(tag: 1, title: "Virement bancaire")
+        }
+        .sparkRadioButtonIntent(.error)
         .sparkTheme(theme)
         """
     }

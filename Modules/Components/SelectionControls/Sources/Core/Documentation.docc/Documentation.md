@@ -1,10 +1,11 @@
 # SparkComponentSelectionControls
 
-The Spark Selection Controls is composed by four components:
+The Spark Selection Controls is composed by five components:
 - 1. Checkbox/CheckboxGroup
-- 2. RadioButton/RadioGroup
-- 3. RadioCard/RadioCardGroup
-- 4. Toggle/Switch
+- 2. CheckboxCard/CheckboxCardGroup
+- 3. RadioButton/RadioGroup
+- 4. RadioCard/RadioCardGroup
+- 5. Toggle/Switch
 
 ## Checkbox
 
@@ -62,6 +63,68 @@ It is a small square used to select or deselect multiple options in a list.
 
 
 
+
+## CheckboxCard
+
+### Overview
+
+The checkboxCard/checkboxCardGroup are available only on **SwiftUI** and requires at least **iOS 17**.
+
+It is a selectable card used to select zero, one or many options from a list of choices.
+The card displays a checkbox, a title, an optional description and an optional addon (text, logo, image, ...).
+The whole card is tappable.
+
+#### Implementation
+
+- On SwiftUI, you need to use :
+    - the ``SparkCheckboxCardGroup`` View for the list of cards, with the selection binding (a `Set` of the selected tags).
+    - the ``SparkCheckboxCard`` View for each card of the group, identified by its tag.
+- The orientation of the cards is set with ``sparkCheckboxCardOrientation(_:)`` on the group (*horizontal* by default). Do not mix the orientations in the same group.
+- The checkbox can be hidden with ``sparkCheckboxCardIsCheckboxHidden(_:)`` on the group (*visible* by default).
+- A card can be disabled with the `.disabled(true)` modifier. The whole group can be disabled too.
+- The token values are available with `theme.component.selectionCard` (``SelectionCardToken``) to create a custom card.
+
+```swift
+struct MyView: View {
+    let theme: SparkTheming.Theme = MyTheme()
+    @State private var selection: Set<Int> = [0]
+
+    var body: some View {
+        SparkCheckboxCardGroup(selection: self.$selection) {
+            SparkCheckboxCard(tag: 0, title: "Carte bancaire", description: "Payez avec votre carte.")
+            SparkCheckboxCard(tag: 1, title: "Virement bancaire") {
+                Image("logo")
+            }
+        }
+        .sparkCheckboxCardOrientation(.vertical)
+        .sparkTheme(self.theme)
+    }
+}
+```
+
+#### Rendering
+
+- Horizontal :
+![Component rendering with the horizontal orientation.](checkboxCard_horizontal.png)
+
+- Vertical :
+![Component rendering with the vertical orientation.](checkboxCard_vertical.png)
+
+- With an addon :
+![Component rendering with an addon.](checkboxCard_addon.png)
+
+- When the disabled state is active :
+![Component rendering when some cards are disabled.](checkboxCard_disabled.png)
+
+### A11y
+
+- Each card is a button with the **selected** trait when it is selected. Tapping a card toggles its selection. The checkbox is hidden for VoiceOver.
+- If the group has no visible label, you must set the **accessibilityLabel** on the group.
+
+### Resources
+
+- Specification on [ZeroHeight](https://spark.adevinta.com/1186e1705/p/76f5a8-checkbox)
+- Design on [Figma](https://www.figma.com/design/0QchRdipAVuvVoDfTjLrgQ/Spark-Component-Specs?node-id=71842-28249)
 
 ## RadioButton
 

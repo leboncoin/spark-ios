@@ -12,10 +12,12 @@
 
 enum RadioCardScenarioSnapshotTests: String, CaseIterable {
     case orientationsAndContents
+    case intents
     case disabled
     case a11ySizes
     case modes
     case pressed
+    case longText
     case radioButtonHidden
     case documentation
 
@@ -34,10 +36,12 @@ enum RadioCardScenarioSnapshotTests: String, CaseIterable {
     func configuration() -> [RadioCardConfigurationSnapshotTests] {
         return switch self {
         case .orientationsAndContents: self.orientationsAndContents()
+        case .intents: self.intents()
         case .disabled: self.disabled()
         case .a11ySizes: self.a11ySizes()
         case .modes: self.modes()
         case .pressed: self.pressed()
+        case .longText: self.longText()
         case .radioButtonHidden: self.radioButtonHidden()
         case .documentation: self.documentation()
         }
@@ -55,6 +59,22 @@ enum RadioCardScenarioSnapshotTests: String, CaseIterable {
                     content: content
                 )
             }
+        }
+    }
+
+    /// To test the non default intents (selected and unselected cards) for all orientations.
+    private func intents() -> [RadioCardConfigurationSnapshotTests] {
+        return SelectionCardOrientation.allCases.flatMap { orientation in
+            SelectionControlsIntent.allCases
+                .filter { $0 != .default }
+                .map { intent in
+                    .init(
+                        scenario: self,
+                        orientation: orientation,
+                        intent: intent,
+                        modes: Constants.Modes.all
+                    )
+                }
         }
     }
 
@@ -90,14 +110,29 @@ enum RadioCardScenarioSnapshotTests: String, CaseIterable {
         ]
     }
 
-    /// To test the pressed card for all orientations.
+    /// To test the pressed card (unselected and selected) for all orientations.
     private func pressed() -> [RadioCardConfigurationSnapshotTests] {
+        return SelectionCardOrientation.allCases.flatMap { orientation in
+            [1, 0].map { selection in
+                .init(
+                    scenario: self,
+                    orientation: orientation,
+                    selectedIndex: selection,
+                    isPressed: true,
+                    modes: Constants.Modes.all
+                )
+            }
+        }
+    }
+
+    /// To test the long texts with a11y sizes for all orientations.
+    private func longText() -> [RadioCardConfigurationSnapshotTests] {
         return SelectionCardOrientation.allCases.map { orientation in
             .init(
                 scenario: self,
                 orientation: orientation,
-                isPressed: true,
-                modes: Constants.Modes.all
+                isLongText: true,
+                sizes: Constants.Sizes.all
             )
         }
     }

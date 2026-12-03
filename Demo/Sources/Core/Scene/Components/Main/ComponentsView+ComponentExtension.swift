@@ -21,6 +21,7 @@ extension ComponentsView {
         case button
         case card
         case checkbox
+        case checkboxCard
         case checkboxGroup
         case chip
         case circularMeter
@@ -69,6 +70,7 @@ extension ComponentsView {
             case .button: .action
             case .card: .layout
             case .checkbox: .dataInput
+            case .checkboxCard: .dataInput
             case .checkboxGroup: .dataInput
             case .chip: .dataInput
             case .circularMeter: .indicator
@@ -117,6 +119,7 @@ extension ComponentsView {
             case .button: .available
             case .card: .available
             case .checkbox: .available
+            case .checkboxCard: .available
             case .checkboxGroup: .available
             case .chip: .available
             case .circularMeter: .available
@@ -162,6 +165,7 @@ extension ComponentsView {
             case .bottomSheet: .init(.bottomSheet)
             case .card: .init(.card)
             case .checkbox: .init(.checkbox)
+            case .checkboxCard: .init(.checkboxCard)
             case .checkboxGroup: .init(.checkbox)
             case .chip: .init(.chip)
             case .circularMeter: .init(.circleMeter)
@@ -238,6 +242,7 @@ extension ComponentsView {
             case .button: ButtonComponentView()
             case .card: CardComponentView()
             case .checkbox: CheckboxComponentView()
+            case .checkboxCard: CheckboxCardComponentView()
             case .checkboxGroup: CheckboxGroupComponentView()
             case .chip: ChipComponentView()
             case .circularMeter: CircularMeterComponentView()
@@ -331,6 +336,7 @@ extension ComponentsView {
                     $0 != .awarenessCard &&
                     $0 != .border &&
                     $0 != .circularMeter &&
+                    $0 != .checkboxCard &&
                     $0 != .dotsIndicator &&
                     $0 != .fileUpload &&
                     $0 != .inputOTP &&

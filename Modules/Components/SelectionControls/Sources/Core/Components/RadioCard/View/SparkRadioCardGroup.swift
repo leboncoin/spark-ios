@@ -39,14 +39,23 @@ import SparkTheming
 /// This component use some EnvironmentValues :
 /// - **theme** : ``sparkTheme(_:)`` (View extension)
 /// - **orientation** : ``sparkRadioCardOrientation(_:)`` (View extension)
+/// - **radio button hidden** : ``sparkRadioCardIsRadioButtonHidden(_:)`` (View extension)
+/// - **radio button intent** : ``sparkRadioButtonIntent(_:)`` (View extension), applied on the border of the cards
+/// and on the radio buttons
 ///
 /// > If these values are not set, default values will be applied.
 ///
 /// > **YOU MUST PROVIDE ``sparkTheme(_:)``**
 ///
+/// ## Selection
+///
+/// The type of the **tag** of each card must be the same as the **selection** type
+/// (`Int` with `Int`, not `Int` with `Int64` for example), otherwise the card can't be selected.
+/// Each tag must be unique in the group.
+///
 /// ## Accessibility
 ///
-/// Each card is a button, with the **selected** trait when it is selected.
+/// Each card is a button, with an accessibility value (*selected* / *not selected*).
 /// If the group has no visible label, add an `accessibilityLabel` on the group.
 ///
 public struct SparkRadioCardGroup<SelectionValue, Content>: View where SelectionValue: Hashable, Content: View {
@@ -104,15 +113,17 @@ public struct SparkRadioCardGroup<SelectionValue, Content>: View where Selection
             selection: AnyHashable(self.selection),
             tags: self.tags,
             select: { tag in
-                guard let value = tag.base as? SelectionValue, self.selection != value else {
+                guard let selection = tag.radioCardSelection(current: self.selection) else {
                     return
                 }
 
                 withOptionalAnimation(self.theme.selectionCardAnimation.selection) {
-                    self.selection = value
+                    self.selection = selection
                 }
             }
         ))
+        // The content is built a second time (hidden) only to collect the ordered tags of the cards.
+        // Avoid side effects (onAppear, tasks, ...) in the cards content.
         .background(
             self.content()
                 .hidden()

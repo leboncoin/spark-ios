@@ -13,6 +13,7 @@ class RadioCardConfiguration: ComponentConfiguration {
 
     // MARK: - Properties
 
+    var intent: RadioButtonIntent = .default
     var orientation: SelectionCardOrientation = .default
     var isRadioButtonHidden: Bool = false
     var numberOfCards: Int = 3
@@ -32,6 +33,7 @@ class RadioCardConfiguration: ComponentConfiguration {
     // MARK: - Methods
 
     override func random() {
+        self.intent = .random
         self.orientation = .random
         self.isRadioButtonHidden = .random()
         self.numberOfCards = Int.random(in: 2...4)
