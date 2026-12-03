@@ -30,6 +30,11 @@ struct CheckboxStyle: ToggleStyle {
     @State private var isPressed: Bool = false
 
     @Environment(\.isEnabled) private var isEnabled
+    @Environment(\.checkboxIsPressed) private var isExternalPressed
+
+    private var isPressedOrExternalPressed: Bool {
+        self.isPressed || self.isExternalPressed
+    }
 
     @LimitedScaledMetric private var size: CGFloat
     @LimitedScaledMetric private var lineWidth: CGFloat
@@ -112,7 +117,7 @@ struct CheckboxStyle: ToggleStyle {
                 }
                 .optionalAnimation(
                     .easeInOut(duration: CommonConstants.animationDuration),
-                    value: self.isPressed
+                    value: self.isPressedOrExternalPressed
                 )
                 .optionalAnimation(
                     .easeOut(duration: CommonConstants.animationDuration),
@@ -175,7 +180,7 @@ struct CheckboxStyle: ToggleStyle {
 
     @ViewBuilder
     private func pressedView(configuration: Configuration) -> some View {
-        if self.isPressed {
+        if self.isPressedOrExternalPressed {
             RoundedRectangle(cornerRadius: self.rectangleRadius)
                 .inset(by: -self.hoverPadding / 2)
                 .stroke(

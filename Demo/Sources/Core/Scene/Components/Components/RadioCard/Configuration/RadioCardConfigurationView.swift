@@ -46,6 +46,12 @@ struct RadioCardConfigurationView: ConfigurationViewable, ConfigurationUIViewabl
             },
             mainItemsView: {
                 EnumConfigurationItemView(
+                    name: "intent",
+                    values: RadioButtonIntent.allCases,
+                    selectedValue: self.configuration.intent
+                )
+
+                EnumConfigurationItemView(
                     name: "orientation",
                     values: SelectionCardOrientation.allCases,
                     selectedValue: self.configuration.orientation

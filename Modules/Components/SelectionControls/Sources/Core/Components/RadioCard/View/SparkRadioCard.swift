@@ -16,6 +16,18 @@ import SwiftUI
 /// Each card must have a unique tag value that identifies it in the group.
 ///
 /// > The card is only displayed inside a ``SparkRadioCardGroup``.
+/// Outside of a group, nothing is displayed.
+///
+/// > The type of the **tag** must be the same as the type of the **selection** of the group
+/// (`Int` with `Int`, not `Int` with `Int64` for example), otherwise the card can't be selected.
+/// Each tag must be unique in the group.
+///
+/// ## Accessibility
+///
+/// The card is a button, with an accessibility value (*selected* / *not selected*).
+/// The title, the description and the addon are combined in the label of the button.
+/// If the addon is decorative (logo, icon, ...), hide it with `.accessibilityHidden(true)`,
+/// otherwise set an `accessibilityLabel` on it (an `Image(systemName:)` is read with its symbol name).
 ///
 /// ## Example of usage
 ///
@@ -31,6 +43,15 @@ import SwiftUI
 /// SparkRadioCard(tag: 0, title: "Carte bancaire") {
 ///     Image("visa")
 /// }
+/// ```
+///
+/// ### With the error intent
+///
+/// The intent is applied on the border of the card and on the control.
+///
+/// ```swift
+/// SparkRadioCard(tag: 0, title: "Carte bancaire")
+///     .sparkRadioButtonIntent(.error)
 /// ```
 ///
 /// ### Disabled
@@ -53,6 +74,7 @@ public struct SparkRadioCard<Tag, Addon>: View where Tag: Hashable, Addon: View 
     @Environment(\.radioCardGroup) private var group
     @Environment(\.radioCardOrientation) private var orientation
     @Environment(\.radioCardIsRadioButtonHidden) private var isRadioButtonHidden
+    @Environment(\.radioButtonIntent) private var intent
     @Environment(\.isEnabled) private var isEnabled
 
     @State private var isPressed = false
@@ -117,8 +139,9 @@ public struct SparkRadioCard<Tag, Addon>: View where Tag: Hashable, Addon: View 
         switch self.context {
         case .collecting:
             // Used only to collect the list of tags in SparkRadioCardGroup
-            Rectangle()
-                .hidden()
+            // Zero sized: nothing is displayed if the card is used outside of a group
+            Color.clear
+                .frame(width: 0, height: 0)
                 .preference(key: RadioCardTagsPreferenceKey.self, value: [AnyHashable(self.tag)])
 
         case .renderer:
@@ -137,6 +160,7 @@ public struct SparkRadioCard<Tag, Addon>: View where Tag: Hashable, Addon: View 
         } label: {
             SelectionCardView(
                 orientation: self.orientation,
+                intent: self.intent,
                 isControlHidden: self.isRadioButtonHidden,
                 title: self.title,
                 description: self.description,
@@ -153,9 +177,10 @@ public struct SparkRadioCard<Tag, Addon>: View where Tag: Hashable, Addon: View 
                 addon: self.addon
             )
         }
-        .buttonStyle(PressedButtonStyle(isPressed: self.$isPressed))
+        // The pressed state is already animated by the card container (token animation)
+        .buttonStyle(PressedButtonStyle(isPressed: self.$isPressed, animationDuration: 0))
         .accessibilityIdentifier(self.accessibilityIdentifier(tag: tag))
-        .accessibilityAddTraits(isSelected ? .isSelected : [])
+        .accessibilityValue(String.accessibilityValue(isSelected: isSelected))
     }
 
     // MARK: - Getter

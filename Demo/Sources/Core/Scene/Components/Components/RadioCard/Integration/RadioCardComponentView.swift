@@ -57,6 +57,13 @@ struct RadioCardImplementationView: ComponentImplementationViewable {
                     .disabled(self.isDisabled(at: index))
             }
         }
+        .onChange(of: self.configurationWrapped.numberOfCards) { _, numberOfCards in
+            // Remove the selection of the removed cards
+            if self.selection >= numberOfCards {
+                self.selection = 0
+            }
+        }
+        .sparkRadioButtonIntent(self.configurationWrapped.intent)
         .sparkRadioCardOrientation(self.configurationWrapped.orientation)
         .sparkRadioCardIsRadioButtonHidden(self.configurationWrapped.isRadioButtonHidden)
         .sparkTheme(self.configurationWrapped.theme.value)
@@ -64,9 +71,13 @@ struct RadioCardImplementationView: ComponentImplementationViewable {
         .demoAccessibilityLabel(self.configurationWrapped)
     }
 
+    // MARK: - Subviews
+
     @ViewBuilder
     private func card(at index: Int) -> some View {
-        let description = self.configurationWrapped.showDescription ? self.descriptions[index] : nil
+        let description = self.configurationWrapped.showDescription
+            ? self.descriptions[index % self.descriptions.count]
+            : nil
 
         if self.configurationWrapped.showAddon {
             SparkRadioCard(
@@ -77,6 +88,7 @@ struct RadioCardImplementationView: ComponentImplementationViewable {
                 Image(systemName: self.icons[index % self.icons.count])
                     .font(.title2)
                     .foregroundStyle(.secondary)
+                    .accessibilityHidden(true)
             }
         } else {
             SparkRadioCard(

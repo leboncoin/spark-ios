@@ -33,6 +33,7 @@ struct SparkRadioCardGroupSnapshotTests: SwiftUIComponentSnapshotTesting {
         for configuration in configurations {
             let view = self.component(configuration: configuration)
                 .sparkRadioCardOrientation(configuration.orientation)
+                .sparkRadioButtonIntent(configuration.intent)
                 .sparkRadioCardIsRadioButtonHidden(configuration.isRadioButtonHidden)
                 .sparkTheme(self.theme)
                 .frame(width: 350)
@@ -59,26 +60,25 @@ struct SparkRadioCardGroupSnapshotTests: SwiftUIComponentSnapshotTesting {
             // The pressed state can't be triggered from the group
             SelectionCardView(
                 orientation: configuration.orientation,
+                intent: configuration.intent,
                 isControlHidden: configuration.isRadioButtonHidden,
-                title: self.title(at: 0),
+                title: self.title(at: 0, configuration: configuration),
                 description: self.description(at: 0, configuration: configuration),
-                isSelected: false,
+                isSelected: configuration.selectedIndex == 0,
                 isPressed: true,
                 control: {
-                    SparkRadioButton(isSelected: .constant(false))
+                    SparkRadioButton(isSelected: .constant(configuration.selectedIndex == 0))
                         .radioButtonIsPressed(true)
                 },
                 addon: { EmptyView() }
             )
         } else {
-            @State var selection: Int = configuration.selectedIndex
-
-            SparkRadioCardGroup(selection: $selection) {
+            SparkRadioCardGroup(selection: .constant(configuration.selectedIndex)) {
                 ForEach(0..<3, id: \.self) { index in
                     if configuration.content.hasAddon {
                         SparkRadioCard(
                             tag: index,
-                            title: self.title(at: index),
+                            title: self.title(at: index, configuration: configuration),
                             description: self.description(at: index, configuration: configuration)
                         ) {
                             AddonView()
@@ -87,7 +87,7 @@ struct SparkRadioCardGroupSnapshotTests: SwiftUIComponentSnapshotTesting {
                     } else {
                         SparkRadioCard(
                             tag: index,
-                            title: self.title(at: index),
+                            title: self.title(at: index, configuration: configuration),
                             description: self.description(at: index, configuration: configuration)
                         )
                         .disabled(configuration.disabledIndexes.contains(index))
@@ -99,7 +99,11 @@ struct SparkRadioCardGroupSnapshotTests: SwiftUIComponentSnapshotTesting {
 
     // MARK: - Getter
 
-    private func title(at index: Int) -> String {
+    private func title(at index: Int, configuration: RadioCardConfigurationSnapshotTests) -> String {
+        guard !configuration.isLongText else {
+            return "Carte bancaire, virement bancaire ou portefeuille numérique au choix"
+        }
+
         let titles = ["Carte bancaire", "Virement bancaire", "Portefeuille numérique"]
         return titles[index % titles.count]
     }
@@ -107,6 +111,11 @@ struct SparkRadioCardGroupSnapshotTests: SwiftUIComponentSnapshotTesting {
     private func description(at index: Int, configuration: RadioCardConfigurationSnapshotTests) -> String? {
         guard configuration.content.hasDescription else {
             return nil
+        }
+
+        guard !configuration.isLongText else {
+            return "Payez en toute sécurité avec votre carte de débit ou de crédit préférée, " +
+                "sans frais supplémentaires et avec une confirmation immédiate de votre commande."
         }
 
         let descriptions = [

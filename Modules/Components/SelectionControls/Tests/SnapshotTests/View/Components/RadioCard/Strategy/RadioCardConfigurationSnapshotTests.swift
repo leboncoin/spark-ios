@@ -18,10 +18,12 @@ struct RadioCardConfigurationSnapshotTests {
     let scenario: RadioCardScenarioSnapshotTests
 
     var orientation: SelectionCardOrientation = .default
+    var intent: SelectionControlsIntent = .default
     var content: RadioCardContentSnapshotTests = .default
     var selectedIndex: Int = 0
     var disabledIndexes: [Int] = []
     var isPressed: Bool = false
+    var isLongText: Bool = false
     var isRadioButtonHidden: Bool = false
 
     var modes: [ComponentSnapshotTestMode] = ComponentSnapshotTestConstants.Modes.default
@@ -38,8 +40,11 @@ struct RadioCardConfigurationSnapshotTests {
 
         return [
             "\(self.orientation)" + "Orientation",
+            self.intent != .default ? "\(self.intent)" + "Intent" : nil,
             "\(self.content)" + "Content",
-            self.isPressed ? "isPressed" : "selectedIndex\(self.selectedIndex)",
+            self.isPressed ? "isPressed" : nil,
+            "selectedIndex\(self.selectedIndex)",
+            self.isLongText ? "isLongText" : nil,
             self.isRadioButtonHidden ? "isRadioButtonHidden" : nil,
             !self.disabledIndexes.isEmpty ? "disabledIndexes" + self.disabledIndexes.map { "\($0)" }.joined() : nil
         ]
