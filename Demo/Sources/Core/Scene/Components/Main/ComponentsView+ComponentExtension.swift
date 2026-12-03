@@ -37,6 +37,7 @@ extension ComponentsView {
         case progressBarIndeterminate
         case progressTracker
         case radioButton
+        case radioCard
         case radioGroup
         case ratingDisplay
         case ratingInput
@@ -84,6 +85,7 @@ extension ComponentsView {
             case .progressBarIndeterminate: .indicator
             case .progressTracker: .indicator
             case .radioButton: .dataInput
+            case .radioCard: .dataInput
             case .radioGroup: .dataInput
             case .ratingDisplay: .indicator
             case .ratingInput: .dataInput
@@ -131,6 +133,7 @@ extension ComponentsView {
             case .progressBarIndeterminate: .available
             case .progressTracker: .unavailable
             case .radioButton: .available
+            case .radioCard: .available
             case .radioGroup: .available
             case .ratingDisplay: .available
             case .ratingInput: .available
@@ -174,6 +177,7 @@ extension ComponentsView {
             case .progressBarIndeterminate: .init(.progressBar)
             case .progressTracker: .init(.progressTracker)
             case .radioButton: .init(.radioButton)
+            case .radioCard: .init(.radioCard)
             case .radioGroup: .init(.radioButton)
             case .ratingDisplay: .init(.rating)
             case .ratingInput: .init(.rating)
@@ -250,6 +254,7 @@ extension ComponentsView {
             case .progressBarIndeterminate: ProgressBarIndeterminateComponentView()
             case .progressTracker: ProgressTrackerComponentView()
             case .radioButton: RadioButtonComponentView()
+            case .radioCard: RadioCardComponentView()
             case .radioGroup: RadioGroupComponentView()
             case .ratingDisplay: RatingDisplayComponentView()
             case .ratingInput: RatingInputComponentView()
@@ -329,6 +334,7 @@ extension ComponentsView {
                     $0 != .dotsIndicator &&
                     $0 != .fileUpload &&
                     $0 != .inputOTP &&
+                    $0 != .radioCard &&
                     $0 != .segmentedControl
                 }
             case .swiftUI:

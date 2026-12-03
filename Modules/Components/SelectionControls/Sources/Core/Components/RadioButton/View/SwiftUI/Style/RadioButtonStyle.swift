@@ -28,6 +28,11 @@ struct RadioButtonStyle: ToggleStyle {
     @LimitedScaledMetric private var hoverPadding: CGFloat
 
     @Environment(\.radioButtonIsAnimated) private var isAnimated
+    @Environment(\.radioButtonIsPressed) private var isExternalPressed
+
+    private var isPressedOrExternalPressed: Bool {
+        self.isPressed || self.isExternalPressed
+    }
 
     // MARK: - Initialization
 
@@ -92,7 +97,7 @@ struct RadioButtonStyle: ToggleStyle {
                 .compositingGroup()
                 .optionalAnimation(
                     .easeInOut(duration: CommonConstants.animationDuration),
-                    value: self.isPressed
+                    value: self.isPressedOrExternalPressed
                 )
                 .optionalAnimation(
                     .easeOut(duration: CommonConstants.animationDuration),
@@ -130,7 +135,7 @@ struct RadioButtonStyle: ToggleStyle {
 
     @ViewBuilder
     private func pressedView(configuration: Configuration) -> some View {
-        if !configuration.isOn, self.isPressed {
+        if !configuration.isOn, self.isPressedOrExternalPressed {
             Circle()
                 .inset(by: -self.hoverPadding / 2)
                 .stroke(

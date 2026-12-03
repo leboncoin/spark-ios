@@ -1,0 +1,134 @@
+//
+//  SparkRadioCardGroupSnapshotTests.swift
+//  SparkComponentSelectionControlsSnapshotTests
+//
+//  Created by Robin Lemaire on 02/12/2026.
+//  Copyright © 2026 Leboncoin. All rights reserved.
+//
+
+import Testing
+import SwiftUI
+import SnapshotTesting
+@_spi(SI_SPI) import SparkCommon
+@_spi(SI_SPI) import SparkCommonSnapshotTesting
+@_spi(SI_SPI) import SparkCommonTesting
+@testable import SparkComponentSelectionControls
+import SparkTheming
+import SparkTheme
+
+@MainActor
+@Suite(.sparkConfiguration)
+struct SparkRadioCardGroupSnapshotTests: SwiftUIComponentSnapshotTesting {
+
+    // MARK: - Properties
+
+    private let theme: any Theme = SparkTheme.shared
+
+    // MARK: - Tests
+
+    @Test("Spark radio card group snapshot", arguments: RadioCardScenarioSnapshotTests.allCases)
+    func test(scenario: RadioCardScenarioSnapshotTests) async {
+        let configurations = scenario.configuration()
+
+        for configuration in configurations {
+            let view = self.component(configuration: configuration)
+                .sparkRadioCardOrientation(configuration.orientation)
+                .sparkRadioCardIsRadioButtonHidden(configuration.isRadioButtonHidden)
+                .sparkTheme(self.theme)
+                .frame(width: 350)
+                .padding(.vertical, 8)
+                .background(.background)
+                .sparkIsSnapshot(true)
+
+            await self.assertSnapshot(
+                matching: view,
+                named: configuration.name,
+                modes: configuration.modes,
+                sizes: configuration.sizes,
+                testName: configuration.testName,
+                forDocumentation: scenario.isDocumentation
+            )
+        }
+    }
+
+    // MARK: - Component
+
+    @ViewBuilder
+    private func component(configuration: RadioCardConfigurationSnapshotTests) -> some View {
+        if configuration.isPressed {
+            // The pressed state can't be triggered from the group
+            SelectionCardView(
+                orientation: configuration.orientation,
+                isControlHidden: configuration.isRadioButtonHidden,
+                title: self.title(at: 0),
+                description: self.description(at: 0, configuration: configuration),
+                isSelected: false,
+                isPressed: true,
+                control: {
+                    SparkRadioButton(isSelected: .constant(false))
+                        .radioButtonIsPressed(true)
+                },
+                addon: { EmptyView() }
+            )
+        } else {
+            @State var selection: Int = configuration.selectedIndex
+
+            SparkRadioCardGroup(selection: $selection) {
+                ForEach(0..<3, id: \.self) { index in
+                    if configuration.content.hasAddon {
+                        SparkRadioCard(
+                            tag: index,
+                            title: self.title(at: index),
+                            description: self.description(at: index, configuration: configuration)
+                        ) {
+                            AddonView()
+                        }
+                        .disabled(configuration.disabledIndexes.contains(index))
+                    } else {
+                        SparkRadioCard(
+                            tag: index,
+                            title: self.title(at: index),
+                            description: self.description(at: index, configuration: configuration)
+                        )
+                        .disabled(configuration.disabledIndexes.contains(index))
+                    }
+                }
+            }
+        }
+    }
+
+    // MARK: - Getter
+
+    private func title(at index: Int) -> String {
+        let titles = ["Carte bancaire", "Virement bancaire", "Portefeuille numérique"]
+        return titles[index % titles.count]
+    }
+
+    private func description(at index: Int, configuration: RadioCardConfigurationSnapshotTests) -> String? {
+        guard configuration.content.hasDescription else {
+            return nil
+        }
+
+        let descriptions = [
+            "Payez en toute sécurité avec votre carte de débit ou de crédit préférée.",
+            "Payez par virement depuis votre compte bancaire.",
+            "Payez avec votre portefeuille numérique."
+        ]
+        return descriptions[index % descriptions.count]
+    }
+}
+
+// MARK: - Addon
+
+private struct AddonView: View {
+
+    // MARK: - View
+
+    var body: some View {
+        Text("Addon")
+            .font(.caption)
+            .padding(.horizontal, 8)
+            .padding(.vertical, 2)
+            .background(Capsule().fill(.blue.opacity(0.2)))
+    }
+}

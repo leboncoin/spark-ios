@@ -1,9 +1,10 @@
 # SparkComponentSelectionControls
 
-The Spark Selection Controls is composed by three components:
+The Spark Selection Controls is composed by four components:
 - 1. Checkbox/CheckboxGroup
 - 2. RadioButton/RadioGroup
-- 3. Toggle/Switch
+- 3. RadioCard/RadioCardGroup
+- 4. Toggle/Switch
 
 ## Checkbox
 
@@ -109,12 +110,68 @@ It is a small circle used to select only one option from a list of choices.
 - Specification on [ZeroHeight](https://zeroheight.com/1186e1705/p/98058f-radio-button)
 - Design on [Figma](https://www.figma.com/design/0QchRdipAVuvVoDfTjLrgQ/Spark-Component-Specs?node-id=127-6137)
 
+## RadioCard
 
+### Overview
 
+The radioCard/radioCardGroup are available only on **SwiftUI** and requires at least **iOS 17**.
 
+It is a selectable card used to select only one option from a list of choices.
+The card displays a radio button, a title, an optional description and an optional addon (text, logo, image, ...).
+The whole card is tappable.
 
+#### Implementation
 
+- On SwiftUI, you need to use :
+    - the ``SparkRadioCardGroup`` View for the list of cards, with the selection binding.
+    - the ``SparkRadioCard`` View for each card of the group, identified by its tag.
+- The orientation of the cards is set with ``sparkRadioCardOrientation(_:)`` on the group (*horizontal* by default). Do not mix the orientations in the same group.
+- The radio button can be hidden with ``sparkRadioCardIsRadioButtonHidden(_:)`` on the group (*visible* by default).
+- A card can be disabled with the `.disabled(true)` modifier. The whole group can be disabled too.
+- The token values are available with `theme.component.selectionCard` (``SelectionCardToken``) to create a custom card.
 
+```swift
+struct MyView: View {
+    let theme: SparkTheming.Theme = MyTheme()
+    @State private var selection = 0
+
+    var body: some View {
+        SparkRadioCardGroup(selection: self.$selection) {
+            SparkRadioCard(tag: 0, title: "Carte bancaire", description: "Payez avec votre carte.")
+            SparkRadioCard(tag: 1, title: "Virement bancaire") {
+                Image("logo")
+            }
+        }
+        .sparkRadioCardOrientation(.vertical)
+        .sparkTheme(self.theme)
+    }
+}
+```
+
+#### Rendering
+
+- Horizontal :
+![Component rendering with the horizontal orientation.](radioCard_horizontal.png)
+
+- Vertical :
+![Component rendering with the vertical orientation.](radioCard_vertical.png)
+
+- With an addon :
+![Component rendering with an addon.](radioCard_addon.png)
+
+- When the disabled state is active :
+![Component rendering when some cards are disabled.](radioCard_disabled.png)
+
+### A11y
+
+- Each card is a button with the **selected** trait when it is selected. The radio button is hidden for VoiceOver.
+- If the group has no visible label, you must set the **accessibilityLabel** on the group.
+- Always pre-select one option.
+
+### Resources
+
+- Specification on [ZeroHeight](https://spark.adevinta.com/1186e1705/p/98058f-radio-button/t/9fe1b4f10a)
+- Design on [Figma](https://www.figma.com/design/0QchRdipAVuvVoDfTjLrgQ/Spark-Component-Specs?node-id=71842-28249)
 
 ## Toggle/Switch
 
