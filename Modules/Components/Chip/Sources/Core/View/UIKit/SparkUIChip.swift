@@ -151,6 +151,7 @@ public final class SparkUIChip: UIControl {
 
     /// The extra content which will be rendered to the right of the label. *Optional*.
     /// Note: the client must be responsible, that it fits within the chip which has a height of 32pts.
+    /// The tint color of the extra content is set by the chip (e.g. for a clear icon).
     public var extraContent: UIView? {
         willSet {
             self.extraContentStackView.removeArrangedSubviews()
@@ -529,6 +530,7 @@ public final class SparkUIChip: UIControl {
             self.backgroundColor(colors.background)
             self.textLabel.textColor(colors.content)
             self.iconImageView.tintColor(colors.content)
+            self.extraContentStackView.tintColor(colors.extraContent)
 
             self.updateBorderRadius(colors)
         }

@@ -10,8 +10,6 @@ import Foundation
 
 /// The various intent color a chip may have.
 public enum ChipIntent: CaseIterable {
-    case danger
-    case main
     case neutral
     case support
     case surface
@@ -19,9 +17,13 @@ public enum ChipIntent: CaseIterable {
     @available(*, deprecated, message: "This intent is deprecated and will be removed in a future version.")
     case accent
     @available(*, deprecated, message: "This intent is deprecated and will be removed in a future version.")
+    case danger
+    @available(*, deprecated, message: "This intent is deprecated and will be removed in a future version.")
     case alert
     @available(*, deprecated, message: "This intent is deprecated and will be removed in a future version.")
     case info
+    @available(*, deprecated, message: "This intent is deprecated and will be removed in a future version.")
+    case main
     @available(*, deprecated, message: "This intent is deprecated and will be removed in a future version.")
     case success
 
@@ -32,6 +34,6 @@ public enum ChipIntent: CaseIterable {
 
     /// All non-deprecated cases.
     public static var allCases: [ChipIntent] {
-        return [.danger, .main, .neutral, .support, .surface]
+        return [.neutral, .support, .surface]
     }
 }

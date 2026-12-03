@@ -52,6 +52,12 @@ final class ChipGetColorsUseCase: ChipGetColorsUseCaseable {
                 variant: variant,
                 isSelected: isSelected,
                 isPressed: isPressed
+            ),
+            extraContent: token.extraContent(
+                intent: intent,
+                variant: variant,
+                isSelected: isSelected,
+                isPressed: isPressed
             )
         )
     }

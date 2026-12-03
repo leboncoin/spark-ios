@@ -22,13 +22,13 @@ struct ChipIntentTests {
     @Test("All cases contains only non deprecated cases")
     func allCasesContainsOnlyNonDeprecatedCases() {
         // Given
-        let expectedCases: [ChipIntent] = [.danger, .main, .neutral, .support, .surface]
+        let expectedCases: [ChipIntent] = [.neutral, .support, .surface]
 
         // When
         let allCases = ChipIntent.allCases
 
         // Then
-        #expect(allCases.count == 5)
+        #expect(allCases.count == 3)
         #expect(allCases == expectedCases)
     }
 
@@ -40,14 +40,16 @@ struct ChipIntentTests {
         // Then
         #expect(!allCases.contains(.accent))
         #expect(!allCases.contains(.alert))
+        #expect(!allCases.contains(.danger))
         #expect(!allCases.contains(.info))
+        #expect(!allCases.contains(.main))
         #expect(!allCases.contains(.success))
     }
 
     @Test("All cases is ordered alphabetically")
     func allCasesIsOrderedAlphabetically() {
         // Given
-        let expectedOrder: [ChipIntent] = [.danger, .main, .neutral, .support, .surface]
+        let expectedOrder: [ChipIntent] = [.neutral, .support, .surface]
 
         // When
         let allCases = ChipIntent.allCases

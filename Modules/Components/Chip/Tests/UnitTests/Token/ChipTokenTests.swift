@@ -32,6 +32,8 @@ struct ChipTokenTests {
         #expect(token.typography == ChipToken.Typography(theme: self.theme))
         #expect(token.size == ChipToken.Size())
         #expect(token.alignment == ChipToken.Alignment())
+        #expect(token.scaleEffect == ChipToken.ScaleEffect())
+        #expect(token.animation == ChipToken.Animation())
     }
 
     @Test("Border property returns border instance")

@@ -18,12 +18,20 @@ extension EnvironmentTheme {
 
     // MARK: - Properties
 
+    var animation: AvatarToken.Animation {
+        self.token.animation
+    }
+
     var border: AvatarToken.Border {
         self.token.border
     }
 
     var colors: AvatarToken.Colors {
         self.token.colors
+    }
+
+    var cornerViewOffset: AvatarToken.CornerViewOffset {
+        self.token.cornerViewOffset
     }
 
     var layout: AvatarToken.Layout {
@@ -34,23 +42,15 @@ extension EnvironmentTheme {
         self.token.opacity
     }
 
-    var typography: AvatarToken.Typography {
-        self.token.typography
+    var scaleEffect: AvatarToken.ScaleEffect {
+        self.token.scaleEffect
     }
 
     var size: AvatarToken.Size {
         self.token.size
     }
 
-    var scaleEffect: AvatarToken.ScaleEffect {
-        self.token.scaleEffect
-    }
-
-    var cornerViewOffset: AvatarToken.CornerViewOffset {
-        self.token.cornerViewOffset
-    }
-
-    var animation: AvatarToken.Animation {
-        self.token.animation
+    var typography: AvatarToken.Typography {
+        self.token.typography
     }
 }

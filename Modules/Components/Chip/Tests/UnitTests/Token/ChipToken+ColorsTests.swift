@@ -48,6 +48,12 @@ struct ChipTokenColorsTests {
                     isSelected: isSelected,
                     isPressed: isPressed
                 )
+                let dashedExtraContent = self.token.extraContent(
+                    intent: intent,
+                    variant: .dashed,
+                    isSelected: isSelected,
+                    isPressed: isPressed
+                )
 
                 // THEN
                 #expect(dashedBackground.equals(self.token.background(
@@ -63,6 +69,12 @@ struct ChipTokenColorsTests {
                     isPressed: isPressed
                 )))
                 #expect(dashedContent.equals(self.token.content(
+                    intent: intent,
+                    variant: .outlined,
+                    isSelected: isSelected,
+                    isPressed: isPressed
+                )))
+                #expect(dashedExtraContent.equals(self.token.extraContent(
                     intent: intent,
                     variant: .outlined,
                     isSelected: isSelected,

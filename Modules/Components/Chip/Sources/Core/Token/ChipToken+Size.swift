@@ -28,7 +28,7 @@ public extension ChipToken {
         public func height(for size: ChipSize) -> CGFloat {
             return switch size {
             case .medium: 32
-            case .large: 40
+            case .large: 44
             }
         }
     }

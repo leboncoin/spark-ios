@@ -27,6 +27,7 @@ struct ChipColorsTests {
         #expect(colors.background.equals(ColorTokenClear()))
         #expect(colors.border.equals(ColorTokenClear()))
         #expect(colors.content.equals(ColorTokenClear()))
+        #expect(colors.extraContent.equals(ColorTokenClear()))
     }
 
     @Test("Equality when same colors")
@@ -35,17 +36,20 @@ struct ChipColorsTests {
         let backgroundToken = ColorTokenGeneratedMock.random()
         let borderToken = ColorTokenGeneratedMock.random()
         let contentToken = ColorTokenGeneratedMock.random()
+        let extraContentToken = ColorTokenGeneratedMock.random()
 
         let colors1 = ChipColors(
             background: backgroundToken,
             border: borderToken,
-            content: contentToken
+            content: contentToken,
+            extraContent: extraContentToken
         )
 
         let colors2 = ChipColors(
             background: backgroundToken,
             border: borderToken,
-            content: contentToken
+            content: contentToken,
+            extraContent: extraContentToken
         )
 
         // THEN

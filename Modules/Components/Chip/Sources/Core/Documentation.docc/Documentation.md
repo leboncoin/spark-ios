@@ -59,6 +59,8 @@ The ``ChipToken`` provides:
 - **Typography** (``ChipToken/Typography``): font token for the chip title
 - **Size constants** (``ChipToken/Size``): heights and icon size
 - **Alignment** (``ChipToken/Alignment``): order of the icon and the title
+- **Scale effect** (``ChipToken/ScaleEffect``): scale applied when the chip is pressed
+- **Animation** (``ChipToken/Animation``): duration of the pressed and selection animations
 
 > Tip: If you only need specific tokens, you can use the individual categories directly. For example, use `theme.component.chip.size` if you only need size constants, or `theme.component.chip.border` for border properties.
 

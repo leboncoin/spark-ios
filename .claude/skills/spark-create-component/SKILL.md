@@ -181,7 +181,7 @@ Update the Zeroheight link (`TODO`) in `README.md`.
 Follow the **creation order** of a new component (see `CLAUDE.md`), using the matching skill for each type:
 
 1. [ ] **Enum** (`spark-component-enum`): the configuration enums (intent, size, variant, ...)
-2. [ ] **Token** (`spark-component-token`): `XXXToken` + categories (`+Colors`, `+Spacing`, `+Animation`, ...), `ComponentToken+XXX` (`theme.component.xxx`) and `EnvironmentTheme+XXXToken`
+2. [ ] **Token** (`spark-component-token`): `XXXToken` + categories (`+Colors`, `+Spacing`, `+Animation`, ...), `ComponentToken+XXXExtension` (`theme.component.xxx`) and `EnvironmentTheme+XXXTokenExtension`
 3. [ ] **Environment** (`spark-component-environment`): the `EnvironmentValues` and the public view modifiers configuring the component
 4. [ ] **ViewModifier**: private view modifiers reading the tokens from `@Environment(\.theme)`, with an internal `View` extension
 5. [ ] **AccessibilityIdentifier** (`spark-component-accessibility-identifier`)

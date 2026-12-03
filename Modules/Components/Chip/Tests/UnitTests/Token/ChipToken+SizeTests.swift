@@ -24,7 +24,7 @@ struct ChipTokenSizeTests {
 
     @Test("Height should return expected value", arguments: [
         (ChipSize.medium, CGFloat(32)),
-        (ChipSize.large, CGFloat(40))
+        (ChipSize.large, CGFloat(44))
     ])
     func heightShouldReturnExpectedValue(size: ChipSize, expectedHeight: CGFloat) {
         #expect(self.token.height(for: size) == expectedHeight)

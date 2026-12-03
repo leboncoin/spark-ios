@@ -212,8 +212,8 @@ All component development skills support parameter-based targeting:
 
 **Creates**:
 - `Sources/Core/Token/XXXToken(+Category).swift` (via `spark-component-token`)
-- `Sources/Core/Extension/Token/ComponentToken+XXX.swift`: exposes the token publicly through `theme.component.xxx`
-- `Sources/Core/Extension/Token/EnvironmentTheme+XXXToken.swift`: internal shortcuts (`self.theme.colors`, `self.theme.border`, ...) for the views
+- `Sources/Core/Extension/ComponentToken+XXXExtension.swift`: exposes the token publicly through `theme.component.xxx`
+- `Sources/Core/Extension/EnvironmentTheme+XXXTokenExtension.swift`: internal shortcuts (`self.theme.colors`, `self.theme.border`, ...) for the views
 - `Sources/Core/ViewModifier/XXXYyyViewModifier.swift`: a `private struct` ViewModifier reading `@Environment(\.theme)` + an internal `View` extension
 - Internal extensions (`Sources/Core/Extension/...`) for the non-styling rules (formatting, validation, ...)
 
@@ -541,8 +541,7 @@ Modules/Components/{component-name}/
 │       ├── Documentation.docc/
 │       ├── Enum/
 │       ├── Environment/
-│       ├── Extension/
-│       │   └── Token/          — ComponentToken+XXX, EnvironmentTheme+XXXToken
+│       ├── Extension/          — ComponentToken+XXXExtension, EnvironmentTheme+XXXTokenExtension
 │       ├── Token/
 │       ├── View/
 │       ├── ViewModifier/
@@ -558,7 +557,7 @@ Modules/Components/{component-name}/
 
 **New component (SwiftUI only)**:
 1. Enum
-2. Token (+ `ComponentToken+XXX`, `EnvironmentTheme+XXXToken`)
+2. Token (+ `ComponentToken+XXXExtension`, `EnvironmentTheme+XXXTokenExtension`)
 3. Environment
 4. ViewModifier
 5. View
