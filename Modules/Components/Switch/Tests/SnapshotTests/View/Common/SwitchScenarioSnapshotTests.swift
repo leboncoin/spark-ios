@@ -14,11 +14,11 @@ import UIKit
 import SwiftUI
 
 enum SwitchScenarioSnapshotTests: String, CaseIterable {
-    case test1
-    case test2
-    case test3
-    case test4
-    case test5
+    case testIntents
+    case testValuesAndStatus
+    case testLabelAlignments
+    case testIcons
+    case testA11ySizes
 
     // MARK: - Type Alias
 
@@ -28,35 +28,25 @@ enum SwitchScenarioSnapshotTests: String, CaseIterable {
 
     func configuration() throws -> [SwitchConfigurationSnapshotTests] {
         switch self {
-        case .test1:
-            return self.test1()
-        case .test2:
-            return self.test2()
-        case .test3:
-            return self.test3()
-        case .test4:
-            return self.test4()
-        case .test5:
-            return self.test5()
+        case .testIntents:
+            return self.testIntents()
+        case .testValuesAndStatus:
+            return self.testValuesAndStatus()
+        case .testLabelAlignments:
+            return self.testLabelAlignments()
+        case .testIcons:
+            return self.testIcons()
+        case .testA11ySizes:
+            return self.testA11ySizes()
         }
     }
 
     // MARK: - Scenarios
 
-    /// Test 1
+    /// Intents
     ///
     /// Description: To test all intents
-    ///
-    /// **Content:
-    /// - intents : all**
-    /// - value : activated
-    /// - status : enabled
-    /// - label alignement : right
-    /// - is Icon : true
-    /// - content resilience : short label
-    /// - mode : light
-    /// - a11y size : medium
-    private func test1() -> [SwitchConfigurationSnapshotTests] {
+    private func testIntents() -> [SwitchConfigurationSnapshotTests] {
         let intents = SwitchIntent.allCases
 
         return intents.map { intent in
@@ -72,20 +62,10 @@ enum SwitchScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 2
+    /// Values And Status
     ///
     /// Description: To test both values with all status
-    ///
-    /// Content:
-    /// - intents : **support
-    /// - value : **all**
-    /// - status : all**
-    /// - label alignement : right
-    /// - is Icon : true
-    /// - content resilience : short label
-    /// - mode : light
-    /// - a11y size : medium
-    private func test2() -> [SwitchConfigurationSnapshotTests] {
+    private func testValuesAndStatus() -> [SwitchConfigurationSnapshotTests] {
         let values = SwitchValue.allCases
         let statutes = SwitchStatus.allCases
 
@@ -104,20 +84,10 @@ enum SwitchScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 3
+    /// Label Alignments
     ///
     /// Description: To test label alignement for different length of labels
-    ///
-    /// Content:
-    /// - intents : support
-    /// - value : activated
-    /// - status : enabled
-    /// - **label alignement : all**
-    /// - is Icon : true
-    /// - **content resilience : all**
-    /// - mode : light
-    /// - a11y size : medium
-    private func test3() -> [SwitchConfigurationSnapshotTests] {
+    private func testLabelAlignments() -> [SwitchConfigurationSnapshotTests] {
         let alignments = SwitchAlignment.allCases
         let contentResiliences = SwitchContentResilience.allCases
 
@@ -136,20 +106,10 @@ enum SwitchScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 4
+    /// Icons
     ///
     /// Description: To test with and without icons for dark and light mode
-    ///
-    /// Content:
-    /// - intents : support
-    /// - value : activated
-    /// - status : enabled
-    /// - label alignement : right
-    /// - **is Icon : all**
-    /// - content resilience : short label
-    /// - **mode : all**
-    /// - a11y size : medium
-    private func test4() -> [SwitchConfigurationSnapshotTests] {
+    private func testIcons() -> [SwitchConfigurationSnapshotTests] {
         let isIcons = Bool.allCases
         let modes = Constants.Modes.all
 
@@ -169,20 +129,10 @@ enum SwitchScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 5
+    /// A11y sizes
     ///
     /// Description: To test a11y sizes for different alignements
-    ///
-    /// Content:
-    /// - intents : support
-    /// - value : activated
-    /// - status : enabled
-    /// - **label alignement : all**
-    /// - is Icon : true
-    /// - content resilience : multiline label
-    /// - mode : light
-    /// - **a11y size : all**
-    private func test5() -> [SwitchConfigurationSnapshotTests] {
+    private func testA11ySizes() -> [SwitchConfigurationSnapshotTests] {
         let alignments = SwitchAlignment.allCases
         let sizes = Constants.Sizes.all
 

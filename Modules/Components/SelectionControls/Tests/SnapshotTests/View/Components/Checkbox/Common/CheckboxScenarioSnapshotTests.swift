@@ -14,11 +14,11 @@ import UIKit
 import SwiftUI
 
 enum CheckboxScenarioSnapshotTests: String, CaseIterable {
-    case test1
-    case test2
-    case test3
-    case test4
-    case test5
+    case testValuesAndStatus
+    case testIntents
+    case testLabelLengths
+    case testModes
+    case testA11ySizes
     case documentation
 
     // MARK: - Type Alias
@@ -29,16 +29,16 @@ enum CheckboxScenarioSnapshotTests: String, CaseIterable {
 
     func configuration() throws -> [CheckboxConfigurationSnapshotTests] {
         switch self {
-        case .test1:
-            return self.test1()
-        case .test2:
-            return self.test2()
-        case .test3:
-            return self.test3()
-        case .test4:
-            return self.test4()
-        case .test5:
-            return self.test5()
+        case .testValuesAndStatus:
+            return self.testValuesAndStatus()
+        case .testIntents:
+            return self.testIntents()
+        case .testLabelLengths:
+            return self.testLabelLengths()
+        case .testModes:
+            return self.testModes()
+        case .testA11ySizes:
+            return self.testA11ySizes()
         case .documentation:
             return self.documentation()
         }
@@ -52,18 +52,10 @@ enum CheckboxScenarioSnapshotTests: String, CaseIterable {
 
     // MARK: - Scenarios
 
-    /// Test 1
+    /// Values And Status
     ///
     /// Description: To test both values with all status
-    ///
-    /// Content:
-    /// - value : **all**
-    /// - status : **all**
-    /// - content resilience : short label
-    /// - intent: default
-    /// - mode : light
-    /// - a11y size : medium
-    private func test1() -> [CheckboxConfigurationSnapshotTests] {
+    private func testValuesAndStatus() -> [CheckboxConfigurationSnapshotTests] {
         let values = CheckboxValue.allCases
         let statutes = CommonStatus.allCases
 
@@ -80,18 +72,10 @@ enum CheckboxScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 2
+    /// Intents
     ///
     /// Description: To test all intent
-    ///
-    /// Content:
-    /// - value : **all**
-    /// - status : enabled
-    /// - content resilience : short label
-    /// - intent: **all**
-    /// - mode : light
-    /// - a11y size : medium
-    private func test2() -> [CheckboxConfigurationSnapshotTests] {
+    private func testIntents() -> [CheckboxConfigurationSnapshotTests] {
         let values = CheckboxValue.allCases
         let intents = CheckboxIntent.allCases
 
@@ -108,18 +92,10 @@ enum CheckboxScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 3
+    /// Label Lengths
     ///
     /// Description: To test different length of labels
-    ///
-    /// Content:
-    /// - value : selected
-    /// - status : enabled
-    /// - **content resilience : **all**
-    /// - intent: default
-    /// - mode : light
-    /// - a11y size : medium
-    private func test3() -> [CheckboxConfigurationSnapshotTests] {
+    private func testLabelLengths() -> [CheckboxConfigurationSnapshotTests] {
         let contentResiliences = CommonContentResilience.allCases
 
         return contentResiliences.map { contentResilience in
@@ -133,18 +109,10 @@ enum CheckboxScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 4
+    /// Modes
     ///
     /// Description: To test dark and light mode
-    ///
-    /// Content:
-    /// - value : selected
-    /// - status : enabled
-    /// - content resilience : short label
-    /// - intent: default
-    /// - **mode : **all**
-    /// - a11y size : medium
-    private func test4() -> [CheckboxConfigurationSnapshotTests] {
+    private func testModes() -> [CheckboxConfigurationSnapshotTests] {
         let modes = ComponentSnapshotTestConstants.Modes.all
 
         return modes.map { mode in
@@ -159,18 +127,10 @@ enum CheckboxScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 5
+    /// A11y sizes
     ///
     /// Description: To test a11y sizes
-    ///
-    /// Content:
-    /// - value : selected
-    /// - status : enabled
-    /// - content resilience : multiline label
-    /// - intent: default
-    /// - mode : light
-    /// - **a11y size : **all**
-    private func test5() -> [CheckboxConfigurationSnapshotTests] {
+    private func testA11ySizes() -> [CheckboxConfigurationSnapshotTests] {
         let sizes = ComponentSnapshotTestConstants.Sizes.all
 
         return sizes.map { size in

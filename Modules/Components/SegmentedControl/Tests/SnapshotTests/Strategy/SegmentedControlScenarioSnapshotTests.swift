@@ -15,12 +15,12 @@ import UIKit
 import SwiftUI
 
 enum SegmentedControlScenarioSnapshotTests: String, CaseIterable {
-    case test1
-    case test2
-    case test3
-    case test4
-    case test5
-    case test6
+    case testItemsCount
+    case testContentTypes
+    case testA11ySizes
+    case testModes
+    case testRowLengths
+    case testDisabledItems
     case documentation
 
     // MARK: - Type Alias
@@ -37,23 +37,23 @@ enum SegmentedControlScenarioSnapshotTests: String, CaseIterable {
 
     func configuration() -> [SegmentedControlConfigurationSnapshotTests] {
         return switch self {
-        case .test1: self.test1()
-        case .test2: self.test2()
-        case .test3: self.test3()
-        case .test4: self.test4()
-        case .test5: self.test5()
-        case .test6: self.test6()
+        case .testItemsCount: self.testItemsCount()
+        case .testContentTypes: self.testContentTypes()
+        case .testA11ySizes: self.testA11ySizes()
+        case .testModes: self.testModes()
+        case .testRowLengths: self.testRowLengths()
+        case .testDisabledItems: self.testDisabledItems()
         case .documentation: self.documentation()
         }
     }
 
     // MARK: - Scenarios
 
-    /// **Test 1**
+    /// **Items Count**
     ///
     /// Description: To test all items count.
     ///
-    private func test1() -> [SegmentedControlConfigurationSnapshotTests] {
+    private func testItemsCount() -> [SegmentedControlConfigurationSnapshotTests] {
         let items = SegmentedControlItems.allCases
 
         return items.map { item in
@@ -64,11 +64,11 @@ enum SegmentedControlScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// **Test 2**
+    /// **Content Types**
     ///
     /// Description: To test all content types.
     ///
-    private func test2() -> [SegmentedControlConfigurationSnapshotTests] {
+    private func testContentTypes() -> [SegmentedControlConfigurationSnapshotTests] {
         let contentTypes = SegmentedControlContentType.allCases
 
         return contentTypes.map { contentType in
@@ -79,11 +79,11 @@ enum SegmentedControlScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// **Test 3**
+    /// **A11y sizes**
     ///
     /// Description: To test a11y sizes.
     ///
-    private func test3() -> [SegmentedControlConfigurationSnapshotTests] {
+    private func testA11ySizes() -> [SegmentedControlConfigurationSnapshotTests] {
         return [
             .init(
                 scenario: self,
@@ -92,11 +92,11 @@ enum SegmentedControlScenarioSnapshotTests: String, CaseIterable {
         ]
     }
 
-    /// **Test 4**
+    /// **Modes**
     ///
     /// Description: To test modes.
     ///
-    private func test4() -> [SegmentedControlConfigurationSnapshotTests] {
+    private func testModes() -> [SegmentedControlConfigurationSnapshotTests] {
         return [
             .init(
                 scenario: self,
@@ -105,11 +105,11 @@ enum SegmentedControlScenarioSnapshotTests: String, CaseIterable {
         ]
     }
 
-    /// **Test 5**
+    /// **Row Lengths**
     ///
     /// Description: To test all row lengths.
     ///
-    private func test5() -> [SegmentedControlConfigurationSnapshotTests] {
+    private func testRowLengths() -> [SegmentedControlConfigurationSnapshotTests] {
         let rowLengths = SegmentedControlRowLength.allCases
 
         return rowLengths.map { rowLength in
@@ -121,11 +121,11 @@ enum SegmentedControlScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// **Test 6**
+    /// **Disabled Items**
     ///
     /// Description: To test the disabled items (selected and unselected) for all content types.
     ///
-    private func test6() -> [SegmentedControlConfigurationSnapshotTests] {
+    private func testDisabledItems() -> [SegmentedControlConfigurationSnapshotTests] {
         let contentTypes = SegmentedControlContentType.allCases
 
         return contentTypes.map { contentType in

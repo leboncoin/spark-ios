@@ -16,12 +16,12 @@ import UIKit
 import SwiftUI
 
 enum TextLinkScenarioSnapshotTests: String, CaseIterable {
-    case test1
-    case test2
-    case test3
-    case test4
-    case test5
-    case test6
+    case testIntents
+    case testAlignments
+    case testTypographies
+    case testVariantsAndTexts
+    case testImages
+    case testTextStyles
     case documentation
 
     // MARK: - Type Alias
@@ -38,18 +38,18 @@ enum TextLinkScenarioSnapshotTests: String, CaseIterable {
 
     func configuration() -> [TextLinkConfigurationSnapshotTests] {
         switch self {
-        case .test1:
-            return self.test1()
-        case .test2:
-            return self.test2()
-        case .test3:
-            return self.test3()
-        case .test4:
-            return self.test4()
-        case .test5:
-            return self.test5()
-        case .test6:
-            return self.test6()
+        case .testIntents:
+            return self.testIntents()
+        case .testAlignments:
+            return self.testAlignments()
+        case .testTypographies:
+            return self.testTypographies()
+        case .testVariantsAndTexts:
+            return self.testVariantsAndTexts()
+        case .testImages:
+            return self.testImages()
+        case .testTextStyles:
+            return self.testTextStyles()
         case .documentation:
             return self.documentation()
         }
@@ -57,23 +57,10 @@ enum TextLinkScenarioSnapshotTests: String, CaseIterable {
 
     // MARK: - Scenarios
 
-    /// Test 1
+    /// Intents
     ///
     /// Description: To test all intents
-    ///
-    /// Content:
-    ///  - intent: all
-    ///  - alignment: default
-    ///  - typography: default
-    ///  - variant: default
-    ///  - text: default
-    ///  - isImage: default
-    ///  - highlightRange: default
-    ///  - numberOfLine: default
-    ///  - textAlignment: default
-    ///  - mode: default
-    ///  - size: all
-    private func test1() -> [TextLinkConfigurationSnapshotTests] {
+    private func testIntents() -> [TextLinkConfigurationSnapshotTests] {
         let intents = TextLinkTestingIntent.allCases
 
         return intents.map { intent in
@@ -85,23 +72,10 @@ enum TextLinkScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 2
+    /// Alignments
     ///
     /// Description: To test all alignments
-    ///
-    /// Content:
-    ///  - intent: default
-    ///  - alignment: all
-    ///  - typography: default
-    ///  - variant: default
-    ///  - text: default
-    ///  - isImage: default
-    ///  - highlightRange: default
-    ///  - numberOfLine: default
-    ///  - textAlignment: default
-    ///  - mode: default
-    ///  - size: default
-    private func test2() -> [TextLinkConfigurationSnapshotTests] {
+    private func testAlignments() -> [TextLinkConfigurationSnapshotTests] {
         let alignments = TextLinkAlignment.allCases
 
         return alignments.map { alignment in
@@ -112,23 +86,10 @@ enum TextLinkScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 3
+    /// Typographies
     ///
     /// Description: To test all typographies
-    ///
-    /// Content:
-    ///  - intent: default
-    ///  - alignment: default
-    ///  - typography: all
-    ///  - variant: default
-    ///  - text: default
-    ///  - isImage: default
-    ///  - highlightRange: default
-    ///  - numberOfLine: default
-    ///  - textAlignment: default
-    ///  - mode: default
-    ///  - size: default
-    private func test3() -> [TextLinkConfigurationSnapshotTests] {
+    private func testTypographies() -> [TextLinkConfigurationSnapshotTests] {
         let typographies = TextLinkTypography.allCases
 
         return typographies.map { typography in
@@ -139,23 +100,10 @@ enum TextLinkScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 4
+    /// Variants And Texts
     ///
     /// Description: To test all variants for all texts
-    ///
-    /// Content:
-    ///  - intent: default
-    ///  - alignment: default
-    ///  - typography: default
-    ///  - variant: all
-    ///  - text: all
-    ///  - isImage: default
-    ///  - highlightRange: all
-    ///  - numberOfLine: default
-    ///  - textAlignment: default
-    ///  - mode: default
-    ///  - size: default
-    private func test4() -> [TextLinkConfigurationSnapshotTests] {
+    private func testVariantsAndTexts() -> [TextLinkConfigurationSnapshotTests] {
         let variants = TextLinkVariant.allCases
         let texts = TextLinkText.allCases
         let isRanges = Bool.allCases
@@ -174,23 +122,10 @@ enum TextLinkScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 5
+    /// Images
     ///
     /// Description: To test images
-    ///
-    /// Content:
-    ///  - intent: default
-    ///  - alignment: default
-    ///  - typography: default
-    ///  - variant: default
-    ///  - text: all
-    ///  - isImage: all
-    ///  - highlightRange: default
-    ///  - numberOfLine: default
-    ///  - textAlignment: default
-    ///  - mode: default
-    ///  - size: default
-    private func test5() -> [TextLinkConfigurationSnapshotTests] {
+    private func testImages() -> [TextLinkConfigurationSnapshotTests] {
         let isImages = Bool.allCases
         let texts = TextLinkText.allCases
 
@@ -205,23 +140,10 @@ enum TextLinkScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 6
+    /// Text Styles
     ///
     /// Description: To test text style
-    ///
-    /// Content:
-    ///  - intent: default
-    ///  - alignment: default
-    ///  - typography: default
-    ///  - variant: default
-    ///  - text: all
-    ///  - isImage: all
-    ///  - highlightRange: default
-    ///  - numberOfLine: 0 & 1
-    ///  - textAlignment: all
-    ///  - mode: default
-    ///  - size: default
-    private func test6() -> [TextLinkConfigurationSnapshotTests] {
+    private func testTextStyles() -> [TextLinkConfigurationSnapshotTests] {
         var items = [TextLinkConfigurationSnapshotTests]()
 
         let lines = Bool.allCases

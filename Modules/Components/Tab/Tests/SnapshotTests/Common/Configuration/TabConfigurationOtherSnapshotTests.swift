@@ -18,7 +18,7 @@ struct TabConfigurationOtherSnapshotTests {
 
     let scenario: TabScenarioOtherSnapshotTests
 
-    var mainConfiguration: TabConfigurationSnapshotTests = .init(scenario: .test1)
+    var mainConfiguration: TabConfigurationSnapshotTests = .init(scenario: .testIntents)
     var operation: TabUIOperation
     var contentType: TabUIOperationContentType = .default
     var insertPosition: TabUIInsertPosition = .default
@@ -48,7 +48,7 @@ struct TabConfigurationOtherSnapshotTests {
     }
 
     var testName: String {
-        return "other" + self.scenario.rawValue.capitalized
+        return "other" + self.scenario.rawValue.prefix(1).uppercased() + self.scenario.rawValue.dropFirst()
     }
 }
 

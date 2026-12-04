@@ -15,12 +15,12 @@ import UIKit
 import SwiftUI
 
 enum SnackbarScenario: String, CaseIterable {
-    case test1
-    case test2
-    case test3
-    case test4
-    case test5
-    case test6
+    case testIntents
+    case testAlignments
+    case testTitleContents
+    case testDescriptionContents
+    case testButton
+    case testIcon
     case documentation
 
     // MARK: - Type Alias
@@ -37,18 +37,18 @@ enum SnackbarScenario: String, CaseIterable {
 
     func configuration() -> [SnackbarScenarioConfiguration] {
         switch self {
-        case .test1:
-            return self.test1()
-        case .test2:
-            return self.test2()
-        case .test3:
-            return self.test3()
-        case .test4:
-            return self.test4()
-        case .test5:
-            return self.test5()
-        case .test6:
-            return self.test6()
+        case .testIntents:
+            return self.testIntents()
+        case .testAlignments:
+            return self.testAlignments()
+        case .testTitleContents:
+            return self.testTitleContents()
+        case .testDescriptionContents:
+            return self.testDescriptionContents()
+        case .testButton:
+            return self.testButton()
+        case .testIcon:
+            return self.testIcon()
         case .documentation:
             return self.documentation()
         }
@@ -60,7 +60,7 @@ enum SnackbarScenario: String, CaseIterable {
     ///
     /// Description: To test all intents for all modes.
     ///
-    private func test1() -> [SnackbarScenarioConfiguration] {
+    private func testIntents() -> [SnackbarScenarioConfiguration] {
         let intents = SnackbarIntent.allCases
 
         return intents.map { intent in
@@ -78,7 +78,7 @@ enum SnackbarScenario: String, CaseIterable {
     ///
     /// Description: To test all alignments for all sizes.
     ///
-    private func test2() -> [SnackbarScenarioConfiguration] {
+    private func testAlignments() -> [SnackbarScenarioConfiguration] {
         let alignments = SnackbarAlignment.allCases
 
         return alignments.map { alignment in
@@ -96,7 +96,7 @@ enum SnackbarScenario: String, CaseIterable {
     ///
     /// Description: To test all title content types.
     ///
-    private func test3() -> [SnackbarScenarioConfiguration] {
+    private func testTitleContents() -> [SnackbarScenarioConfiguration] {
         let titleContents = SnackbarTitleContent.allCases
 
         return titleContents.map { titleContent in
@@ -111,7 +111,7 @@ enum SnackbarScenario: String, CaseIterable {
     ///
     /// Description: To test all description content types.
     ///
-    private func test4() -> [SnackbarScenarioConfiguration] {
+    private func testDescriptionContents() -> [SnackbarScenarioConfiguration] {
         let descriptionContents = SnackbarDescriptionContent.allCases
 
         return descriptionContents.map { descriptionContent in
@@ -126,7 +126,7 @@ enum SnackbarScenario: String, CaseIterable {
     ///
     /// Description: To test with and without button.
     ///
-    private func test5() -> [SnackbarScenarioConfiguration] {
+    private func testButton() -> [SnackbarScenarioConfiguration] {
         let hasButtons = Bool.allCases
 
         return hasButtons.map { hasButton in
@@ -142,7 +142,7 @@ enum SnackbarScenario: String, CaseIterable {
     ///
     /// Description: To test with and without icon.
     ///
-    private func test6() -> [SnackbarScenarioConfiguration] {
+    private func testIcon() -> [SnackbarScenarioConfiguration] {
         let hasIcons = Bool.allCases
 
         return hasIcons.map { hasIcon in

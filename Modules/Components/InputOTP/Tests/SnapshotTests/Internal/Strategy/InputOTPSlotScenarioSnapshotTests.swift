@@ -15,7 +15,7 @@ import UIKit
 import SwiftUI
 
 enum InputOTPSlotScenarioSnapshotTests: String, CaseIterable {
-    case test1
+    case testContentsAndFocus
 
     // MARK: - Type Alias
 
@@ -31,18 +31,18 @@ enum InputOTPSlotScenarioSnapshotTests: String, CaseIterable {
 
     func configuration() -> [InputOTPSlotConfigurationSnapshotTests] {
         switch self {
-        case .test1:
-            return self.test1()
+        case .testContentsAndFocus:
+            return self.testContentsAndFocus()
         }
     }
 
     // MARK: - Scenarios
 
-    /// Test 1.
+    /// ContentsAndFocus
     ///
     /// Description: Test all content with all isFocus states
     ///
-    private func test1() -> [InputOTPSlotConfigurationSnapshotTests] {
+    private func testContentsAndFocus() -> [InputOTPSlotConfigurationSnapshotTests] {
         let contents = InputOTPSlotContent.allCases
         let isFocusStates = [false, true]
 

@@ -15,9 +15,9 @@ import UIKit
 import SwiftUI
 
 enum FileUploadDropzoneScenarioSnapshotTests: String, CaseIterable {
-    case test1
-    case test2
-    case test3
+    case testContentTypes
+    case testA11ySizes
+    case testModes
     case documentation
 
     // MARK: - Type Alias
@@ -34,12 +34,12 @@ enum FileUploadDropzoneScenarioSnapshotTests: String, CaseIterable {
 
     func configuration() -> [FileUploadDropzoneConfigurationSnapshotTests] {
         switch self {
-        case .test1:
-            return self.test1()
-        case .test2:
-            return self.test2()
-        case .test3:
-            return self.test3()
+        case .testContentTypes:
+            return self.testContentTypes()
+        case .testA11ySizes:
+            return self.testA11ySizes()
+        case .testModes:
+            return self.testModes()
         case .documentation:
             return self.documentation()
         }
@@ -47,16 +47,10 @@ enum FileUploadDropzoneScenarioSnapshotTests: String, CaseIterable {
 
     // MARK: - Scenarios
 
-    /// Test 1
+    /// ContentTypes
     ///
     /// Description: To test all content types
-    ///
-    /// Content:
-    ///  - hasIcon: all
-    ///  - contentType: all
-    ///  - mode: default
-    ///  - size: default
-    private func test1() -> [FileUploadDropzoneConfigurationSnapshotTests] {
+    private func testContentTypes() -> [FileUploadDropzoneConfigurationSnapshotTests] {
         let hasIconValues: [Bool] = [false, true]
         let contentTypes = FileUploadDropzoneContentType.allCases
 
@@ -70,16 +64,10 @@ enum FileUploadDropzoneScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 2
+    /// A11ySizes
     ///
     /// Description: To test a11y sizes
-    ///
-    /// Content:
-    ///  - hasIcon: true
-    ///  - contentType: .default
-    ///  - mode: default
-    ///  - size: all
-    private func test2() -> [FileUploadDropzoneConfigurationSnapshotTests] {
+    private func testA11ySizes() -> [FileUploadDropzoneConfigurationSnapshotTests] {
         return [
             .init(
                 scenario: self,
@@ -88,16 +76,10 @@ enum FileUploadDropzoneScenarioSnapshotTests: String, CaseIterable {
         ]
     }
 
-    /// Test 3
+    /// Modes
     ///
     /// Description: To test modes
-    ///
-    /// Content:
-    ///  - hasIcon: true
-    ///  - contentType: .default
-    ///  - mode: all
-    ///  - size: default
-    private func test3() -> [FileUploadDropzoneConfigurationSnapshotTests] {
+    private func testModes() -> [FileUploadDropzoneConfigurationSnapshotTests] {
         return [
             .init(
                 scenario: self,

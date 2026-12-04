@@ -11,14 +11,14 @@ import UIKit
 @_spi(SI_SPI) import SparkCommonSnapshotTesting
 
 enum FormFieldScenarioSnapshotTests: String, CaseIterable {
-    case test1
-    case test2
-    case test3
-    case test4
-    case test5
-    case test6
-    case test7
-    case test8
+    case testFeedbackStates
+    case testTitleResilience
+    case testRequired
+    case testHelperResilience
+    case testDisabled
+    case testClearButton
+    case testModes
+    case testA11ySizes
     // case documentation
 
     // MARK: - Type Alias
@@ -29,22 +29,22 @@ enum FormFieldScenarioSnapshotTests: String, CaseIterable {
 
     func configuration() -> [FormFieldConfigurationSnapshotTests] {
         switch self {
-        case .test1:
-            return self.test1()
-        case .test2:
-            return self.test2()
-        case .test3:
-            return self.test3()
-        case .test4:
-            return self.test4()
-        case .test5:
-            return self.test5()
-        case .test6:
-            return self.test6()
-        case .test7:
-            return self.test7()
-        case .test8:
-            return self.test8()
+        case .testFeedbackStates:
+            return self.testFeedbackStates()
+        case .testTitleResilience:
+            return self.testTitleResilience()
+        case .testRequired:
+            return self.testRequired()
+        case .testHelperResilience:
+            return self.testHelperResilience()
+        case .testDisabled:
+            return self.testDisabled()
+        case .testClearButton:
+            return self.testClearButton()
+        case .testModes:
+            return self.testModes()
+        case .testA11ySizes:
+            return self.testA11ySizes()
         // case .documentation:
         //     return self.documentation()
         }
@@ -52,22 +52,10 @@ enum FormFieldScenarioSnapshotTests: String, CaseIterable {
 
     // MARK: - Scenarios
 
-    /// Test 1
+    /// FeedbackStates
     ///
     /// Description: To test all feedback states
-    ///
-    /// Content:
-    ///  - feedbackState: all
-    ///  - titleType: short
-    ///  - clearButton: nil
-    ///  - helperType: short
-    ///  - helperImage: nil
-    ///  - isCounter: false
-    ///  - isRequired: false,
-    ///  - isEnabled: true
-    ///  - modes: light
-    ///  - sizes (accessibility): default
-    private func test1() -> [FormFieldConfigurationSnapshotTests] {
+    private func testFeedbackStates() -> [FormFieldConfigurationSnapshotTests] {
         let feedbackStates = FormFieldFeedbackState.allCases
 
         return feedbackStates.map { feedbackState in
@@ -87,22 +75,10 @@ enum FormFieldScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 2
+    /// TitleResilience
     ///
     /// Description: To test title's content resilience
-    ///
-    /// Content:
-    ///  - feedbackState: 'default'
-    ///  - titleType: all
-    ///  - clearButton: nil
-    ///  - helperType: short
-    ///  - helperImage: nil
-    ///  - isCounter: true
-    ///  - isRequired: false,
-    ///  - isEnabled: true
-    ///  - modes: light
-    ///  - sizes (accessibility): default
-    private func test2() -> [FormFieldConfigurationSnapshotTests] {
+    private func testTitleResilience() -> [FormFieldConfigurationSnapshotTests] {
         let titleTypes = TextType.allCases
 
         return titleTypes.map { titleType in
@@ -122,22 +98,10 @@ enum FormFieldScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 3
+    /// Required
     ///
     /// Description: To test required option
-    ///
-    /// Content:
-    ///  - feedbackState: 'default'
-    ///  - titleType: all
-    ///  - clearButton: nil
-    ///  - helperType: short
-    ///  - helperImage: nil
-    ///  - isCounter: false
-    ///  - isRequired: false,
-    ///  - isEnabled: true
-    ///  - modes: light
-    ///  - sizes (accessibility): default
-    private func test3() -> [FormFieldConfigurationSnapshotTests] {
+    private func testRequired() -> [FormFieldConfigurationSnapshotTests] {
         return [.init(
             scenario: self,
             feedbackState: .default,
@@ -153,22 +117,10 @@ enum FormFieldScenarioSnapshotTests: String, CaseIterable {
         )]
     }
 
-    /// Test 4
+    /// HelperResilience
     ///
     /// Description: To test helper text's content resilience
-    ///
-    /// Content:
-    ///  - feedbackState: error
-    ///  - titleType: short
-    ///  - clearButton: nil
-    ///  - helperType: all
-    ///  - helperImage: all
-    ///  - isCounter: all
-    ///  - isRequired: false,
-    ///  - isEnabled: true
-    ///  - modes: light
-    ///  - sizes (accessibility): default
-    private func test4() -> [FormFieldConfigurationSnapshotTests] {
+    private func testHelperResilience() -> [FormFieldConfigurationSnapshotTests] {
         let helperTypes = TextType.allCases
 
         let imagesNames: [String?] = [
@@ -199,22 +151,10 @@ enum FormFieldScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 5
+    /// Disabled
     ///
     /// Description: To test disabled state
-    ///
-    /// Content:
-    ///  - feedbackState: 'default'
-    ///  - titleType: short
-    ///  - clearButton: nil
-    ///  - helperType: short
-    ///  - helperImage: true,
-    ///  - isCounter: false
-    ///  - isRequired: false,
-    ///  - isEnabled: true
-    ///  - modes: light
-    ///  - sizes (accessibility): default
-    private func test5() -> [FormFieldConfigurationSnapshotTests] {
+    private func testDisabled() -> [FormFieldConfigurationSnapshotTests] {
         let feedbackStates = FormFieldFeedbackState.allCases
 
         return feedbackStates.map { feedbackState in
@@ -234,22 +174,10 @@ enum FormFieldScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 6
+    /// ClearButton
     ///
     /// Description: To test clear button
-    ///
-    /// Content:
-    ///  - feedbackState: error
-    ///  - titleType: all
-    ///  - clearButton: visible
-    ///  - helperType: none
-    ///  - helperImage: none
-    ///  - isCounter: none
-    ///  - isRequired: false,
-    ///  - isEnabled: true
-    ///  - modes: light
-    ///  - sizes (accessibility): default
-    private func test6() -> [FormFieldConfigurationSnapshotTests] {
+    private func testClearButton() -> [FormFieldConfigurationSnapshotTests] {
         let titleTypes = TextType.allCases
 
         let imagesNames: [String?] = [
@@ -275,22 +203,10 @@ enum FormFieldScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 7
+    /// Modes
     ///
     /// Description: To test dark & light mode
-    ///
-    /// Content:
-    ///  - feedbackState: all
-    ///  - titleType: short
-    ///  - clearButton: nil
-    ///  - helperType: short
-    ///  - helperImage: nil
-    ///  - isCounter: false
-    ///  - isRequired: false,
-    ///  - isEnabled: false
-    ///  - modes: dark
-    ///  - sizes (accessibility): default
-    private func test7() -> [FormFieldConfigurationSnapshotTests] {
+    private func testModes() -> [FormFieldConfigurationSnapshotTests] {
         let feedbackStates = FormFieldFeedbackState.allCases
 
         return feedbackStates.map { feedbackState in
@@ -310,22 +226,10 @@ enum FormFieldScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 8
+    /// A11ySizes
     ///
     /// Description: To test a11y sizes
-    ///
-    /// Content:
-    ///  - feedbackState: error
-    ///  - titleType: short
-    ///  - clearButton: all
-    ///  - helperType: short
-    ///  - helperImage: true
-    ///  - isCounter: all
-    ///  - isRequired: false,
-    ///  - isEnabled: false
-    ///  - modes: light
-    ///  - sizes (accessibility): all
-    private func test8() -> [FormFieldConfigurationSnapshotTests] {
+    private func testA11ySizes() -> [FormFieldConfigurationSnapshotTests] {
         let textTypes = TextType.allCases.filter { $0 != .none }
 
         let imageName = "multiply.circle"

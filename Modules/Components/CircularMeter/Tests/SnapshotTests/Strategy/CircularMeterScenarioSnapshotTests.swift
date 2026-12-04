@@ -15,12 +15,12 @@ import UIKit
 import SwiftUI
 
 enum CircularMeterScenarioSnapshotTests: String, CaseIterable {
-    case test1
-    case test2
-    case test3
-    case test4
-    case test5
-    case test6
+    case testIntents
+    case testValues
+    case testSizesAndA11ySizes
+    case testSizesAndDisplayTypes
+    case testSizesAndDisplayTypesWithContent
+    case testModesAndDisplayTypesWithContent
     case documentation
 
     // MARK: - Type Alias
@@ -37,18 +37,18 @@ enum CircularMeterScenarioSnapshotTests: String, CaseIterable {
 
     func configuration() -> [CircularMeterConfigurationSnapshotTests] {
         switch self {
-        case .test1:
-            return self.test1()
-        case .test2:
-            return self.test2()
-        case .test3:
-            return self.test3()
-        case .test4:
-            return self.test4()
-        case .test5:
-            return self.test5()
-        case .test6:
-            return self.test6()
+        case .testIntents:
+            return self.testIntents()
+        case .testValues:
+            return self.testValues()
+        case .testSizesAndA11ySizes:
+            return self.testSizesAndA11ySizes()
+        case .testSizesAndDisplayTypes:
+            return self.testSizesAndDisplayTypes()
+        case .testSizesAndDisplayTypesWithContent:
+            return self.testSizesAndDisplayTypesWithContent()
+        case .testModesAndDisplayTypesWithContent:
+            return self.testModesAndDisplayTypesWithContent()
         case .documentation:
             return self.documentation()
         }
@@ -56,11 +56,11 @@ enum CircularMeterScenarioSnapshotTests: String, CaseIterable {
 
     // MARK: - Scenarios
 
-    /// Test 1
+    /// Intents
     ///
     /// Description: To test all intents.
     ///
-    private func test1() -> [CircularMeterConfigurationSnapshotTests] {
+    private func testIntents() -> [CircularMeterConfigurationSnapshotTests] {
         let intents = CircularMeterIntent.allCases
 
         return intents.map { intent in
@@ -71,11 +71,11 @@ enum CircularMeterScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 2
+    /// Values
     ///
     /// Description: To some values
     ///
-    private func test2() -> [CircularMeterConfigurationSnapshotTests] {
+    private func testValues() -> [CircularMeterConfigurationSnapshotTests] {
         let values: [Double] = [
             -0.2,
              0,
@@ -98,11 +98,11 @@ enum CircularMeterScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 3
+    /// SizesAndA11ySizes
     ///
     /// Description: To test all some sizes for all dynamic sizes
     ///
-    private func test3() -> [CircularMeterConfigurationSnapshotTests] {
+    private func testSizesAndA11ySizes() -> [CircularMeterConfigurationSnapshotTests] {
         let sizes: [CircularMeterSize] = [
             .small,
             .xLarge
@@ -117,11 +117,11 @@ enum CircularMeterScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 4
+    /// SizesAndDisplayTypes
     ///
     /// Description: To test all size and all displayType
     ///
-    private func test4() -> [CircularMeterConfigurationSnapshotTests] {
+    private func testSizesAndDisplayTypes() -> [CircularMeterConfigurationSnapshotTests] {
         let sizes = CircularMeterSize.allCases
         let displayTypes = CircularMeterDisplayType.allCases
 
@@ -136,11 +136,11 @@ enum CircularMeterScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 5
+    /// SizesAndDisplayTypesWithContent
     ///
     /// Description: To test all size and all displayType where isContent is true.
     ///
-    private func test5() -> [CircularMeterConfigurationSnapshotTests] {
+    private func testSizesAndDisplayTypesWithContent() -> [CircularMeterConfigurationSnapshotTests] {
         let sizes = CircularMeterSize.allCases
         let displayTypes = CircularMeterDisplayType.allCases.filter { $0.isContent }
         let isTexts = Bool.allCases
@@ -163,11 +163,11 @@ enum CircularMeterScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 6
+    /// ModesAndDisplayTypesWithContent
     ///
     /// Description: To test all modes for all displayType where isContent is true.
     ///
-    private func test6() -> [CircularMeterConfigurationSnapshotTests] {
+    private func testModesAndDisplayTypesWithContent() -> [CircularMeterConfigurationSnapshotTests] {
         let displayTypes = CircularMeterDisplayType.allCases.filter { $0.isContent }
 
         return displayTypes.map { type in

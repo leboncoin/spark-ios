@@ -15,11 +15,11 @@ import UIKit
 import SwiftUI
 
 enum SliderScenarioSnapshotTests: String, CaseIterable {
-    case test1
-    case test2
-    case test3
-    case test4
-    case test5
+    case testIntents
+    case testContentsAndStep
+    case testFloatingValue
+    case testA11ySizes
+    case testModes
     case documentation
 
     // MARK: - Type Alias
@@ -36,16 +36,16 @@ enum SliderScenarioSnapshotTests: String, CaseIterable {
 
     func configuration(isSwiftUIComponent: Bool = false) -> [SliderConfigurationSnapshotTests] {
         switch self {
-        case .test1:
-            return self.test1()
-        case .test2:
-            return self.test2()
-        case .test3:
-            return self.test3(isSwiftUIComponent: isSwiftUIComponent)
-        case .test4:
-            return self.test4()
-        case .test5:
-            return self.test5()
+        case .testIntents:
+            return self.testIntents()
+        case .testContentsAndStep:
+            return self.testContentsAndStep()
+        case .testFloatingValue:
+            return self.testFloatingValue(isSwiftUIComponent: isSwiftUIComponent)
+        case .testA11ySizes:
+            return self.testA11ySizes()
+        case .testModes:
+            return self.testModes()
         case .documentation:
             return self.documentation()
         }
@@ -53,18 +53,10 @@ enum SliderScenarioSnapshotTests: String, CaseIterable {
 
     // MARK: - Scenarios
 
-    /// Test 1
+    /// Intents
     ///
     /// Description: To test all intents
-    ///
-    /// Content:
-    ///  - intents: all
-    ///  - content: .allValues
-    ///  - isFloatingValue: false
-    ///  - step: default
-    ///  - mode: all
-    ///  - size: default
-    private func test1() -> [SliderConfigurationSnapshotTests] {
+    private func testIntents() -> [SliderConfigurationSnapshotTests] {
         let intents = SliderIntent.allCases
 
         return intents.map { intent in
@@ -77,18 +69,10 @@ enum SliderScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 2
+    /// Contents And Step
     ///
     /// Description: To test all contents and step
-    ///
-    /// Content:
-    ///  - intents: default
-    ///  - content: all
-    ///  - isFloatingValue: false
-    ///  - step: all (true and false)
-    ///  - mode: default
-    ///  - size: default
-    private func test2() -> [SliderConfigurationSnapshotTests] {
+    private func testContentsAndStep() -> [SliderConfigurationSnapshotTests] {
         let contentTypes = SliderContentType.allCases
         let contents = SliderContent.allCases
         let steps = Bool.allCases
@@ -107,18 +91,10 @@ enum SliderScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 3
+    /// Floating Value
     ///
     /// Description: To test isFloatingValue
-    ///
-    /// Content:
-    ///  - intents: default
-    ///  - content: allValues
-    ///  - isFloatingValue: true
-    ///  - step: all (true and false)
-    ///  - mode: default
-    ///  - size: default
-    private func test3(isSwiftUIComponent: Bool) -> [SliderConfigurationSnapshotTests] {
+    private func testFloatingValue(isSwiftUIComponent: Bool) -> [SliderConfigurationSnapshotTests] {
         guard !isSwiftUIComponent else {
             return []
         }
@@ -135,18 +111,10 @@ enum SliderScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 4
+    /// A11y sizes
     ///
     /// Description: To test a11y sizes
-    ///
-    /// Content:
-    ///  - intents: default
-    ///  - content: allValues
-    ///  - isFloatingValue: false
-    ///  - step: default
-    ///  - mode: default
-    ///  - size: all
-    private func test4() -> [SliderConfigurationSnapshotTests] {
+    private func testA11ySizes() -> [SliderConfigurationSnapshotTests] {
         return [
             .init(
                 scenario: self,
@@ -157,18 +125,10 @@ enum SliderScenarioSnapshotTests: String, CaseIterable {
         ]
     }
 
-    /// Test 5
+    /// Modes
     ///
     /// Description: To test modes
-    ///
-    /// Content:
-    ///  - intents: default
-    ///  - content: allValues
-    ///  - isFloatingValue: false
-    ///  - step: default
-    ///  - mode: all
-    ///  - size: default
-    private func test5() -> [SliderConfigurationSnapshotTests] {
+    private func testModes() -> [SliderConfigurationSnapshotTests] {
         return [
             .init(
                 scenario: self,

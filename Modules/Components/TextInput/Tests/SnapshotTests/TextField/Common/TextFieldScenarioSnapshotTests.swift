@@ -14,13 +14,13 @@ import UIKit
 import SwiftUI
 
 enum TextFieldScenarioSnapshotTests: String, CaseIterable {
-    case test1
-    case test2
-    case test3
-    case test4
-    case test5
-    case test6
-    case test7
+    case testStatesAndTextLengths
+    case testContentSides
+    case testAddons
+    case testFocusIntents
+    case testSecureMode
+    case testDarkMode
+    case testA11ySizes
 //    case documentation
 
     // MARK: - Type Alias
@@ -31,20 +31,20 @@ enum TextFieldScenarioSnapshotTests: String, CaseIterable {
 
     func configuration(isSwiftUIComponent: Bool) throws -> [TextFieldConfigurationSnapshotTests] {
         switch self {
-        case .test1:
-            return self.test1(isSwiftUIComponent: isSwiftUIComponent)
-        case .test2:
-            return self.test2(isSwiftUIComponent: isSwiftUIComponent)
-        case .test3:
-            return self.test3(isSwiftUIComponent: isSwiftUIComponent)
-        case .test4:
-            return self.test4(isSwiftUIComponent: isSwiftUIComponent)
-        case .test5:
-            return self.test5()
-        case .test6:
-            return self.test6()
-        case .test7:
-            return self.test7()
+        case .testStatesAndTextLengths:
+            return self.testStatesAndTextLengths(isSwiftUIComponent: isSwiftUIComponent)
+        case .testContentSides:
+            return self.testContentSides(isSwiftUIComponent: isSwiftUIComponent)
+        case .testAddons:
+            return self.testAddons(isSwiftUIComponent: isSwiftUIComponent)
+        case .testFocusIntents:
+            return self.testFocusIntents(isSwiftUIComponent: isSwiftUIComponent)
+        case .testSecureMode:
+            return self.testSecureMode()
+        case .testDarkMode:
+            return self.testDarkMode()
+        case .testA11ySizes:
+            return self.testA11ySizes()
 //        case .documentation:
 //            return self.documentation()
         }
@@ -52,25 +52,10 @@ enum TextFieldScenarioSnapshotTests: String, CaseIterable {
 
     // MARK: - Scenarios
 
-    /// Test 1
+    /// States And Text Lengths
     ///
     /// Description: To test all states with all lenght of text
-    ///
-    /// Content:
-    /// - intent: .neutral
-    /// - **state: all**
-    /// - **content: all**
-    /// - placeholder: .small
-    /// - leftContent: .button
-    /// - leftAddonContent: .image
-    /// - rightContent: .button
-    /// - rightAddonContent: .image
-    /// - isClearButton: false
-    /// - isFocused: false
-    /// - isSecureEntry: false
-    /// - a11y sizes : default
-    /// - mode : default
-    private func test1(isSwiftUIComponent: Bool) -> [TextFieldConfigurationSnapshotTests] {
+    private func testStatesAndTextLengths(isSwiftUIComponent: Bool) -> [TextFieldConfigurationSnapshotTests] {
         let states = TextInputState.allCases
         let contentResiliences = TextInputContentResilience.allCases(isTextField: true)
 
@@ -97,25 +82,10 @@ enum TextFieldScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 2
+    /// Content Sides
     ///
     /// Description: To test all content side
-    ///
-    /// Content:
-    /// - intent: .neutral
-    /// - state: .enabled
-    /// - content: .smallText
-    /// - placeholder: .small
-    /// - **leftContent: button & none**
-    /// - **leftAddonContent: image & none**
-    /// - **rightContent: image & none**
-    /// - **rightAddonContent: button & none**
-    /// - **isClearButton: all**
-    /// - isFocused: false
-    /// - isSecureEntry: false
-    /// - a11y sizes : default
-    /// - mode : default
-    private func test2(isSwiftUIComponent: Bool) -> [TextFieldConfigurationSnapshotTests] {
+    private func testContentSides(isSwiftUIComponent: Bool) -> [TextFieldConfigurationSnapshotTests] {
         let contentStates = TextFieldSideViewState.allCases
         let isAddons = Bool.allCases
         let isClearButtons = isSwiftUIComponent ? Bool.allCases : [false]
@@ -145,25 +115,10 @@ enum TextFieldScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 3
+    /// Addons
     ///
     /// Description: To test all addons
-    ///
-    /// Content:
-    /// - intent: .neutral
-    /// - state: .enabled
-    /// - content: .smallText
-    /// - placeholder: .small
-    /// - **leftContent: image & none**
-    /// - **leftAddonContent: button & none**
-    /// - **rightContent: button & none**
-    /// - **rightAddonContent: image & none**
-    /// - isClearButton: false
-    /// - isFocused: false
-    /// - isSecureEntry: false
-    /// - a11y sizes : default
-    /// - mode : default
-    private func test3(isSwiftUIComponent: Bool) -> [TextFieldConfigurationSnapshotTests] {
+    private func testAddons(isSwiftUIComponent: Bool) -> [TextFieldConfigurationSnapshotTests] {
         let addonsContentStates = TextFieldSideViewState.allCases
         let isSideView = Bool.allCases
         let isAddonsPaddings = Bool.allCases
@@ -196,25 +151,10 @@ enum TextFieldScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 34
+    /// Focus Intents
     ///
     /// Description: To test focus for all intent
-    ///
-    /// Content:
-    /// - **intent: all**
-    /// - state: .enabled
-    /// - content: .smallText
-    /// - placeholder: .small
-    /// - leftContent: .button
-    /// - leftAddonContent: .image
-    /// - rightContent: .button
-    /// - rightAddonContent: .image
-    /// - isClearButton: false
-    /// - **isFocused: true**
-    /// - isSecureEntry: false
-    /// - a11y sizes : default
-    /// - mode : default
-    private func test4(isSwiftUIComponent: Bool) -> [TextFieldConfigurationSnapshotTests] {
+    private func testFocusIntents(isSwiftUIComponent: Bool) -> [TextFieldConfigurationSnapshotTests] {
         guard !isSwiftUIComponent else {
             return []
         }
@@ -244,25 +184,10 @@ enum TextFieldScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 5
+    /// Secure Mode
     ///
     /// Description: To test secure mode
-    ///
-    /// Content:
-    /// - intent: .neutral
-    /// - state: .enabled
-    /// - content: .smallText
-    /// - placeholder: .small
-    /// - leftContent: .none
-    /// - leftAddonContent: .none
-    /// - rightContent: .none
-    /// - rightAddonContent: .none
-    /// - isClearButton: false
-    /// - isFocused: false
-    /// - **isSecureEntry: true**
-    /// - a11y sizes : default
-    /// - mode : default
-    private func test5() -> [TextFieldConfigurationSnapshotTests] {
+    private func testSecureMode() -> [TextFieldConfigurationSnapshotTests] {
         return [
             .init(
                 scenario: self,
@@ -283,25 +208,10 @@ enum TextFieldScenarioSnapshotTests: String, CaseIterable {
         ]
     }
 
-    /// Test 6
+    /// Dark Mode
     ///
     /// Description: To test dark mode for all states
-    ///
-    /// Content:
-    /// - intent: .neutral
-    /// - state: .enabled
-    /// - content: .smallText
-    /// - placeholder: .small
-    /// - leftContent: .button
-    /// - leftAddonContent: .image
-    /// - rightContent: .button
-    /// - rightAddonContent: .image
-    /// - isClearButton: false
-    /// - isFocused: false
-    /// - isSecureEntry: false
-    /// - a11y sizes : default
-    /// - **mode : dark**
-    private func test6() -> [TextFieldConfigurationSnapshotTests] {
+    private func testDarkMode() -> [TextFieldConfigurationSnapshotTests] {
         return [
             .init(
                 scenario: self,
@@ -323,25 +233,10 @@ enum TextFieldScenarioSnapshotTests: String, CaseIterable {
         ]
     }
 
-    /// Test 7
+    /// A11y sizes
     ///
     /// Description: To test all a11y size
-    ///
-    /// Content:
-    /// - intent: .neutral
-    /// - state: .enabled
-    /// - content: .smallText
-    /// - placeholder: .small
-    /// - leftContent: .none
-    /// - leftAddonContent: .none
-    /// - rightContent: .none
-    /// - rightAddonContent: .none
-    /// - isClearButton: false
-    /// - isFocused: false
-    /// - isSecureEntry: false
-    /// - **a11y sizes : all**
-    /// - mode : default
-    private func test7() -> [TextFieldConfigurationSnapshotTests] {
+    private func testA11ySizes() -> [TextFieldConfigurationSnapshotTests] {
         return [
             .init(
                 scenario: self,

@@ -20,24 +20,24 @@ struct RadioButtonUIViewSnapshotTests: UIKitComponentSnapshotTesting {
 
     private let theme: any Theme = SparkTheme.shared
 
-    @Test("1") func test1() async {
-        await self._test(.test1)
+    @Test("Intents") func testIntents() async {
+        await self._test(.testIntents)
     }
 
-    @Test("2") func test2() async {
-        await self._test(.test2)
+    @Test("Layouts And Alignments") func testLayoutsAndAlignments() async {
+        await self._test(.testLayoutsAndAlignments)
     }
 
-    @Test("3") func test3() async {
-        await self._test(.test3)
+    @Test("A11y sizes") func testA11ySizes() async {
+        await self._test(.testA11ySizes)
     }
 
-    @Test("4") func test4() async {
-        await self._test(.test4)
+    @Test("Expanded Container") func testExpandedContainer() async {
+        await self._test(.testExpandedContainer)
     }
 
-    @Test("5") func test5() async {
-        await self._test(.test5)
+    @Test("Tap Area") func testTapArea() async {
+        await self._test(.testTapArea)
     }
 
     private func _test(_ scenario: RadioButtonScenario) async {

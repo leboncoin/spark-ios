@@ -16,10 +16,10 @@ import UIKit
 import SwiftUI
 
 enum DividerScenarioSnapshotTests: String, CaseIterable {
-    case test1
-    case test2
-    case test3
-    case test4
+    case testIntents
+    case testPositions
+    case testContents
+    case testSizes
     case documentation
 
     // MARK: - Type Alias
@@ -36,14 +36,14 @@ enum DividerScenarioSnapshotTests: String, CaseIterable {
 
     func configuration() -> [DividerConfigurationSnapshotTests] {
         switch self {
-        case .test1:
-            return self.test1()
-        case .test2:
-            return self.test2()
-        case .test3:
-            return self.test3()
-        case .test4:
-            return self.test4()
+        case .testIntents:
+            return self.testIntents()
+        case .testPositions:
+            return self.testPositions()
+        case .testContents:
+            return self.testContents()
+        case .testSizes:
+            return self.testSizes()
         case .documentation:
             return self.documentation()
         }
@@ -51,18 +51,10 @@ enum DividerScenarioSnapshotTests: String, CaseIterable {
 
     // MARK: - Scenarios
 
-    /// Test 1
+    /// Intents
     ///
     /// Description: To test all intents
-    ///
-    /// Content:
-    ///  - alignment: default
-    ///  - axis: default
-    ///  - intents: all
-    ///  - content: default
-    ///  - mode: all
-    ///  - size: default
-    private func test1() -> [DividerConfigurationSnapshotTests] {
+    private func testIntents() -> [DividerConfigurationSnapshotTests] {
         let intents = DividerIntent.allCases
 
         return intents.map { intent in
@@ -74,18 +66,10 @@ enum DividerScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 2
+    /// Positions
     ///
     /// Description: To test all position
-    ///
-    /// Content:
-    ///  - alignment: all
-    ///  - axis: all
-    ///  - intents: default
-    ///  - content: default
-    ///  - mode: default
-    ///  - size: default
-    private func test2() -> [DividerConfigurationSnapshotTests] {
+    private func testPositions() -> [DividerConfigurationSnapshotTests] {
         let alignments = DividerAlignment.allCases
         let axis = DividerAxis.allCases
 
@@ -100,18 +84,10 @@ enum DividerScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 3
+    /// Contents
     ///
     /// Description: To test all contents
-    ///
-    /// Content:
-    ///  - alignment: default
-    ///  - axis: default
-    ///  - intents: default
-    ///  - content: all
-    ///  - mode: default
-    ///  - size: all
-    private func test3() -> [DividerConfigurationSnapshotTests] {
+    private func testContents() -> [DividerConfigurationSnapshotTests] {
         let contents = DividerContent.allCases
 
         return contents.map { content in
@@ -123,18 +99,10 @@ enum DividerScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 4
+    /// Sizes
     ///
     /// Description: To test all sizes
-    ///
-    /// Content:
-    ///  - alignment: default
-    ///  - axis: default
-    ///  - intents: default
-    ///  - content: default
-    ///  - mode: default
-    ///  - size: all
-    private func test4() -> [DividerConfigurationSnapshotTests] {
+    private func testSizes() -> [DividerConfigurationSnapshotTests] {
         let contents = DividerContent.allCases
 
         return contents.map { content in

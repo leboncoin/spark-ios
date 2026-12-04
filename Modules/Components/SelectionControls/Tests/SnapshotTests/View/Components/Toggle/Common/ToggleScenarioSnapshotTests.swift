@@ -14,10 +14,10 @@ import UIKit
 import SwiftUI
 
 enum ToggleScenarioSnapshotTests: String, CaseIterable {
-    case test1
-    case test2
-    case test3
-    case test4
+    case testValuesAndStatus
+    case testLabelLengths
+    case testModes
+    case testA11ySizes
     case documentation
 
     // MARK: - Type Alias
@@ -28,14 +28,14 @@ enum ToggleScenarioSnapshotTests: String, CaseIterable {
 
     func configuration() throws -> [ToggleConfigurationSnapshotTests] {
         switch self {
-        case .test1:
-            return self.test1()
-        case .test2:
-            return self.test2()
-        case .test3:
-            return self.test3()
-        case .test4:
-            return self.test4()
+        case .testValuesAndStatus:
+            return self.testValuesAndStatus()
+        case .testLabelLengths:
+            return self.testLabelLengths()
+        case .testModes:
+            return self.testModes()
+        case .testA11ySizes:
+            return self.testA11ySizes()
         case .documentation:
             return self.documentation()
         }
@@ -49,17 +49,10 @@ enum ToggleScenarioSnapshotTests: String, CaseIterable {
 
     // MARK: - Scenarios
 
-    /// Test 1
+    /// Values And Status
     ///
     /// Description: To test both values with all status
-    ///
-    /// Content:
-    /// - value : **all**
-    /// - status : **all**
-    /// - content resilience : short label
-    /// - mode : light
-    /// - a11y size : medium
-    private func test1() -> [ToggleConfigurationSnapshotTests] {
+    private func testValuesAndStatus() -> [ToggleConfigurationSnapshotTests] {
         let values = ToggleValue.allCases
         let statutes = CommonStatus.allCases
 
@@ -75,17 +68,10 @@ enum ToggleScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 2
+    /// Label Lengths
     ///
     /// Description: To test different length of labels
-    ///
-    /// Content:
-    /// - value : activated
-    /// - status : enabled
-    /// - **content resilience : **all**
-    /// - mode : light
-    /// - a11y size : medium
-    private func test2() -> [ToggleConfigurationSnapshotTests] {
+    private func testLabelLengths() -> [ToggleConfigurationSnapshotTests] {
         let contentResiliences = CommonContentResilience.allCases
 
         return contentResiliences.map { contentResilience in
@@ -98,17 +84,10 @@ enum ToggleScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 3
+    /// Modes
     ///
     /// Description: To test dark and light mode
-    ///
-    /// Content:
-    /// - value : activated
-    /// - status : enabled
-    /// - content resilience : short label
-    /// - **mode : **all**
-    /// - a11y size : medium
-    private func test3() -> [ToggleConfigurationSnapshotTests] {
+    private func testModes() -> [ToggleConfigurationSnapshotTests] {
         let modes = ComponentSnapshotTestConstants.Modes.all
 
         return modes.map { mode in
@@ -122,17 +101,10 @@ enum ToggleScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 4
+    /// A11y sizes
     ///
     /// Description: To test a11y sizes
-    ///
-    /// Content:
-    /// - value : activated
-    /// - status : enabled
-    /// - content resilience : multiline label
-    /// - mode : light
-    /// - **a11y size : **all**
-    private func test4() -> [ToggleConfigurationSnapshotTests] {
+    private func testA11ySizes() -> [ToggleConfigurationSnapshotTests] {
         let sizes = ComponentSnapshotTestConstants.Sizes.all
 
         return sizes.map { size in

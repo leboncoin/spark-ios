@@ -19,12 +19,12 @@ enum ProgressTrackerContentType {
 }
 
 enum ProgressTrackerScenarioSnapshotTests: String, CaseIterable {
-    case test1 // All intents
-    case test2 // All variants and states
-    case test3 // Test content resilience
-    case test4 // Test component sizes
-    case test5 // Test all a11y sizes
-    case test6 // Test orientation with different label sizes
+    case testIntents // All intents
+    case testVariantsAndStates // All variants and states
+    case testContentResilience // Test content resilience
+    case testSizes // Test component sizes
+    case testA11ySizes // Test all a11y sizes
+    case testOrientationsAndLabels // Test orientation with different label sizes
 
     // MARK: - Type Alias
 
@@ -34,38 +34,27 @@ enum ProgressTrackerScenarioSnapshotTests: String, CaseIterable {
 
     func configuration(isSwiftUIComponent: Bool) -> [ProgressTrackerConfigurationSnapshotTests] {
         switch self {
-        case .test1:
-            return self.test1(isSwiftUIComponent: isSwiftUIComponent)
-        case .test2:
-            return self.test2(isSwiftUIComponent: isSwiftUIComponent)
-        case .test3:
-            return self.test3(isSwiftUIComponent: isSwiftUIComponent)
-        case .test4:
-            return self.test4(isSwiftUIComponent: isSwiftUIComponent)
-        case .test5:
-            return self.test5(isSwiftUIComponent: isSwiftUIComponent)
-        case .test6:
-            return self.test6(isSwiftUIComponent: isSwiftUIComponent)
+        case .testIntents:
+            return self.testIntents(isSwiftUIComponent: isSwiftUIComponent)
+        case .testVariantsAndStates:
+            return self.testVariantsAndStates(isSwiftUIComponent: isSwiftUIComponent)
+        case .testContentResilience:
+            return self.testContentResilience(isSwiftUIComponent: isSwiftUIComponent)
+        case .testSizes:
+            return self.testSizes(isSwiftUIComponent: isSwiftUIComponent)
+        case .testA11ySizes:
+            return self.testA11ySizes(isSwiftUIComponent: isSwiftUIComponent)
+        case .testOrientationsAndLabels:
+            return self.testOrientationsAndLabels(isSwiftUIComponent: isSwiftUIComponent)
         }
     }
 
     // MARK: - Scenarios
 
-    /// Test 1
+    /// Intents
     ///
     /// Description: To test all intents
-    ///
-    /// Content:
-    ///  - intents: all
-    ///  - variant: outlined
-    ///  - state: enabled
-    ///  - content: icon
-    ///  - size: medium
-    ///  - orientation: horizontal
-    ///  - label: none
-    ///  - mode: all
-    ///  - a11y size: medium
-    private func test1(isSwiftUIComponent: Bool) -> [ProgressTrackerConfigurationSnapshotTests] {
+    private func testIntents(isSwiftUIComponent: Bool) -> [ProgressTrackerConfigurationSnapshotTests] {
         let intents = ProgressTrackerIntent.allCases
 
         return intents.map {
@@ -84,21 +73,10 @@ enum ProgressTrackerScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 2
+    /// VariantsAndStates
     ///
     /// Description: To test all variants & states
-    ///
-    /// Content:
-    ///  - intents: support
-    ///  - variant: all
-    ///  - state: all // except selected, since this will also be tested with normal
-    ///  - content: icon
-    ///  - size: medium
-    ///  - orientation: horizontal
-    ///  - label: none
-    ///  - mode: light
-    ///  - a11y size: medium
-    private func test2(isSwiftUIComponent: Bool) -> [ProgressTrackerConfigurationSnapshotTests] {
+    private func testVariantsAndStates(isSwiftUIComponent: Bool) -> [ProgressTrackerConfigurationSnapshotTests] {
         let variants = ProgressTrackerVariant.allCases
         let states: [ProgressTrackerState] = [.normal, .pressed, .disabled]
 
@@ -124,21 +102,10 @@ enum ProgressTrackerScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 3
+    /// ContentResilience
     ///
     /// Description: To test content resilience
-    ///
-    /// Content:
-    ///  - intents: support
-    ///  - variant: outlined
-    ///  - state: enabled
-    ///  - content: char/none
-    ///  - size: medium
-    ///  - orientation: horizontal
-    ///  - label: none
-    ///  - mode: light
-    ///  - a11y size: medium
-    private func test3(isSwiftUIComponent: Bool) -> [ProgressTrackerConfigurationSnapshotTests] {
+    private func testContentResilience(isSwiftUIComponent: Bool) -> [ProgressTrackerConfigurationSnapshotTests] {
 
         let allContents: [ProgressTrackerContentType] = [.empty, .text]
 
@@ -158,21 +125,10 @@ enum ProgressTrackerScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 4
+    /// Sizes
     ///
     /// Description: To test component sizes
-    ///
-    /// Content:
-    ///  - intents: support
-    ///  - variant: outlined
-    ///  - state: enabled
-    ///  - content: text
-    ///  - size: all
-    ///  - orientation: horizontal
-    ///  - label: none
-    ///  - mode: light
-    ///  - a11y size: medium
-    private func test4(isSwiftUIComponent: Bool) -> [ProgressTrackerConfigurationSnapshotTests] {
+    private func testSizes(isSwiftUIComponent: Bool) -> [ProgressTrackerConfigurationSnapshotTests] {
 
         return ProgressTrackerSize.allCases.map {
             .init(
@@ -190,21 +146,10 @@ enum ProgressTrackerScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 5
+    /// A11ySizes
     ///
     /// Description: To test all a11y sizes
-    ///
-    /// Content:
-    ///  - intents: support
-    ///  - variant: outlined
-    ///  - state: enabled
-    ///  - content: text
-    ///  - size: medium
-    ///  - orientation: horizontal
-    ///  - label: none
-    ///  - mode: light
-    ///  - a11y size: all
-    private func test5(isSwiftUIComponent: Bool) -> [ProgressTrackerConfigurationSnapshotTests] {
+    private func testA11ySizes(isSwiftUIComponent: Bool) -> [ProgressTrackerConfigurationSnapshotTests] {
 
         return [
             .init(
@@ -222,21 +167,10 @@ enum ProgressTrackerScenarioSnapshotTests: String, CaseIterable {
         ]
     }
 
-    /// Test 6
+    /// OrientationsAndLabels
     ///
     /// Description: test orientations with different labels sizes
-    ///
-    /// Content:
-    ///  - intents: support
-    ///  - variant: outlined
-    ///  - state: enabled
-    ///  - content: text
-    ///  - size: medium
-    ///  - orientation: all
-    ///  - label: with long label / none
-    ///  - mode: light
-    ///  - a11y size: medium
-    private func test6(isSwiftUIComponent: Bool) -> [ProgressTrackerConfigurationSnapshotTests] {
+    private func testOrientationsAndLabels(isSwiftUIComponent: Bool) -> [ProgressTrackerConfigurationSnapshotTests] {
 
         let longLabels = [
             "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",

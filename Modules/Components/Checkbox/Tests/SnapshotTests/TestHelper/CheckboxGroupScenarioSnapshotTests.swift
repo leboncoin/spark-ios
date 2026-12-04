@@ -10,11 +10,11 @@ import UIKit
 @_spi(SI_SPI) import SparkCommonSnapshotTesting
 
 enum CheckboxGroupScenarioSnapshotTests: String, CaseIterable {
-    case test1
-    case test2
-    case test3
-    case test4
-    case test5
+    case testSpacing
+    case testAlignments
+    case testItemsLabelResilience
+    case testGroupLabelResilience
+    case testA11ySizes
 
     // MARK: - Type Alias
 
@@ -24,34 +24,25 @@ enum CheckboxGroupScenarioSnapshotTests: String, CaseIterable {
 
     func configuration() -> [CheckboxGroupConfigurationSnapshotTests] {
         switch self {
-        case .test1:
-            return self.test1()
-        case .test2:
-            return self.test2()
-        case .test3:
-            return self.test3()
-        case .test4:
-            return self.test4()
-        case .test5:
-            return self.test5()
+        case .testSpacing:
+            return self.testSpacing()
+        case .testAlignments:
+            return self.testAlignments()
+        case .testItemsLabelResilience:
+            return self.testItemsLabelResilience()
+        case .testGroupLabelResilience:
+            return self.testGroupLabelResilience()
+        case .testA11ySizes:
+            return self.testA11ySizes()
         }
     }
 
     // MARK: - Scenarios
 
-    /// Test 1
+    /// Spacing
     ///
     /// Description: To test spacing
-    ///
-    /// Content:
-    ///  - intent: support
-    ///  - alignment: all
-    ///  - axis: vertical
-    ///  - items: contents of single checkbox component
-    ///  - image: checkbox checked image
-    ///  - modes: light
-    ///  - sizes (accessibility): default
-    private func test1() -> [CheckboxGroupConfigurationSnapshotTests] {
+    private func testSpacing() -> [CheckboxGroupConfigurationSnapshotTests] {
 
         let alignments = CheckboxAlignment.allCases
         let items = [
@@ -73,19 +64,10 @@ enum CheckboxGroupScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 2
+    /// Alignments
     ///
     /// Description: To test all aliggnments
-    ///
-    /// Content:
-    ///  - intent: accent
-    ///  - alignment: all
-    ///  - axis: all
-    ///  - items: contents of single checkbox component
-    ///  - image: checkbox checked image
-    ///  - modes: light
-    ///  - sizes (accessibility): default
-    private func test2() -> [CheckboxGroupConfigurationSnapshotTests] {
+    private func testAlignments() -> [CheckboxGroupConfigurationSnapshotTests] {
 
         let alignments = CheckboxAlignment.allCases
         let layouts: [CheckboxGroupLayout] = [.vertical, .horizontal]
@@ -110,19 +92,10 @@ enum CheckboxGroupScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 3
+    /// ItemsLabelResilience
     ///
     /// Description: To test labels content resilience (label of checkboxes)
-    ///
-    /// Content:
-    ///  - intent: accent
-    ///  - alignment: all
-    ///  - axis: all
-    ///  - items: contents of single checkbox component
-    ///  - image: checkbox checked image
-    ///  - modes: light
-    ///  - sizes (accessibility): default
-    private func test3() -> [CheckboxGroupConfigurationSnapshotTests] {
+    private func testItemsLabelResilience() -> [CheckboxGroupConfigurationSnapshotTests] {
 
         let alignments = CheckboxAlignment.allCases
         let layouts: [CheckboxGroupLayout] = [.vertical, .horizontal]
@@ -147,19 +120,10 @@ enum CheckboxGroupScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 4
+    /// GroupLabelResilience
     ///
     /// Description: To test label group content resilience
-    ///
-    /// Content:
-    ///  - intent: support
-    ///  - alignment: left
-    ///  - axis: all
-    ///  - items: contents of single checkbox component
-    ///  - image: checkbox checked image
-    ///  - modes: light
-    ///  - sizes (accessibility): default
-    private func test4() -> [CheckboxGroupConfigurationSnapshotTests] {
+    private func testGroupLabelResilience() -> [CheckboxGroupConfigurationSnapshotTests] {
         let layouts: [CheckboxGroupLayout] = [.vertical, .horizontal]
         let itemsArray = [
             [
@@ -184,19 +148,10 @@ enum CheckboxGroupScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 5
+    /// A11ySizes
     ///
     /// Description: To test a11y sizes
-    ///
-    /// Content:
-    ///  - intent: support
-    ///  - alignment: left
-    ///  - axis: all
-    ///  - items: contents of single checkbox component
-    ///  - image: checkbox checked image
-    ///  - modes: light
-    ///  - sizes (accessibility): default
-    private func test5() -> [CheckboxGroupConfigurationSnapshotTests] {
+    private func testA11ySizes() -> [CheckboxGroupConfigurationSnapshotTests] {
         let layouts: [CheckboxGroupLayout] = [.vertical, .horizontal]
         let items = [CheckboxGroupItemDefault(title: "Hello World", id: "1", selectionState: .selected, isEnabled: true), CheckboxGroupItemDefault(title: "This is the way.", id: "2", selectionState: .selected, isEnabled: true)]
 

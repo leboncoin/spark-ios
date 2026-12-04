@@ -13,11 +13,11 @@ import UIKit
 import SwiftUI
 
 enum RatingDisplayScenarioSnapshotTests: String, CaseIterable {
-    case test1
-    case test2
-    case test3
-    case test4
-    case test5
+    case testSizes
+    case testStarsAndValues
+    case testContents
+    case testModes
+    case testA11ySizes
     case documentation
 
     // MARK: - Properties
@@ -34,16 +34,16 @@ enum RatingDisplayScenarioSnapshotTests: String, CaseIterable {
 
     func configuration() -> [RatingDisplayConfigurationSnapshotTests] {
         switch self {
-        case .test1:
-            return self.test1()
-        case .test2:
-            return self.test2()
-        case .test3:
-            return self.test3()
-        case .test4:
-            return self.test4()
-        case .test5:
-            return self.test5()
+        case .testSizes:
+            return self.testSizes()
+        case .testStarsAndValues:
+            return self.testStarsAndValues()
+        case .testContents:
+            return self.testContents()
+        case .testModes:
+            return self.testModes()
+        case .testA11ySizes:
+            return self.testA11ySizes()
         case .documentation:
             return self.documentation()
         }
@@ -51,19 +51,10 @@ enum RatingDisplayScenarioSnapshotTests: String, CaseIterable {
 
     // MARK: - Scenarios
 
-    /// Test 1
+    /// Sizes
     ///
     /// Description: To test all sizes
-    ///
-    /// Content:
-    ///  - size: all
-    ///  - stars: default
-    ///  - value: default
-    ///  - content: all
-    ///  - contentType: default
-    ///  - mode: default
-    ///  - size: default
-    private func test1() -> [RatingDisplayConfigurationSnapshotTests] {
+    private func testSizes() -> [RatingDisplayConfigurationSnapshotTests] {
         let sizes = RatingDisplaySize.allCases
         let contents = RatingDisplayContent.allCases
 
@@ -78,19 +69,10 @@ enum RatingDisplayScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 2
+    /// Stars And Values
     ///
     /// Description: To test all stars with all values
-    ///
-    /// Content:
-    ///  - size: default
-    ///  - stars: all
-    ///  - value: all
-    ///  - content:  default
-    ///  - contentType: default
-    ///  - mode: default
-    ///  - size: default
-    private func test2() -> [RatingDisplayConfigurationSnapshotTests] {
+    private func testStarsAndValues() -> [RatingDisplayConfigurationSnapshotTests] {
         let stars = RatingDisplayStars.allCases
         let values = RatingValues.allCases
 
@@ -105,19 +87,10 @@ enum RatingDisplayScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 3
+    /// Contents
     ///
     /// Description: To test all content
-    ///
-    /// Content:
-    ///  - size: default
-    ///  - stars: default
-    ///  - value: default
-    ///  - content: all
-    ///  - contentType: all
-    ///  - mode: default
-    ///  - size: default
-    private func test3() -> [RatingDisplayConfigurationSnapshotTests] {
+    private func testContents() -> [RatingDisplayConfigurationSnapshotTests] {
         let contents = RatingDisplayContent.allCases
         let contentTypes = RatingDisplayContentType.allCases
 
@@ -132,19 +105,10 @@ enum RatingDisplayScenarioSnapshotTests: String, CaseIterable {
         }
     }
 
-    /// Test 4
+    /// Modes
     ///
     /// Description: To test light/dark
-    ///
-    /// Content:
-    ///  - size: default
-    ///  - stars: default
-    ///  - value: default
-    ///  - content: text
-    ///  - contentType: default
-    ///  - mode: all
-    ///  - size: default
-    private func test4() -> [RatingDisplayConfigurationSnapshotTests] {
+    private func testModes() -> [RatingDisplayConfigurationSnapshotTests] {
         return [
             .init(
                 scenario: self,
@@ -154,19 +118,10 @@ enum RatingDisplayScenarioSnapshotTests: String, CaseIterable {
         ]
     }
 
-    /// Test 5
+    /// A11y sizes
     ///
     /// Description: To all a11y sizes
-    ///
-    /// Content:
-    ///  - size: default
-    ///  - stars: default
-    ///  - value: default
-    ///  - content: all
-    ///  - contentType: default
-    ///  - mode: default
-    ///  - size: all
-    private func test5() -> [RatingDisplayConfigurationSnapshotTests] {
+    private func testA11ySizes() -> [RatingDisplayConfigurationSnapshotTests] {
         return [
             .init(
                 scenario: self,
