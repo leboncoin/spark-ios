@@ -27,7 +27,7 @@ struct ComponentShowcaseDynamicTypeView<Content: View>: View {
 
     var body: some View {
         ScrollView(.horizontal) {
-            HStack(alignment: .bottom, spacing: .medium) {
+            HStack(alignment: .top, spacing: .medium) {
                 ForEach(self.sizes, id: \.self) { size in
                     VStack(spacing: .small) {
                         self.content()

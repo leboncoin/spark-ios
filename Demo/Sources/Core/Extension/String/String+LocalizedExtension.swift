@@ -32,6 +32,15 @@ extension String {
     static let components = String(localized: "components", bundle: .module)
     static let codeSyntax = String(localized: "code_syntax", bundle: .module)
 
+    // MARK: - App Update
+
+    static let appUpdateTitle = String(localized: "app_update_title", bundle: .module)
+    static let appUpdateDownload = String(localized: "app_update_download", bundle: .module)
+    static let appUpdateLater = String(localized: "app_update_later", bundle: .module)
+    static func appUpdateMessage(current: String, latest: String) -> String {
+        String(format: String(localized: "app_update_message", bundle: .module), current, latest)
+    }
+
     // MARK: - Tab
 
     static let tabIcons = String(localized: "tab_icons", bundle: .module)

@@ -84,7 +84,8 @@ struct ComponentShowcaseView<
                     }
                 }
 
-                // Accessibility sizes
+                // Accessibility sizes (Dynamic Type is not supported on macOS)
+                #if !os(macOS)
                 ComponentShowcaseSectionView(
                     title: .showcaseAccessibilitySizes,
                     description: .showcaseDynamicTypeDescription
@@ -94,6 +95,7 @@ struct ComponentShowcaseView<
                             .showcaseComponentMaxWidth()
                     }
                 }
+                #endif
             }
             .padding(.all, .medium)
             .frame(maxWidth: .infinity, alignment: .leading)

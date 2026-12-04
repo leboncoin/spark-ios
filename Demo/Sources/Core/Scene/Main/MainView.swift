@@ -117,5 +117,8 @@ public struct MainView<OtherTab>: View where OtherTab: View {
             #endif
         }
         .tint(Color.level1)
+        #if os(macOS)
+        .appUpdateAlert()
+        #endif
     }
 }
