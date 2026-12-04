@@ -6,6 +6,7 @@
 //  Copyright © 2023 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import Foundation
 
 // sourcery: AutoMockable
@@ -19,3 +20,4 @@ public protocol TabUIViewDelegate: AnyObject {
     /// - note: This is equivalent to setting the action on the TabUIView `addAction(pressedAction, for: .valueChanged)`
     func segmentSelected(index: Int, sender: TabUIView)
 }
+#endif

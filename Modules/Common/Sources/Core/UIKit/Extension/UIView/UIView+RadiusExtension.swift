@@ -6,6 +6,7 @@
 //  Copyright © 2025 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import UIKit
 import SparkTheming
 
@@ -254,3 +255,4 @@ private extension UIView {
         self.layer.mask = nil
     }
 }
+#endif

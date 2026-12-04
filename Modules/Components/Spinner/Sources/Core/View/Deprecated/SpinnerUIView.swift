@@ -6,6 +6,7 @@
 //  Copyright © 2023 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import Combine
 import Foundation
 import QuartzCore
@@ -158,3 +159,4 @@ private extension UIBezierPath {
         return UIBezierPath(arcCenter: arcCenter, radius: radius, startAngle: 0, endAngle: CGFloat.pi, clockwise: true)
     }
 }
+#endif

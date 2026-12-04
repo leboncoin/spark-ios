@@ -38,6 +38,6 @@ struct TabItemColorsDeprecated: Equatable, Updateable {
     }
 
     private static func colorsEqual(_ lhs: any ColorToken, _ rhs: any ColorToken) -> Bool {
-        return lhs.color == rhs.color && lhs.uiColor == rhs.uiColor
+        return lhs.equals(rhs)
     }
 }

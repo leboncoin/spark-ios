@@ -6,6 +6,7 @@
 //  Copyright © 2023 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import Foundation
 import Testing
 import UIKit
@@ -257,3 +258,4 @@ private enum ScaledSize {
         }
     }
 }
+#endif

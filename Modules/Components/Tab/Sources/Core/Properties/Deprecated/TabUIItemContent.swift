@@ -6,6 +6,7 @@
 //  Copyright © 2023 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import UIKit
 @_spi(SI_SPI) import SparkCommon
 
@@ -46,3 +47,4 @@ public struct TabUIItemContent: TitleContaining, Equatable, Updateable {
     }
 
 }
+#endif

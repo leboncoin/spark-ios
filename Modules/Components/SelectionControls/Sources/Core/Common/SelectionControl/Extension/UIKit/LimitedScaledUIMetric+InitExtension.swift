@@ -6,6 +6,7 @@
 //  Copyright © 2025 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import Foundation
 import SparkCommon
 
@@ -20,3 +21,4 @@ extension LimitedScaledUIMetric {
         )
     }
 }
+#endif

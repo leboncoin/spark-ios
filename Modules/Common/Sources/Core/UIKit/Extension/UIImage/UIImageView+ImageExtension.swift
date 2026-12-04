@@ -6,6 +6,7 @@
 //  Copyright © 2026 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import UIKit
 
 @_spi(SI_SPI) public extension UIImageView {
@@ -17,3 +18,4 @@ import UIKit
         self.image = value
     }
 }
+#endif

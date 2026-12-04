@@ -6,6 +6,7 @@
 //  Copyright © 2025 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import UIKit
 
 @_spi(SI_SPI) public extension NSLayoutConstraint {
@@ -38,3 +39,4 @@ import UIKit
         from.heightAnchor.constraint(equalToConstant: height).isActive = true
     }
 }
+#endif

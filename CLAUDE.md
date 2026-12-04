@@ -78,6 +78,7 @@ Always use the matching skill (`.claude/skills`):
 | Migrate a legacy component to Token + ViewModifier | `spark-component-migrate-token` |
 | View | `spark-component-view` |
 | Documentation | `spark-component-documentation` |
+| Demo documentation page (create / migrate) | `spark-demo-showcase` |
 | SnapshotsTesting | `spark-component-snapshots-testing` |
 | Model *(legacy)* | `spark-component-model` |
 | UseCase *(legacy)* | `spark-component-use-case` |

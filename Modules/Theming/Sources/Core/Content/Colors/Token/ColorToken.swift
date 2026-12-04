@@ -6,14 +6,18 @@
 //  Copyright © 2025 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import UIKit
+#endif
 import SwiftUI
 
 // MARK: - Token
 
 // sourcery: AutoMockable
 public protocol ColorToken: Hashable, Equatable {
+    #if os(iOS)
     var uiColor: UIColor { get }
+    #endif
     var color: Color { get }
 }
 
@@ -27,9 +31,11 @@ public extension ColorToken {
 
 public extension ColorToken {
 
+    #if os(iOS)
     var cgColor: CGColor {
         self.uiColor.cgColor
     }
+    #endif
 
     func opacity(_ opacity: CGFloat) -> any ColorToken {
         return OpacityColorToken(
@@ -72,7 +78,9 @@ public extension Optional where Wrapped == any ColorToken {
 // MARK: - Clear Token
 
 @_spi(SI_SPI) public struct ColorTokenClear: ColorToken {
+    #if os(iOS)
     public let uiColor: UIColor = .clear
+    #endif
     public let color: Color = .clear
 
     public init() {
@@ -90,9 +98,11 @@ fileprivate struct OpacityColorToken: ColorToken {
     let colorToken: any ColorToken
     let opacity: CGFloat
 
+    #if os(iOS)
     var uiColor: UIColor {
         return self.colorToken.uiColor.withAlphaComponent(self.opacity)
     }
+    #endif
     var color: Color {
         return self.colorToken.color.opacity(self.opacity)
     }

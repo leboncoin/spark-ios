@@ -6,6 +6,7 @@
 //  Copyright © 2023 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import Combine
 import Foundation
 
@@ -59,3 +60,4 @@ public extension PublisherMock where T.Failure == Never {
         .store(in: &subscriptions)
     }
 }
+#endif

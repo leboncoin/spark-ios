@@ -34,7 +34,7 @@ struct ActionViewModifier: ViewModifier {
     func body(content: Content) -> some View {
         content
             .alert(self.title, isPresented: self.$showIngActionAlert) {
-                Button("OK", role: .cancel) { }
+                Button(String.ok, role: .cancel) { }
             }
     }
 }

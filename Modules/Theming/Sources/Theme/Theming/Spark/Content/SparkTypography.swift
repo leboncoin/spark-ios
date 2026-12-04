@@ -8,7 +8,6 @@
 
 import SparkTheming
 import SwiftUI
-import UIKit
 
 struct SparkTypography: Typography {
 

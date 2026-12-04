@@ -22,6 +22,9 @@ struct ToastModifier: ViewModifier {
     // MARK: - View
 
     func body(content: Content) -> some View {
+        #if os(macOS)
+        content
+        #else
         ZStack {
             content
 
@@ -38,6 +41,7 @@ struct ToastModifier: ViewModifier {
                 }
             }
         }
+        #endif
     }
 }
 

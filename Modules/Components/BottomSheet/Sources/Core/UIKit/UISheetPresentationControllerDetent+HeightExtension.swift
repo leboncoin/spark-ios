@@ -6,6 +6,7 @@
 //  Copyright © 2024 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import UIKit
 
 public extension UISheetPresentationController.Detent {
@@ -48,3 +49,4 @@ public extension UISheetPresentationController.Detent {
         }
     }
 }
+#endif

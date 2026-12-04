@@ -6,6 +6,7 @@
 //  Copyright © 2023 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import Foundation
 
 /// The checkbox groupe delegate informs about a changes to any of the checkbox selection state.
@@ -19,3 +20,4 @@ public protocol CheckboxGroupUIViewDelegate: AnyObject {
 
     func checkboxGroup(_ checkboxGroup: CheckboxGroupUIView, didChangeSelection states: [any CheckboxGroupItemProtocol])
 }
+#endif

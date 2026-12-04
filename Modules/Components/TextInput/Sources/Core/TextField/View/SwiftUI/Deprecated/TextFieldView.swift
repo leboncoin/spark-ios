@@ -6,6 +6,7 @@
 //  Copyright © 2024 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import SwiftUI
 import SparkTheming
 
@@ -122,3 +123,4 @@ public struct TextFieldView<LeftView: View, RightView: View>: View {
         }
     }
 }
+#endif

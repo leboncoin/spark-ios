@@ -6,6 +6,7 @@
 //  Copyright © 2025 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import Foundation
 @_spi(SI_SPI) import SparkCommon
 
@@ -34,3 +35,4 @@ final class CommonGetAnimationTypeUseCase: CommonGetAnimationTypeUseCaseable {
         selectedValueAnimated && !isReduceMotionEnabled ? .animated(duration: CommonConstants.animationDuration) : .unanimated
     }
 }
+#endif

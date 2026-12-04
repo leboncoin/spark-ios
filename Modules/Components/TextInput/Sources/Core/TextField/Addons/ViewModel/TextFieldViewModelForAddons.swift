@@ -6,7 +6,8 @@
 //  Copyright © 2024 Leboncoin. All rights reserved.
 //
 
-import UIKit
+#if os(iOS)
+import SwiftUI
 import Combine
 import SparkTheming
 
@@ -79,3 +80,4 @@ final class TextFieldViewModelForAddons: TextInputUIViewModel {
         self.addonsRightSpacing = spacings.horizontal
     }
 }
+#endif

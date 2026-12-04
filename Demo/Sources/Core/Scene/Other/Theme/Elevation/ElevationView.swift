@@ -10,12 +10,26 @@ import SwiftUI
 
 struct ElevationView: View {
 
+    // MARK: - Properties
+
+    @Environment(\.theme) private var theme
+
+    @ObservedObject private var viewModel = DropShadowViewModel()
+
     // MARK: - View
 
     var body: some View {
-        List {
-            DropShadowView()
+        ThemeTokenListView(
+            title: .themeElevation,
+            sections: [.init(title: .themeDropShadow, items: self.viewModel.itemViewModels)]
+        ) {
+            DropShadowItemView(
+                itemViewModel: $0,
+                backgroundColor: self.theme.value.colors.main.main.color
+            )
         }
-        .navigationTitle("Elevation")
+        .onChange(of: self.theme, initial: true) {
+            self.viewModel.theme = self.theme.value
+        }
     }
 }

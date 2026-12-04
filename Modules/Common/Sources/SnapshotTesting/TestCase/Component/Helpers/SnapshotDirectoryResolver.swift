@@ -6,6 +6,7 @@
 //  Copyright © 2023 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import Foundation
 
 /// `SnapshotDirectoryResolver` resolves the snapshot-images directories of a suite.
@@ -45,3 +46,4 @@ enum SnapshotDirectoryResolver {
         self.snapshotDirectory(for: file, suiteName: suiteName) + String(repeating: "/..", count: 4) + "/Sources/Core/Documentation.docc/Resources/"
     }
 }
+#endif

@@ -6,6 +6,7 @@
 //  Copyright © 2024 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import Combine
 import SwiftUI
 import UIKit
@@ -783,3 +784,4 @@ public final class A11YLabel: UILabel {
         fatalError("init(coder:) has not been implemented")
     }
 }
+#endif

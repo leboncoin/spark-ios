@@ -230,15 +230,15 @@ public struct SparkFileUploadPreview<ProgressContent>: View where ProgressConten
         .accessibilityIdentifier(FileUploadPreviewAccessibilityIdentifier.view)
         .accessibilityAddTraits(.isButton, condition: self.file.isSucceed)
         .accessibilityHint(file: self.file)
-        .fullScreenCover(isPresented: self.$showViewer) {
-            if case .success(let details) = self.file.result {
-                FileUploadPreviewFileViewer(
-                    filename: self.file.name,
-                    fileDetails: details,
-                    isPresented: self.$showViewer
-                )
-            }
+        #if os(macOS)
+        .sheet(isPresented: self.$showViewer) {
+            self.fileViewer()
         }
+        #else
+        .fullScreenCover(isPresented: self.$showViewer) {
+            self.fileViewer()
+        }
+        #endif
         .alert(
             String.previewAlertTitle,
             isPresented: self.$showDeleteAlert,
@@ -255,6 +255,17 @@ public struct SparkFileUploadPreview<ProgressContent>: View where ProgressConten
         )
         .sparkVisualIdentification()
     }
+
+    @ViewBuilder
+    private func fileViewer() -> some View {
+        if case .success(let details) = self.file.result {
+            FileUploadPreviewFileViewer(
+                filename: self.file.name,
+                fileDetails: details,
+                isPresented: self.$showViewer
+            )
+        }
+    }
 }
 
 // MARK: - Extension
@@ -262,7 +273,7 @@ public struct SparkFileUploadPreview<ProgressContent>: View where ProgressConten
 private extension View {
 
     func accessibilityHint(file: FileUpload) -> some View {
-        if #available(iOS 18.0, *) {
+        if #available(iOS 18.0, macOS 15.0, *) {
             self.accessibilityHint(
                 String.previewViewButtonAccessibilityHint,
                 isEnabled: file.isSucceed

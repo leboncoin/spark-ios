@@ -6,6 +6,7 @@
 //  Copyright © 2026 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import UIKit
 
 public extension UIImage {
@@ -24,3 +25,4 @@ public extension UIImage {
         self.init(resource: ImageResource.SparkCriteria.self[keyPath: path])
     }
 }
+#endif

@@ -6,7 +6,8 @@ import PackageDescription
 let package = Package(
     name: "Spark",
     platforms: [
-        .iOS(.v17)
+        .iOS(.v17),
+        .macOS(.v14)
     ],
     products: [
         // Main Spark product that re-exports all components

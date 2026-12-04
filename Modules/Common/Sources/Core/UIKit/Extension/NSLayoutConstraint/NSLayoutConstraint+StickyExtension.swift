@@ -6,6 +6,7 @@
 //  Copyright © 2023 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import UIKit
 
 @_spi(SI_SPI) public struct EdgeSet: OptionSet {
@@ -76,3 +77,4 @@ import UIKit
         ])
     }
 }
+#endif

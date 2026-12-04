@@ -6,6 +6,7 @@
 //  Copyright © 2023 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import SwiftUI
 
 @_spi(SI_SPI) public struct IconographyTests {
@@ -45,3 +46,4 @@ import SwiftUI
         return image
     }
 }
+#endif

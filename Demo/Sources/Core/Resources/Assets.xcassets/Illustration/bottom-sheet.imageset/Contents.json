@@ -1,7 +1,7 @@
 {
   "images" : [
     {
-      "filename" : "BottomSheet.png",
+      "filename" : "bottom-sheet.png",
       "idiom" : "universal"
     },
     {
@@ -11,7 +11,7 @@
           "value" : "dark"
         }
       ],
-      "filename" : "BottomSheet 1.png",
+      "filename" : "bottom-sheet-dark.png",
       "idiom" : "universal"
     }
   ],

@@ -1,0 +1,67 @@
+# Local Documentation : https://github.com/leboncoin/spark-ios/blob/main/docs/workflow/WORKFLOW_NIGHTLY_MACOS_DEMO_APP.md
+
+name: 🌙 Nightly macOS demo app
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 0 * * 0-4" # At 00:00 on every day-of-week from Sunday through Thursday
+
+env:
+  app_name: SparkDemoApp
+  artifact_name: SparkMacOSDemoApp
+  swift_version: "6.2"
+  xcode_path: "/Applications/Xcode_26.6.app"
+  derived_data_path: ".derivedData/"
+
+jobs:
+  build-macos-demo-app:
+    name: Generate the macOS SparkDemoApp.app from the main branch
+    runs-on: macos-26
+    steps:
+      - name: Set Swift Version
+        uses: swift-actions/setup-swift@v2.4.0
+        with:
+          swift-version: ${{ env.swift_version }}
+
+      - name: Get swift version
+        run: swift --version
+
+      - name: Select Xcode
+        run: sudo xcode-select -s ${{ env.xcode_path }}
+
+      - name: Checkout Action
+        uses: actions/checkout@v6
+
+      - name: Run xcodegen
+        uses: xavierLowmiller/xcodegen-action@1.2.2
+        with:
+          version: "2.41.0"
+
+      - name: Build
+        run: make build-macos-demo-app
+
+      - name: Upload xcresult file
+        uses: actions/upload-artifact@v6
+        if: ${{ failure() }}
+        with:
+          name: ${{ env.app_name }}-macOS-${{ github.run_number }}.xcresult
+          path: ${{ env.app_name }}-macOS.xcresult
+          retention-days: 1
+
+      # The .app is zipped with ditto to keep its symlinks, permissions and signature
+      - name: Zip the demo app
+        if: ${{ success() }}
+        run: |
+          ditto -c -k --keepParent \
+            "${{ env.derived_data_path }}Build/Products/Debug/${{ env.app_name }}.app" \
+            "${{ env.app_name }}.zip"
+
+      - name: Upload demo app file
+        uses: actions/upload-artifact@v6
+        id: artifact-upload-step
+        if: ${{ success() }}
+        with:
+          name: ${{ env.artifact_name }}
+          path: ${{ env.app_name }}.zip
+          retention-days: 7

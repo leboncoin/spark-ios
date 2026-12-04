@@ -6,6 +6,7 @@
 //  Copyright © 2026 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import UIKit
 import Combine
 @_spi(SI_SPI) import SparkTheming
@@ -625,3 +626,4 @@ public final class SparkUISnackbar: UIView {
         }
     }
 }
+#endif

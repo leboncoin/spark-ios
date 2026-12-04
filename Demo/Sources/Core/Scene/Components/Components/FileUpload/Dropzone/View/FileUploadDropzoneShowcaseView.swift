@@ -1,0 +1,154 @@
+//
+//  FileUploadDropzoneShowcaseView.swift
+//  SparkDemo
+//
+//  Created by robin.lemaire on 27/11/2026.
+//  Copyright © 2026 Leboncoin. All rights reserved.
+//
+
+import SwiftUI
+@_spi(SI_SPI) import SparkComponentFileUpload
+
+/// The documentation page of the file upload dropzone, with one section for each property.
+/// The Spark file upload dropzone is implemented directly by ``FileUploadDropzoneShowcaseComponentView``.
+struct FileUploadDropzoneShowcaseView: View {
+
+    // MARK: - Type Alias
+
+    typealias Model = FileUploadDropzoneShowcaseModel
+    typealias Code = FileUploadDropzoneShowcaseCode
+
+    // MARK: - Properties
+
+    /// The model of the playground file upload dropzone, updated from the configuration sheet.
+    @State private var model = Model()
+
+    // MARK: - View
+
+    var body: some View {
+        ComponentShowcaseView(
+            name: .fileUploadDropzoneTitle,
+            documentationLinks: FileUploadDropzoneDocumentationLinks(),
+            componentView: {
+                FileUploadDropzoneShowcaseComponentView(model: self.model)
+            },
+            configurationView: {
+                FileUploadDropzoneShowcaseConfigurationView(model: self.model)
+            },
+            propertiesView: {
+                self.propertiesView()
+            }
+        )
+    }
+}
+
+// MARK: - Properties View
+
+private extension FileUploadDropzoneShowcaseView {
+
+    @ViewBuilder
+    func propertiesView() -> some View {
+        self.contentPropertiesView()
+        self.filesPropertiesView()
+        self.statePropertiesView()
+    }
+
+    @ViewBuilder
+    func contentPropertiesView() -> some View {
+        // Icon
+        self.property(
+            title: .fileUploadDropzoneIconTitle,
+            description: .fileUploadDropzoneIconDescription,
+            keyPath: \.icon,
+            values: [nil, .export],
+            valueName: { $0?.rawValue ?? .showcaseNone }
+        )
+
+        // Description
+        self.property(
+            title: .fileUploadDropzoneDescriptionTitle,
+            description: .fileUploadDropzoneDescriptionDescription,
+            keyPath: \.descriptionText,
+            values: ["", "Drag and drop a file or"],
+            valueName: { $0.isEmpty ? .showcaseNone : $0 }
+        )
+
+        // Additional
+        self.property(
+            title: .fileUploadDropzoneAdditionalTitle,
+            description: .fileUploadDropzoneAdditionalDescription,
+            keyPath: \.additionalText,
+            values: ["", "all files up to 5MB"],
+            valueName: { $0.isEmpty ? .showcaseNone : $0 }
+        )
+
+        // Custom content
+        self.property(
+            title: .fileUploadDropzoneCustomContentTitle,
+            description: .fileUploadDropzoneCustomContentDescription,
+            keyPath: \.isCustomContent,
+            values: [false, true],
+            valueName: Self.boolName
+        )
+    }
+
+    @ViewBuilder
+    func filesPropertiesView() -> some View {
+        // File types
+        self.property(
+            title: .fileUploadDropzoneFileTypesTitle,
+            description: .fileUploadDropzoneFileTypesDescription,
+            keyPath: \.fileTypes,
+            values: nil
+        )
+    }
+
+    @ViewBuilder
+    func statePropertiesView() -> some View {
+        // Enabled
+        self.property(
+            title: .showcaseEnabledTitle,
+            description: .showcaseEnabledDescription,
+            keyPath: \.isEnabled.value,
+            values: [true, false],
+            valueName: Self.boolName,
+            modifiers: { _ in [.isEnabled] }
+        )
+    }
+
+    // MARK: - Property
+
+    /// - Parameters:
+    ///   - model: The model with the other required properties set.
+    ///   - keyPath: The documented property.
+    ///   - values: All the values displayed side by side. If *nil*, only the selected value is displayed.
+    ///   - modifiers: The modifiers added in the code.
+    func property<Value: Hashable>(
+        title: String,
+        description: String,
+        model: Model = .init(),
+        keyPath: WritableKeyPath<Model, Value>,
+        values: [Value]?,
+        valueName: @escaping (Value) -> String = { String(describing: $0) },
+        modifiers: @escaping (Model) -> [Code.Modifier] = { _ in [] }
+    ) -> some View {
+        ComponentShowcasePropertyView(
+            title: title,
+            description: description,
+            value: model[keyPath: keyPath],
+            values: { values ?? [$0] },
+            valueName: valueName,
+            componentView: { value in
+                FileUploadDropzoneShowcaseComponentView(model: model.with(keyPath, value))
+            },
+            code: { value in
+                let model = model.with(keyPath, value)
+                return Code.code(model, modifiers: modifiers(model))
+            }
+        )
+    }
+
+    static func boolName(_ value: Bool) -> String {
+        value ? .yes : .no
+    }
+}

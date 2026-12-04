@@ -6,6 +6,7 @@
 //  Copyright © 2024 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import UIKit
 
 @_spi(SI_SPI) public extension UITraitCollection {
@@ -13,3 +14,4 @@ import UIKit
         self.preferredContentSizeCategory != traitCollection?.preferredContentSizeCategory
     }
 }
+#endif

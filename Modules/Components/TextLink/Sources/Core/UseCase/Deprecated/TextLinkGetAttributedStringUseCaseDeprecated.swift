@@ -7,7 +7,11 @@
 //
 
 import Foundation
+#if os(iOS)
 import UIKit
+#else
+import AppKit
+#endif
 @_spi(SI_SPI) import SparkCommon
 import SparkTheming
 
@@ -60,6 +64,7 @@ struct TextLinkGetAttributedStringUseCaseDeprecated: TextLinkGetAttributedString
         // - With range: Add highlight font and add underline from variant for range text, and normal for other.
         switch frameworkType {
         case .uiKit:
+            #if os(iOS)
             let attributedString = self.makeNSAttributedString(
                 text: text,
                 textColorToken: textColorToken,
@@ -68,6 +73,9 @@ struct TextLinkGetAttributedStringUseCaseDeprecated: TextLinkGetAttributedString
                 typographies: typographies
             )
             return .left(attributedString)
+            #else
+            fallthrough
+            #endif
 
         case .swiftUI:
             let attributedString = self.makerAttributedString(
@@ -84,6 +92,7 @@ struct TextLinkGetAttributedStringUseCaseDeprecated: TextLinkGetAttributedString
 
     // MARK: - Maker
 
+    #if os(iOS)
     private func makeNSAttributedString(
         text: String,
         textColorToken: any ColorToken,
@@ -129,6 +138,7 @@ struct TextLinkGetAttributedStringUseCaseDeprecated: TextLinkGetAttributedString
 
         return attributedString
     }
+    #endif
 
     private func makerAttributedString(
         text: String,

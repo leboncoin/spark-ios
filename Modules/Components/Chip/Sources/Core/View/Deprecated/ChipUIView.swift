@@ -6,6 +6,7 @@
 //  Copyright © 2023 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import Combine
 import UIKit
 @_spi(SI_SPI) import SparkCommon
@@ -530,3 +531,4 @@ private extension CGRect {
                       height: self.height + (offset * 2))
     }
 }
+#endif

@@ -16,9 +16,16 @@ struct RadioButtonAttributes: Equatable {
     let font: any TypographyFontToken
 
     static func == (lhs: RadioButtonAttributes, rhs: RadioButtonAttributes) -> Bool {
+        #if os(iOS)
         return lhs.colors == rhs.colors &&
         lhs.opacity == rhs.opacity &&
         lhs.spacing == rhs.spacing &&
         lhs.font.uiFont == rhs.font.uiFont
+        #else
+        return lhs.colors == rhs.colors &&
+        lhs.opacity == rhs.opacity &&
+        lhs.spacing == rhs.spacing &&
+        lhs.font.font == rhs.font.font
+        #endif
     }
 }

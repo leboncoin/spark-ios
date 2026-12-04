@@ -19,12 +19,14 @@ struct DimsView: View {
     // MARK: - View
 
     var body: some View {
-        List(self.viewModel.dimItemViewModels, id: \.self) {
+        ThemeTokenListView(
+            title: .themeDims,
+            sections: [.init(items: self.viewModel.dimItemViewModels)]
+        ) {
             DimItemView(viewModel: $0)
         }
         .onChange(of: self.theme, initial: true) {
             self.viewModel.theme = self.theme.value
         }
-        .navigationBarTitle("Dims")
     }
 }

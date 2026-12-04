@@ -6,6 +6,7 @@
 //  Copyright © 2025 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import UIKit
 import Combine
 import SwiftUI
@@ -658,3 +659,4 @@ public final class SparkUIRadioButton: UIControl {
         }
     }
 }
+#endif

@@ -19,26 +19,26 @@ struct ColorSectionFeedbackViewModel: ColorSectionViewModelable {
         self.name = "Feedback"
         self.itemViewModels = [
             [
-                .init(name: "success", colorToken: color.success),
-                .init(name: "onSuccess", colorToken: color.onSuccess),
-                .init(name: "successContainer", colorToken: color.successContainer),
-                .init(name: "onSuccessContainer", colorToken: color.onSuccessContainer),
-                .init(name: "alert", colorToken: color.alert),
-                .init(name: "onAlert", colorToken: color.onAlert),
-                .init(name: "alertContainer", colorToken: color.alertContainer),
-                .init(name: "onAlertContainer", colorToken: color.onAlertContainer),
-                .init(name: "error", colorToken: color.error),
-                .init(name: "onError", colorToken: color.onError),
-                .init(name: "errorContainer", colorToken: color.errorContainer),
-                .init(name: "onErrorContainer", colorToken: color.onErrorContainer),
-                .init(name: "info", colorToken: color.info),
-                .init(name: "onInfo", colorToken: color.onInfo),
-                .init(name: "infoContainer", colorToken: color.infoContainer),
-                .init(name: "onInfoContainer", colorToken: color.onInfoContainer),
-                .init(name: "neutral", colorToken: color.neutral),
-                .init(name: "onNeutral", colorToken: color.onNeutral),
-                .init(name: "neutralContainer", colorToken: color.neutralContainer),
-                .init(name: "onNeutralContainer", colorToken: color.onNeutralContainer)
+                .init(group: "feedback", name: "success", colorToken: color.success),
+                .init(group: "feedback", name: "onSuccess", colorToken: color.onSuccess),
+                .init(group: "feedback", name: "successContainer", colorToken: color.successContainer),
+                .init(group: "feedback", name: "onSuccessContainer", colorToken: color.onSuccessContainer),
+                .init(group: "feedback", name: "alert", colorToken: color.alert),
+                .init(group: "feedback", name: "onAlert", colorToken: color.onAlert),
+                .init(group: "feedback", name: "alertContainer", colorToken: color.alertContainer),
+                .init(group: "feedback", name: "onAlertContainer", colorToken: color.onAlertContainer),
+                .init(group: "feedback", name: "error", colorToken: color.error),
+                .init(group: "feedback", name: "onError", colorToken: color.onError),
+                .init(group: "feedback", name: "errorContainer", colorToken: color.errorContainer),
+                .init(group: "feedback", name: "onErrorContainer", colorToken: color.onErrorContainer),
+                .init(group: "feedback", name: "info", colorToken: color.info),
+                .init(group: "feedback", name: "onInfo", colorToken: color.onInfo),
+                .init(group: "feedback", name: "infoContainer", colorToken: color.infoContainer),
+                .init(group: "feedback", name: "onInfoContainer", colorToken: color.onInfoContainer),
+                .init(group: "feedback", name: "neutral", colorToken: color.neutral),
+                .init(group: "feedback", name: "onNeutral", colorToken: color.onNeutral),
+                .init(group: "feedback", name: "neutralContainer", colorToken: color.neutralContainer),
+                .init(group: "feedback", name: "onNeutralContainer", colorToken: color.onNeutralContainer)
             ]
         ]
     }

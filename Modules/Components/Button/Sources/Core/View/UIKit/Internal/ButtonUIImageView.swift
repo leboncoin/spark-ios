@@ -6,6 +6,7 @@
 //  Copyright © 2026 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 @_spi(SI_SPI) import SparkCommon
 import UIKit
 
@@ -115,3 +116,4 @@ final class ButtonUIImageView: UIView {
         }
     }
 }
+#endif

@@ -12,6 +12,8 @@ This document provides an overview of all continuous integration and deployment 
   - [Build and Test Workflow](#build-and-test-workflow)
   - [Deploy DocC to GitHub Pages](#deploy-docc-to-github-pages)
   - [PR Icon Updates](#pr-icon-updates)
+- [Demo App Workflows](#demo-app-workflows)
+  - [Nightly macOS Demo App](#nightly-macos-demo-app)
 
 ---
 
@@ -73,6 +75,7 @@ Automated building and testing of the project.
 **Description:**
 - Runs on pull requests and pushes
 - Builds all packages
+- Builds the demo app for iOS and macOS
 - Executes unit tests and snapshot tests
 - Validates code quality
 - Reports test results
@@ -104,6 +107,22 @@ Automated icon processing for pull requests.
 - Processes new or updated icons
 - Generates corresponding Swift code
 - Ensures icon consistency
+
+---
+
+## Demo App Workflows
+
+### Nightly macOS Demo App
+
+Builds the macOS demo app from `main` and publishes it as a downloadable artifact.
+
+**Documentation:** [WORKFLOW_NIGHTLY_MACOS_DEMO_APP.md](workflow/WORKFLOW_NIGHTLY_MACOS_DEMO_APP.md)
+
+**Description:**
+- Triggers: at 00:00 UTC from Sunday through Thursday, manual
+- Executes `make build-macos-demo-app`
+- Uploads the zipped `SparkDemoApp.app` as the `SparkMacOSDemoApp` artifact (7-day retention)
+- This artifact is the download link proposed by the macOS demo app when a newer Spark version exists
 
 ---
 

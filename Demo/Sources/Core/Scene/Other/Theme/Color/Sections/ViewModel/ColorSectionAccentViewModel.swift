@@ -19,12 +19,12 @@ struct ColorSectionAccentViewModel: ColorSectionViewModelable {
         self.name = "Accent"
         self.itemViewModels = [
             [
-                .init(name: "accent", colorToken: color.accent),
-                .init(name: "onAccent", colorToken: color.onAccent),
-                .init(name: "accentVariant", colorToken: color.accentVariant),
-                .init(name: "onAccentVariant", colorToken: color.onAccentVariant),
-                .init(name: "accentContainer", colorToken: color.accentContainer),
-                .init(name: "onAccentContainer", colorToken: color.onAccentContainer)
+                .init(group: "accent", name: "accent", colorToken: color.accent),
+                .init(group: "accent", name: "onAccent", colorToken: color.onAccent),
+                .init(group: "accent", name: "accentVariant", colorToken: color.accentVariant),
+                .init(group: "accent", name: "onAccentVariant", colorToken: color.onAccentVariant),
+                .init(group: "accent", name: "accentContainer", colorToken: color.accentContainer),
+                .init(group: "accent", name: "onAccentContainer", colorToken: color.onAccentContainer)
             ]
         ]
     }

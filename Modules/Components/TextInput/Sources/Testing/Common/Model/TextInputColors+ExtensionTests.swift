@@ -6,6 +6,7 @@
 //  Copyright © 2024 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import Foundation
 @testable import SparkComponentTextInput
 @_spi(SI_SPI) import SparkThemingTesting
@@ -25,3 +26,4 @@ extension TextInputColors {
         )
     }
 }
+#endif

@@ -6,6 +6,7 @@
 //  Copyright © 2026 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import Foundation
 import Testing
 
@@ -50,3 +51,4 @@ extension URL {
         ))
     }
 }
+#endif

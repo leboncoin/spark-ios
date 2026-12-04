@@ -6,6 +6,7 @@
 //  Copyright © 2024 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 @_spi(SI_SPI) import SparkCommon
 import SparkTheming
 import UIKit
@@ -105,4 +106,4 @@ public final class PopoverViewController: UIViewController, UIPopoverPresentatio
         self.preferredContentSize = self.view.systemLayoutSizeFitting(UIView.layoutFittingCompressedSize)
     }
 }
-
+#endif

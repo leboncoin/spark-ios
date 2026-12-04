@@ -6,6 +6,7 @@
 //  Copyright © 2026 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import UIKit
 @_spi(SI_SPI) import SparkCommon
 
@@ -203,3 +204,4 @@ extension SparkUISnackbar {
         DispatchQueue.main.asyncAfter(deadline: deadline, execute: workItem)
     }
 }
+#endif

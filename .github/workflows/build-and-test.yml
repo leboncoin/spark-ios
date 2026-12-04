@@ -66,6 +66,7 @@ jobs:
           | ⚒️ Build | $(status "$RUN_BUILD") |
           | 🧪 Tests | $(status "$RUN_TESTS") |
           | 📱 Build Demo App | $(status "$RUN_DEMO") |
+          | 💻 Build macOS Demo App | $(status "$RUN_DEMO") |
 
           **Test targets:** ${targets}
           EOF
@@ -152,4 +153,29 @@ jobs:
         with:
           name: ${{ env.demo_app_name }}-${{ github.run_number }}.xcresult
           path: ${{ env.demo_app_name }}.xcresult
+          retention-days: 15
+
+  build-macos-demo-app:
+    name: Build macOS Demo App
+    needs: changes
+    if: needs.changes.outputs.run_demo == 'true'
+    runs-on: macos-26
+    steps:
+      - name: Select Xcode
+        run: sudo xcode-select -s ${{ env.xcode_path }}
+      - name: Checkout Action
+        uses: actions/checkout@v6
+      - name: Run xcodegen
+        uses: xavierLowmiller/xcodegen-action@1.2.2
+        with:
+          spec: project.yml
+          version: "2.41.0"
+      - name: Build
+        run: make build-macos-demo-app
+      - name: Upload xcresult file
+        uses: actions/upload-artifact@v6
+        if: ${{ failure() }}
+        with:
+          name: ${{ env.demo_app_name }}-macOS-${{ github.run_number }}.xcresult
+          path: ${{ env.demo_app_name }}-macOS.xcresult
           retention-days: 15

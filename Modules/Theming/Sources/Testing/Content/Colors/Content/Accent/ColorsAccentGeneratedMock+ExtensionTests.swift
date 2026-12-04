@@ -6,6 +6,7 @@
 //  Copyright © 2023 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 @testable import SparkTheming
 
 public extension ColorsAccentGeneratedMock {
@@ -42,3 +43,4 @@ public extension ColorsAccentGeneratedMock {
         return mock
     }
 }
+#endif

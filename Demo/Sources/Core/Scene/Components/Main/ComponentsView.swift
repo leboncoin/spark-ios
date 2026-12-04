@@ -13,16 +13,15 @@ struct ComponentsView: View {
     // MARK: - Properties
 
     let framework: Framework
-    @State private var accessibilityStatus: AccessibilityStatus = .all
     @State private var familly: Familly = .all
     @State private var searchText = ""
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @AppStorage("latest_component", store: .init(suiteName: "spark.ios.latest_component")) var latestComponent: Component?
 
     var searchResults: [Component] {
         let allCases = Component.allCases(
             for: self.framework,
-            familly: self.familly,
-            accessibilityStatus: self.accessibilityStatus
+            familly: self.familly
         )
 
         let filteredResults = if self.searchText.isEmpty {
@@ -40,122 +39,171 @@ struct ComponentsView: View {
     // MARK: - View
 
     var body: some View {
+#if os(macOS)
+        NavigationSplitView {
+            self.sidebar
+        } detail: {
+            NavigationStack {
+                self.componentsList
+            }
+        }
+#else
         NavigationStack {
-            List {
-                if let latestComponent {
-                    Section("Latest component") {
-                        self.listRow(component: latestComponent)
+            self.componentsList
+                .toolbar {
+                    Menu(String.settings, systemImage: "slider.horizontal.3") {
+                        Picker(String.componentsSelectFamilly, selection: self.$familly) {
+                            ForEach(Familly.allCases, id: \.rawValue) { familly in
+                                Text(familly.name)
+                                    .tag(familly)
+                            }
+                        }
+                    }
+                }
+        }
+#endif
+    }
+
+    // MARK: - Sidebar View
+
+#if os(macOS)
+    private var sidebar: some View {
+        List(selection: Binding<Familly?>(
+            get: { self.familly },
+            set: { self.familly = $0 ?? .all }
+        )) {
+            Section(String.componentsFamilies) {
+                ForEach(Familly.allCases, id: \.self) { familly in
+                    Label(familly.name, systemImage: familly.icon)
+                        .tag(familly)
+                }
+            }
+        }
+        .listStyle(.sidebar)
+        .navigationSplitViewColumnWidth(min: 180, ideal: 220)
+    }
+#endif
+
+    // MARK: - Components List View
+
+    private var isCompact: Bool {
+#if os(iOS)
+        self.horizontalSizeClass == .compact
+#else
+        false
+#endif
+    }
+
+    private var componentsList: some View {
+        self.navigation(self.grid)
+    }
+
+    // MARK: - Grid View
+
+    private var gridColumns: [GridItem] {
+        let minimum: CGFloat = self.isCompact ? 150 : 220
+        let maximum: CGFloat = self.isCompact ? 250 : 320
+        return [GridItem(.adaptive(minimum: minimum, maximum: maximum), spacing: 16, alignment: .top)]
+    }
+
+    private var grid: some View {
+        ScrollView {
+            LazyVGrid(
+                columns: self.gridColumns,
+                alignment: .leading,
+                spacing: 16
+            ) {
+                if OperatingSystem.current.isIOS, let latestComponent, self.familly == .all {
+                    Section {
+                        self.gridCell(component: latestComponent)
+                    } header: {
+                        self.gridHeader(.componentsLatest)
                     }
                 }
 
                 Section {
                     ForEach(self.searchResults, id: \.self) { component in
-                        self.listRow(component: component)
+                        self.gridCell(component: component)
                     }
                 } header: {
-                    Text("All components")
+                    self.gridHeader(.componentsAll)
                 } footer: {
-                    Text("\(self.searchResults.count) components")
-                }
-
-                if DemoConfiguration.isDevMode {
-                    Section {
-                        NavigationLink("Dev Mode") {
-                            switch self.framework {
-                            case .uiKit:
-                                DevModeUIViewRepresentable()
-                                    .navigationBarTitle("Dev Mode")
-
-                            case .swiftUI:
-                                DevModeView()
-                                    .navigationBarTitle("Dev Mode")
-                            }
-                        }
-                    }
+                    Text(String.componentsCount(self.searchResults.count))
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .frame(maxWidth: .infinity, alignment: .leading)
                 }
             }
+            .padding()
+        }
+        .background(Color.demoGroupedBackground)
+    }
+
+    private func gridHeader(_ title: String) -> some View {
+        Text(title)
+            .font(.headline)
+            .foregroundStyle(.secondary)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.top, 8)
+    }
+
+    // MARK: - Cell View
+
+    private func gridCell(component: Component) -> some View {
+        NavigationLink(value: component) {
+            VStack(alignment: .leading, spacing: .small) {
+                component.illustrationView
+                    .frame(maxWidth: .infinity)
+                    .clipShape(RoundedRectangle(cornerRadius: Radius.medium.rawValue))
+
+                VStack(alignment: .leading, spacing: Spacing.none) {
+                    Text(component.name)
+                        .font(.headline)
+                        .foregroundStyle(Color.level1)
+                        .lineLimit(1)
+
+                    Text(component.familly.name)
+                        .font(.footnote)
+                        .italic()
+                        .foregroundStyle(.secondary)
+                }
+            }
+            .padding(.all, .small)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background {
+                RoundedRectangle(cornerRadius: Radius.medium.rawValue)
+                    .fill(Color.demoSecondaryGroupedBackground)
+            }
+            .contentShape(RoundedRectangle(cornerRadius: Radius.medium.rawValue))
+        }
+        .buttonStyle(.plain)
+    }
+
+    // MARK: - Navigation
+
+    private func navigation(_ content: some View) -> some View {
+        content
             .navigationDestination(for: Component.self, destination: { component in
                 switch self.framework {
                 case .uiKit:
                     component.uiKitComponent
-                        .background(Color(.systemGroupedBackground))
-                        .navigationBarTitle(component.name)
+                        .background(Color.demoGroupedBackground)
+                        .navigationTitle(component.name)
                         .onAppear() {
                             self.latestComponent = component
                         }
 
                 case .swiftUI:
                     component.swiftUIComponent
-                        .navigationBarTitle(component.name)
+                        .navigationTitle(component.name)
                         .onAppear() {
                             self.latestComponent = component
                         }
                 }
             })
-            .navigationBarTitle(self.framework.name)
-            .navigationBarTitleDisplayMode(.inline)
+            .navigationTitle(self.framework.name)
+            .demoInlineNavigationTitle()
             .searchable(text: self.$searchText)
-            .toolbar {
-                Menu("Settings", systemImage: "slider.horizontal.3") {
-                    Picker("Select the familly of the components", selection: self.$familly) {
-                        ForEach(Familly.allCases, id: \.rawValue) { familly in
-                            Text(familly.name)
-                                .tag(familly)
-                        }
-                    }
-
-                    ControlGroup {
-                        ForEach(AccessibilityStatus.allCases.filter { $0 != .none }, id: \.rawValue) { status in
-                            Button(
-                                status.name,
-                                systemImage: status == self.accessibilityStatus ? "accessibility.fill" : "accessibility"
-                            ) {
-                                self.accessibilityStatus = status
-                            }
-                            .tint(status.color)
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    // MARK: - Row View
-
-    private func listRow(component: Component) -> some View {
-        NavigationLink(value: component) {
-            HStack(alignment: .bottom) {
-
-                component.illustrationView
-                    .frame(width: 100, height: 100)
-
-                VStack(alignment: .leading, spacing: .small) {
-
-                    Text(component.name)
-                        .font(.title2)
-                        .bold()
-                        .foregroundStyle(Color.level1)
-
-                    HStack {
-                        Text(component.familly.name)
-                            .font(.footnote)
-                            .italic()
-                            .padding(.vertical, 2)
-                            .padding(.horizontal, 4)
-                            .background {
-                                RoundedRectangle(cornerRadius: 4)
-                                    .fill(Color.level1)
-                            }
-
-                        if component.accessibilityStatus.isAccessibility {
-                            Image(systemName: "accessibility")
-                                .foregroundColor(component.accessibilityStatus.color)
-                        }
-                    }
-                }
-            }
-            .foregroundStyle(.background)
-        }
     }
 }
 

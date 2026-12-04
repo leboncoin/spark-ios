@@ -15,8 +15,6 @@ extension ComponentsView {
         case avatar
         case awarenessCard
         case badge
-        case border
-        case borderRadius
         case bottomSheet
         case button
         case card
@@ -25,14 +23,12 @@ extension ComponentsView {
         case checkboxGroup
         case chip
         case circularMeter
-        case cornerRadius
         case divider
         case dotsIndicator
         case fileUpload
         case formField
         case icon
         case inputOTP
-        case microAnimation
         case popover
         case progressBar
         case progressBarIndeterminate
@@ -64,8 +60,6 @@ extension ComponentsView {
             case .avatar: .visualAsset
             case .awarenessCard: .layout
             case .badge: .indicator
-            case .border: .style
-            case .borderRadius: .style
             case .bottomSheet: .overlays
             case .button: .action
             case .card: .layout
@@ -74,14 +68,12 @@ extension ComponentsView {
             case .checkboxGroup: .dataInput
             case .chip: .dataInput
             case .circularMeter: .indicator
-            case .cornerRadius: .style
             case .divider: .layout
             case .dotsIndicator: .indicator
             case .fileUpload: .dataInput
             case .formField: .dataInput
             case .icon: .visualAsset
             case .inputOTP: .dataInput
-            case .microAnimation: .other
             case .popover: .overlays
             case .progressBar: .indicator
             case .progressBarIndeterminate: .indicator
@@ -107,55 +99,6 @@ extension ComponentsView {
             }
         }
 
-        var accessibilityStatus: AccessibilityStatus {
-            switch self {
-            case .adaptativeStack: .available
-            case .avatar: .available
-            case .awarenessCard: .available
-            case .badge: .available
-            case .border: .available
-            case .borderRadius: .available
-            case .bottomSheet: .none
-            case .button: .available
-            case .card: .available
-            case .checkbox: .available
-            case .checkboxCard: .available
-            case .checkboxGroup: .available
-            case .chip: .available
-            case .circularMeter: .available
-            case .cornerRadius: .available
-            case .divider: .available
-            case .dotsIndicator: .available
-            case .fileUpload: .available
-            case .formField: .available
-            case .icon: .available
-            case .inputOTP: .available
-            case .microAnimation: .none
-            case .popover: .available
-            case .progressBar: .available
-            case .progressBarIndeterminate: .available
-            case .progressTracker: .unavailable
-            case .radioButton: .available
-            case .radioCard: .available
-            case .radioGroup: .available
-            case .ratingDisplay: .available
-            case .ratingInput: .available
-            case .segmentedControl: .available
-            case .segmentedGauge: .available
-            case .slider: .available
-            case .snackbar: .available
-            case .spinner: .available
-            case .stepper: .available
-            case .tab: .available
-            case .tag: .available
-            case .textEditor: .available
-            case .textField: .available
-            case .textFieldAddons: .available
-            case .textLink: .available
-            case .toggle: .available
-            }
-        }
-
         private var illustration: Image? {
             switch self {
             case .avatar: .init(.avatar)
@@ -175,7 +118,6 @@ extension ComponentsView {
             case .fileUpload: .init(.fileUpload)
             case .icon: .init(.icon)
             case .inputOTP: .init(.inputOTP)
-            case .microAnimation: .init(.motion)
             case .popover: .init(.popover)
             case .progressBar: .init(.progressBar)
             case .progressBarIndeterminate: .init(.progressBar)
@@ -183,8 +125,8 @@ extension ComponentsView {
             case .radioButton: .init(.radioButton)
             case .radioCard: .init(.radioCard)
             case .radioGroup: .init(.radioButton)
-            case .ratingDisplay: .init(.rating)
-            case .ratingInput: .init(.rating)
+            case .ratingDisplay: .init(.ratingDisplay)
+            case .ratingInput: .init(.ratingInput)
             case .segmentedControl: .init(.segmentedControl)
             case .segmentedGauge: .init(.segmentedGauge)
             case .slider: .init(.slider)
@@ -206,12 +148,9 @@ extension ComponentsView {
         var illustrationView: some View {
             switch self {
             case .adaptativeStack: AdaptativeStackIllustrationView()
-            case .border: BorderIllustrationView()
-            case .borderRadius: BorderRadiusIllustrationView()
-            case .cornerRadius: CornerRadiusIllustrationView()
             default:
                 ZStack {
-                    if let illustration {
+                    if let illustration = self.illustration {
                         illustration
                             .resizable()
                             .aspectRatio(contentMode: .fit)
@@ -232,70 +171,64 @@ extension ComponentsView {
         @ViewBuilder
         var swiftUIComponent: some View {
             switch self {
-            case .adaptativeStack: AdaptativeStackComponentView()
-            case .avatar: AvatarComponentView()
-            case .awarenessCard: AwarenessCardComponentView()
-            case .badge: BadgeComponentView()
-            case .border: BorderComponentView()
-            case .borderRadius: BorderRadiusComponentView()
-            case .bottomSheet: BottomSheetComponentView()
-            case .button: ButtonComponentView()
-            case .card: CardComponentView()
-            case .checkbox: CheckboxComponentView()
-            case .checkboxCard: CheckboxCardComponentView()
-            case .checkboxGroup: CheckboxGroupComponentView()
-            case .chip: ChipComponentView()
-            case .circularMeter: CircularMeterComponentView()
-            case .cornerRadius: CornerRadiusComponentView()
-            case .divider: DividerComponentView()
-            case .dotsIndicator: DotsIndicatorComponentView()
-            case .fileUpload: FileUploadComponentsView()
-            case .formField: FormFieldComponentView()
-            case .icon: IconComponentView()
-            case .inputOTP: InputOTPComponentView()
-            case .microAnimation: MicroAnimationComponentView()
-            case .popover: PopoverComponentView()
-            case .progressBar: ProgressBarComponentView()
-            case .progressBarIndeterminate: ProgressBarIndeterminateComponentView()
-            case .progressTracker: ProgressTrackerComponentView()
-            case .radioButton: RadioButtonComponentView()
-            case .radioCard: RadioCardComponentView()
-            case .radioGroup: RadioGroupComponentView()
-            case .ratingDisplay: RatingDisplayComponentView()
-            case .ratingInput: RatingInputComponentView()
-            case .segmentedControl: SegmentedControlComponentView()
-            case .segmentedGauge: SegmentedGaugeComponentView()
-            case .slider: SliderComponentView()
-            case .snackbar: SnackbarComponentView()
-            case .spinner: SpinnerComponentView()
-            case .stepper: StepperComponentView()
-            case .tab: TabComponentView()
-            case .tag: TagComponentView()
-            case .textEditor: TextEditorComponentView()
-            case .textField: TextFieldComponentView()
-            case .textLink: TextLinkComponentView()
-            case .toggle: ToggleComponentView()
+            case .adaptativeStack: AdaptativeStackShowcaseView()
+            case .avatar: AvatarShowcaseView()
+            case .awarenessCard: AwarenessCardShowcaseView()
+            case .badge: BadgeShowcaseView()
+            case .bottomSheet: BottomSheetShowcaseView()
+            case .button: ButtonShowcaseView()
+            case .card: CardShowcaseView()
+            case .checkbox: CheckboxShowcaseView()
+            case .checkboxCard: CheckboxCardShowcaseView()
+            case .checkboxGroup: CheckboxGroupShowcaseView()
+            case .chip: ChipShowcaseView()
+            case .circularMeter: CircularMeterShowcaseView()
+            case .divider: DividerShowcaseView()
+            case .dotsIndicator: DotsIndicatorShowcaseView()
+            case .fileUpload: FileUploadShowcaseView()
+            case .formField: FormFieldShowcaseView()
+            case .icon: IconShowcaseView()
+            case .inputOTP: InputOTPShowcaseView()
+            case .popover: PopoverShowcaseView()
+            case .progressBar: ProgressBarShowcaseView()
+            case .progressBarIndeterminate: ProgressBarIndeterminateShowcaseView()
+            case .progressTracker: ProgressTrackerShowcaseView()
+            case .radioButton: RadioButtonShowcaseView()
+            case .radioCard: RadioCardShowcaseView()
+            case .radioGroup: RadioGroupShowcaseView()
+            case .ratingDisplay: RatingDisplayShowcaseView()
+            case .ratingInput: RatingInputShowcaseView()
+            case .segmentedControl: SegmentedControlShowcaseView()
+            case .segmentedGauge: SegmentedGaugeShowcaseView()
+            case .slider: SliderShowcaseView()
+            case .snackbar: SnackbarShowcaseView()
+            case .spinner: SpinnerShowcaseView()
+            case .stepper: StepperShowcaseView()
+            case .tab: TabShowcaseView()
+            case .tag: TagShowcaseView()
+            case .textEditor: TextEditorShowcaseView()
+            case .textField: TextFieldShowcaseView()
+            case .textLink: TextLinkShowcaseView()
+            case .toggle: ToggleShowcaseView()
             default: EmptyView()
             }
         }
 
         @ViewBuilder
         var uiKitComponent: some View {
+            #if os(iOS)
             switch self {
             case .adaptativeStack: AdaptativeStackComponentUIViewController()
             case .badge: BadgeComponentUIViewController()
-            case .borderRadius: BorderRadiusComponentUIViewController()
             case .button: ButtonComponentUIViewController()
             case .bottomSheet: BottomSheetComponentUIViewController()
             case .card: CardComponentUIViewController()
             case .checkbox: CheckboxComponentUIViewController()
             case .checkboxGroup: CheckboxGroupComponentUIViewController()
             case .chip: ChipComponentUIViewController()
-            case .cornerRadius: CornerRadiusComponentUIViewController()
             case .divider: DividerComponentUIViewController()
             case .formField: FormFieldComponentUIViewController()
             case .icon: IconComponentUIViewController()
-            case .microAnimation: MicroAnimationComponentUIViewController()
             case .popover: PopoverComponentUIViewController()
             case .progressBar: ProgressBarComponentUIViewController()
             case .progressBarIndeterminate: ProgressBarIndeterminateComponentUIViewController()
@@ -318,14 +251,16 @@ extension ComponentsView {
             case .toggle: ToggleComponentUIViewController()
             default: EmptyView()
             }
+            #else
+            EmptyView()
+            #endif
         }
 
         // MARK: - Static Properties
 
         static func allCases(
             for framework: Framework,
-            familly: Familly,
-            accessibilityStatus: AccessibilityStatus?
+            familly: Familly
         ) -> [Self] {
             var values: [Self]
 
@@ -334,7 +269,6 @@ extension ComponentsView {
                 values = self.allCases.filter {
                     $0 != .avatar &&
                     $0 != .awarenessCard &&
-                    $0 != .border &&
                     $0 != .circularMeter &&
                     $0 != .checkboxCard &&
                     $0 != .dotsIndicator &&
@@ -351,12 +285,6 @@ extension ComponentsView {
 
             return values.filter {
                 familly == .all || $0.familly == familly
-            }
-            .filter {
-                accessibilityStatus == .all || $0.accessibilityStatus == accessibilityStatus
-            }
-            .filter {
-                accessibilityStatus == .all || $0.accessibilityStatus == accessibilityStatus
             }
         }
     }

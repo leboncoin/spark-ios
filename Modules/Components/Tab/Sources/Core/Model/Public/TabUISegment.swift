@@ -6,6 +6,7 @@
 //  Copyright © 2026 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import UIKit
 
 /// A simple struct for defining segment using in ``SparkUITab``.
@@ -78,3 +79,4 @@ public struct TabUISegment {
         self.image = image
     }
 }
+#endif

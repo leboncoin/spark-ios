@@ -27,6 +27,7 @@ The Makefile uses the following configuration variables that can be customized:
 | `DOCC_OUTPUT_PATH` | `.docs` | Output directory for DocC documentation |
 | `HOSTING_BASE_PATH` | `spark-ios` | Base path for hosting static documentation (can be overridden) |
 | `DEMO_APP_NAME` | `SparkDemoApp` | Scheme name of the demo app |
+| `MACOS_DESTINATION` | `platform=macOS` | Destination used to build the macOS demo app |
 
 ---
 
@@ -74,6 +75,29 @@ make build-demo-app
 **Output:**
 - `✓ [DEMO_APP_NAME] built successfully` on success
 - `✗ [DEMO_APP_NAME] build failed` on failure
+
+---
+
+### `build-macos-demo-app`
+
+Generates the Xcode project with xcodegen and builds the `SparkDemoApp` scheme for macOS.
+
+**Usage:**
+```bash
+make build-macos-demo-app
+```
+
+**Description:**
+- Removes any previous `[DEMO_APP_NAME]-macOS.xcresult` bundle
+- Generates the Xcode project by running `xcodegen` (requires `xcodegen` to be installed)
+- Builds the `DEMO_APP_NAME` scheme with the `MACOS_DESTINATION` destination (no iOS simulator SDK)
+- Produces the app in `[DERIVED_DATA_PATH]Build/Products/Debug/[DEMO_APP_NAME].app`
+- Produces a `.xcresult` bundle named `[DEMO_APP_NAME]-macOS.xcresult` at the project root
+- Exits with error code 1 if the build fails
+
+**Output:**
+- `✓ [DEMO_APP_NAME] macOS built successfully` on success
+- `✗ [DEMO_APP_NAME] macOS build failed` on failure
 
 ---
 

@@ -6,6 +6,7 @@
 //  Copyright © 2026 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import Foundation
 
 @_spi(SI_SPI) public extension Data {
@@ -18,3 +19,4 @@ import Foundation
         Data(count: 2024)
     }
 }
+#endif

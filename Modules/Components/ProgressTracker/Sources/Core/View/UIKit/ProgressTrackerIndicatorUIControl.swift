@@ -6,6 +6,7 @@
 //  Copyright © 2024 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import Combine
 import Foundation
 import UIKit
@@ -307,3 +308,4 @@ final class ProgressTrackerIndicatorUIControl: UIControl {
         self.viewModel.size = size
     }
 }
+#endif

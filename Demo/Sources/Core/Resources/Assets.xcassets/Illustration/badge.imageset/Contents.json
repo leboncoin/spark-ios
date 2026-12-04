@@ -1,7 +1,7 @@
 {
   "images" : [
     {
-      "filename" : "Badge.png",
+      "filename" : "badge.png",
       "idiom" : "universal"
     },
     {
@@ -11,7 +11,7 @@
           "value" : "dark"
         }
       ],
-      "filename" : "Badge 1.png",
+      "filename" : "badge-dark.png",
       "idiom" : "universal"
     }
   ],

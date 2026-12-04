@@ -6,7 +6,9 @@
 //  Copyright © 2023 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import UIKit
+#endif
 import SwiftUI
 
 struct SkyElevation: Elevation {
@@ -75,6 +77,8 @@ extension SkyDropShadow {
 }
 
 fileprivate struct SkyColorTokenShadow: ColorToken {
+    #if os(iOS)
     var uiColor: UIColor { .black }
+    #endif
     var color: Color { .black }
 }

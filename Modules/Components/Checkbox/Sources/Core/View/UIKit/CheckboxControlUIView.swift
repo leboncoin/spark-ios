@@ -6,6 +6,7 @@
 //  Copyright © 2023 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import SwiftUI
 import UIKit
 @_spi(SI_SPI) import SparkCommon
@@ -212,3 +213,4 @@ class CheckboxControlUIView: UIView {
         return CGRect(origin: origin, size: self.iconSize)
     }
 }
+#endif

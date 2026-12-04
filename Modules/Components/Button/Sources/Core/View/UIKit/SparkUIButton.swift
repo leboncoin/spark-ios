@@ -6,6 +6,7 @@
 //  Copyright © 2026 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import UIKit
 @_spi(SI_SPI) import SparkCommon
 import SparkTheming
@@ -893,3 +894,4 @@ private extension UIView {
         }
     }
 }
+#endif

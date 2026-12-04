@@ -6,6 +6,7 @@
 //  Copyright © 2026 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import SwiftUI
 import UIKit
 
@@ -62,3 +63,4 @@ struct FileUploadCameraPicker: UIViewControllerRepresentable {
         }
     }
 }
+#endif

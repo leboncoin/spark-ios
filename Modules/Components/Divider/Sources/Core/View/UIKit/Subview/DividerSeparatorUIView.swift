@@ -6,6 +6,7 @@
 //  Copyright © 2025 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import UIKit
 import SparkTheming
 @_spi(SI_SPI) import SparkCommon
@@ -182,3 +183,4 @@ final class DividerSeparatorUIView: UIView {
         }
     }
 }
+#endif

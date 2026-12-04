@@ -17,20 +17,28 @@ struct OtherView: View {
         case featureToggles
 
         static var allConfiguredCases: [Self] {
+            #if os(iOS)
             if DemoConfiguration.isDevMode {
                 self.allCases
             } else {
                 [.featureToggles]
             }
+            #else
+            [.featureToggles]
+            #endif
         }
 
         var redirections: [Redirection] {
             switch self {
-            case .devMode: [
-                .devModeSwiftUI,
-                .devModeUIKit
-            ]
+            case .devMode: [.devModeSwiftUI, .devModeUIKit]
             case .featureToggles: [.featureToggles]
+            }
+        }
+
+        var name: String {
+            return switch self {
+            case .devMode: .devMode
+            case .featureToggles: .featureToggles
             }
         }
     }
@@ -41,10 +49,10 @@ struct OtherView: View {
         case featureToggles
 
         var name: String {
-            switch self {
+            return switch self {
             case .devModeSwiftUI: "SwiftUI"
             case .devModeUIKit: "UIKit"
-            case .featureToggles: "Feature Toggles"
+            case .featureToggles: .featureToggles
             }
         }
     }
@@ -68,7 +76,7 @@ struct OtherView: View {
     var body: some View {
         NavigationStack {
             List {
-                Section("Theme") {
+                Section(String.otherTheme) {
                     ForEach(self.themes, id: \.self) { theme in
                         NavigationLink(value: theme) {
                             Text(theme.name)
@@ -85,10 +93,11 @@ struct OtherView: View {
                     }
                 }
 
+                #if os(iOS)
                 if let appVersion {
                     Section {
                         HStack {
-                            Text("App Version")
+                            Text(String.otherAppVersion)
 
                             Spacer()
 
@@ -104,25 +113,30 @@ struct OtherView: View {
                         .foregroundColor(.secondary)
                     }
                 }
+                #endif
             }
             .navigationDestination(for: Redirection.self, destination: { redirection in
                 switch redirection {
                 case .devModeSwiftUI:
                     DevModeView()
-                        .navigationBarTitle(RedirectionSection.devMode.name)
+                        .navigationTitle(RedirectionSection.devMode.name)
                 case .devModeUIKit:
+                    #if os(iOS)
                     DevModeUIViewRepresentable()
-                        .navigationBarTitle(RedirectionSection.devMode.name)
+                        .navigationTitle(RedirectionSection.devMode.name)
+                    #else
+                    EmptyView()
+                    #endif
                 case .featureToggles:
                     FeatureTogglesView()
-                        .navigationBarTitle(RedirectionSection.featureToggles.name)
+                        .navigationTitle(RedirectionSection.featureToggles.name)
                 }
             })
             .navigationDestination(for: DemoThemes.Theme.self) { theme in
                 ThemeView(theme: theme.value)
-                    .navigationBarTitle(theme.name + " Theme")
+                    .navigationTitle(String.themeTitle(theme.name))
             }
-            .navigationBarTitle("Other")
+            .navigationTitle(String.tabOther)
         }
     }
 }

@@ -7,7 +7,9 @@
 //
 
 import SwiftUI
+#if os(iOS)
 import UIKit
+#endif
 
 // MARK: - Font
 
@@ -24,11 +26,16 @@ public struct TypographyFontTokenDefault: TypographyFontToken {
         let boldFontName = self.fontNames.bold
         let fontName = self.fontNames.getFontName(from: self.weight)
 
+        #if os(iOS)
         return UIAccessibility.isBoldTextEnabled ? boldFontName : fontName
+        #else
+        return fontName
+        #endif
     }
 
     // MARK: - Public Properties
 
+    #if os(iOS)
     public var uiFont: UIFont {
         guard let font = UIFont(name: self.fontName, size: self.fontSize) else {
             fatalError("Missing font named \(self.fontName)")
@@ -36,6 +43,7 @@ public struct TypographyFontTokenDefault: TypographyFontToken {
         let style = UIFont.TextStyle(from: self.fontTextStyle)
         return UIFontMetrics(forTextStyle: style).scaledFont(for: font)
     }
+    #endif
 
     public var font: Font {
         let style = Font.TextStyle(from: self.fontTextStyle)

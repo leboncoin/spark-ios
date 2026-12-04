@@ -6,6 +6,7 @@
 //  Copyright © 2023 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import Combine
 import UIKit
 
@@ -84,3 +85,4 @@ private class EventSubscription<Target: Subscriber>: Subscription where Target.I
         _ = self.target?.receive(sender)
     }
 }
+#endif

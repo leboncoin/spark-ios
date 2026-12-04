@@ -8,6 +8,7 @@
 
 import SwiftUI
 
+/// The border preview (displayed in the card and in the details).
 struct BorderItemView: View {
 
     // MARK: - Properties
@@ -19,21 +20,13 @@ struct BorderItemView: View {
     // MARK: - View
 
     var body: some View {
-        VStack(alignment: .leading) {
-            Text(self.viewModel.name)
-            Text(self.viewModel.description)
-                .font(Font.caption2)
-                .italic()
-                .foregroundColor(.gray)
-
-            Color.gray
-                .frame(height: self.viewModel.contentHeight)
-                .sparkBorder(
-                    width: self.viewModel.width,
-                    radius: self.viewModel.radius,
-                    isHighlighted: self.viewModel.isHighlighted,
-                    colorToken: self.theme.value.colors.base.surfaceInverse
-                )
-        }
+        Color.gray
+            .frame(height: self.viewModel.contentHeight)
+            .sparkBorder(
+                width: self.viewModel.width,
+                radius: self.viewModel.radius,
+                isHighlighted: self.viewModel.isHighlighted,
+                colorToken: self.theme.value.colors.base.surfaceInverse
+            )
     }
 }

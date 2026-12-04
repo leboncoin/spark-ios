@@ -6,6 +6,7 @@
 //  Copyright © 2026 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import UIKit
 import SparkResources
 @_spi(SI_SPI) import SparkCommon
@@ -176,3 +177,4 @@ final class RatingStarUIView: UIView {
         }
     }
 }
+#endif

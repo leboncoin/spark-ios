@@ -6,8 +6,11 @@
 //  Copyright © 2023 Leboncoin. All rights reserved.
 //
 
-import UIKit
 import SwiftUI
 @_spi(SI_SPI) import SparkCommon
 
+#if os(iOS)
 typealias SwitchImagesEither = Either<SwitchUIImages, SwitchImages>
+#else
+typealias SwitchImagesEither = Either<Never, SwitchImages>
+#endif

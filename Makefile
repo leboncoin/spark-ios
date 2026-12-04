@@ -1,6 +1,6 @@
 # READ THE DOCUMENTATION HERE : https://github.com/leboncoin/spark-ios/blob/main/docs/MAKEFILE.md
 
-.PHONY: build build-demo-app test docc clean clear-snapshots sourcery
+.PHONY: build build-demo-app build-macos-demo-app test docc clean clear-snapshots sourcery
 
 PACKAGES = $(shell find Modules -mindepth 2 -maxdepth 3 -type d -name Sources -exec dirname {} \; | sort)
 RESULTS_DIR = .testResults
@@ -11,6 +11,7 @@ XCODEBUILD_FLAGS = -derivedDataPath $(DERIVED_DATA_PATH) -sdk $(SDK) -destinatio
 DOCC_OUTPUT_PATH = .docs
 HOSTING_BASE_PATH ?= spark-ios
 DEMO_APP_NAME = SparkDemoApp
+MACOS_DESTINATION = platform=macOS
 TEST_TARGETS ?=
 ONLY_TESTING_FLAGS = $(foreach target,$(TEST_TARGETS),-only-testing:$(target))
 
@@ -51,6 +52,19 @@ build-demo-app:
 		exit 1; \
 	else \
 		echo "\n✓ $(DEMO_APP_NAME) built successfully"; \
+	fi
+
+# Generate the Xcode project with xcodegen and build the demo app for macOS ($ make build-macos-demo-app)
+build-macos-demo-app:
+	@rm -rf $(DEMO_APP_NAME)-macOS.xcresult
+	@echo "Generating Xcode project with xcodegen..."
+	@xcodegen
+	@echo "Building $(DEMO_APP_NAME) for macOS..."; \
+	if ! xcodebuild -scheme $(DEMO_APP_NAME) -derivedDataPath $(DERIVED_DATA_PATH) -destination "$(MACOS_DESTINATION)" -resultBundlePath $(DEMO_APP_NAME)-macOS.xcresult build; then \
+		echo "\n✗ $(DEMO_APP_NAME) macOS build failed"; \
+		exit 1; \
+	else \
+		echo "\n✓ $(DEMO_APP_NAME) macOS built successfully ($(DERIVED_DATA_PATH)Build/Products/Debug/$(DEMO_APP_NAME).app)"; \
 	fi
 
 ###########

@@ -27,6 +27,18 @@ struct DemoApp: App {
     var body: some Scene {
         WindowGroup {
             MainView()
+                #if os(macOS)
+                .frame(minWidth: 800, minHeight: 600)
+                #endif
         }
+        #if os(macOS)
+        .windowResizability(.contentMinSize)
+        #endif
+
+        #if os(macOS)
+        Settings {
+            SettingsView()
+        }
+        #endif
     }
 }

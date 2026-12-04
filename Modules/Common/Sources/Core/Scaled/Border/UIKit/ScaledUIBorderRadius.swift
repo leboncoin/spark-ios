@@ -6,6 +6,7 @@
 //  Copyright © 2025 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import UIKit
 
 /// A property wrapper for UIKit only that scales border radius (or corner radius) values based on the device's screen metrics
@@ -102,3 +103,4 @@ import UIKit
         return self._radius.scaledValue(for: traitCollection)
     }
 }
+#endif

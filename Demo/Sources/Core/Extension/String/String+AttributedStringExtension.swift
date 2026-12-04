@@ -18,6 +18,7 @@ extension String {
         return attributedText
     }
 
+    #if os(iOS)
     var demoNSAttributedString: NSAttributedString {
         return .init(
             string: self,
@@ -28,4 +29,5 @@ extension String {
             ]
         )
     }
+    #endif
 }

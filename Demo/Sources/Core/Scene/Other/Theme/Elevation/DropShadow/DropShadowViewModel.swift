@@ -28,12 +28,12 @@ final class DropShadowViewModel: ObservableObject {
         }
 
         self.itemViewModels = [
-            .init(name: "none", shadow: dropShadow.none, bottomPadding: .xSmall),
-            .init(name: "small", shadow: dropShadow.small, bottomPadding: .small),
-            .init(name: "default", shadow: dropShadow, bottomPadding: .small),
-            .init(name: "medium", shadow: dropShadow.medium, bottomPadding: .medium),
-            .init(name: "large", shadow: dropShadow.large, bottomPadding: .large),
-            .init(name: "extraLarge", shadow: dropShadow.extraLarge, bottomPadding: .xLarge)
+            .init(name: "none", tokenPath: "dropShadow.none", shadow: dropShadow.none),
+            .init(name: "small", tokenPath: "dropShadow.small", shadow: dropShadow.small),
+            .init(name: "default", tokenPath: "dropShadow", shadow: dropShadow),
+            .init(name: "medium", tokenPath: "dropShadow.medium", shadow: dropShadow.medium),
+            .init(name: "large", tokenPath: "dropShadow.large", shadow: dropShadow.large),
+            .init(name: "extraLarge", tokenPath: "dropShadow.extraLarge", shadow: dropShadow.extraLarge)
         ]
     }
 }

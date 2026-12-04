@@ -21,6 +21,21 @@ struct IconographyCodeSyntaxes {
         ]
     }()
 
+    // MARK: - Getter
+
+    /// The code syntax of a specific icon (SwiftUI and UIKit).
+    static func content(for item: IconographyItem) -> [CodeSyntax] {
+        let initName = switch item.category {
+        case .criteria: "sparkCriteria"
+        case .all, .global: "spark"
+        }
+
+        return [
+            .init(title: "SwiftUI", code: "Image(\(initName): \\.\(item.name))"),
+            .init(title: "UIKit", code: "UIImage(\(initName): \\.\(item.name))")
+        ]
+    }
+
     // MARK: - Private Properties
 
     private static var globalSwiftUI: String {

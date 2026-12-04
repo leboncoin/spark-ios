@@ -6,6 +6,7 @@
 //  Copyright © 2023 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import UIKit
 
 public struct SwitchUIImages: Equatable {
@@ -22,3 +23,4 @@ public struct SwitchUIImages: Equatable {
         self.off = off
     }
 }
+#endif

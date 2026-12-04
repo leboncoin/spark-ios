@@ -19,10 +19,10 @@ struct ColorSectionServiceViewModel: ColorSectionViewModelable {
         self.name = "Service"
         self.itemViewModels = [
             [
-                .init(name: "service", colorToken: color.service),
-                .init(name: "onService", colorToken: color.onService),
-                .init(name: "serviceContainer", colorToken: color.serviceContainer),
-                .init(name: "onServiceContainer", colorToken: color.onServiceContainer)
+                .init(group: "service", name: "service", colorToken: color.service),
+                .init(group: "service", name: "onService", colorToken: color.onService),
+                .init(group: "service", name: "serviceContainer", colorToken: color.serviceContainer),
+                .init(group: "service", name: "onServiceContainer", colorToken: color.onServiceContainer)
             ]
         ]
     }

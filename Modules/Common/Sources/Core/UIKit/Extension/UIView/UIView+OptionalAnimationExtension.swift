@@ -6,6 +6,7 @@
 //  Copyright © 2026 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import UIKit
 
 public extension UIView {
@@ -177,3 +178,4 @@ public extension UIView {
         )
     }
 }
+#endif

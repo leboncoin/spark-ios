@@ -7,7 +7,7 @@
 //
 
 import Foundation
-import UIKit
+import SwiftUI
 
 protocol FileUploadConvertURLServicing {
     func execute<Convertible>(from url: URL) throws -> Convertible where Convertible: FileUploadConvertible

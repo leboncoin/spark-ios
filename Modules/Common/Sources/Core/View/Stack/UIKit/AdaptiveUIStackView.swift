@@ -6,6 +6,7 @@
 //  Copyright © 2025 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import UIKit
 
 @available(*, deprecated, message: "Use SparkAdaptiveUIStackView instead.")
@@ -227,3 +228,4 @@ public class SparkAdaptiveUIStackView: UIStackView {
         }
     }
 }
+#endif

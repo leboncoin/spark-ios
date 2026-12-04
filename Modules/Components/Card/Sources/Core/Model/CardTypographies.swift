@@ -17,7 +17,6 @@ struct CardTypographies: Equatable {
     // MARK: - Equatable
 
     static func == (lhs: CardTypographies, rhs: CardTypographies) -> Bool {
-        return lhs.headerFontToken.font == rhs.headerFontToken.font &&
-        lhs.headerFontToken.uiFont == rhs.headerFontToken.uiFont
+        return lhs.headerFontToken.font == rhs.headerFontToken.font
     }
 }

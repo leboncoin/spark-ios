@@ -8,15 +8,25 @@
 
 import Combine
 import SwiftUI
+#if os(iOS)
 import UIKit
+#endif
 @_spi(SI_SPI) import SparkCommon
 import SparkTheming
+
+// MARK: - Type Alias
+
+#if os(iOS)
+typealias CheckboxCheckedImage = Either<UIImage, Image>
+#else
+typealias CheckboxCheckedImage = Either<Never, Image>
+#endif
 
 final class CheckboxViewModel: ObservableObject {
 
     // MARK: - Internal properties
     @Published var text: Either<NSAttributedString?, String?>
-    @Published var checkedImage: Either<UIImage, Image>
+    @Published var checkedImage: CheckboxCheckedImage
     @Published var colors: CheckboxColors
     @Published var alignment: CheckboxAlignment {
         didSet {
@@ -60,7 +70,7 @@ final class CheckboxViewModel: ObservableObject {
 
     init(
         text: Either<NSAttributedString?, String?>,
-        checkedImage: Either<UIImage, Image>,
+        checkedImage: CheckboxCheckedImage,
         theme: any Theme,
         intent: CheckboxIntent = .main,
         colorsUseCase: CheckboxColorsUseCaseable = CheckboxColorsUseCase(),

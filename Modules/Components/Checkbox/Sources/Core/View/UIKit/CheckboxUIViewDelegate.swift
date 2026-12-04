@@ -6,6 +6,7 @@
 //  Copyright © 2023 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import Foundation
 
 /// The checkbox delegate informs about a new checkbox selection state.
@@ -18,3 +19,4 @@ public protocol CheckboxUIViewDelegate: AnyObject {
     ///   - state: The new checkbox state.
     func checkbox(_ checkbox: CheckboxUIView, didChangeSelection state: CheckboxSelectionState)
 }
+#endif

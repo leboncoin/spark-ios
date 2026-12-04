@@ -7,6 +7,7 @@
 //
 //: A UIKit based Playground for presenting user interface
 
+#if os(iOS)
 import UIKit
 
 /// StarUIView
@@ -239,3 +240,4 @@ private extension UIColor {
         return "\(red)-\(green)-\(blue)-\(alpha)"
     }
 }
+#endif

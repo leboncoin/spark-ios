@@ -9,7 +9,9 @@
 import SparkTheming
 @_spi(SI_SPI) import SparkCommon
 import SwiftUI
+#if os(iOS)
 import UIKit
+#endif
 
 // sourcery: AutoMockable
 protocol FormFieldGetFormattedTitleUseCaseable {
@@ -39,6 +41,7 @@ struct FormFieldGetFormattedTitleUseCase: FormFieldGetFormattedTitleUseCaseable 
 
         switch frameworkType {
         case .uiKit:
+            #if os(iOS)
             let attributedString = self.createNSAttributedString(
                 from: title,
                 isRequired: isRequired,
@@ -47,6 +50,9 @@ struct FormFieldGetFormattedTitleUseCase: FormFieldGetFormattedTitleUseCaseable 
             )
 
             return .left(attributedString)
+            #else
+            return nil
+            #endif
 
         case .swiftUI:
             let attributedString = self.createAttributedString(
@@ -62,6 +68,7 @@ struct FormFieldGetFormattedTitleUseCase: FormFieldGetFormattedTitleUseCaseable 
 
     // MARK: - Private
 
+    #if os(iOS)
     private func createNSAttributedString(from title: String, isRequired: Bool, colors: FormFieldColors, fonts: FormFieldFonts) -> NSAttributedString {
         let attributedString = NSMutableAttributedString(string: title, attributes: [
             NSAttributedString.Key.foregroundColor: colors.title.uiColor,
@@ -82,6 +89,7 @@ struct FormFieldGetFormattedTitleUseCase: FormFieldGetFormattedTitleUseCaseable 
 
         return attributedString
     }
+    #endif
 
     private func createAttributedString(from title: String, isRequired: Bool, colors: FormFieldColors, fonts: FormFieldFonts) -> AttributedString {
         var attributedString = AttributedString(title)

@@ -6,6 +6,7 @@
 //  Copyright © 2023 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 @_spi(SI_SPI) @testable import SparkCommon
 
 @_spi(SI_SPI) public extension DisplayedText {
@@ -20,3 +21,4 @@
         )
     }
 }
+#endif

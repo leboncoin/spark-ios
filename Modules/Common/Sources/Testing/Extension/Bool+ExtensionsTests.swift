@@ -6,9 +6,11 @@
 //  Copyright © 2023 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 @_spi(SI_SPI) public extension Bool {
 
     // MARK: - Properties
 
     static let allCases: [Self] = [true, false]
 }
+#endif

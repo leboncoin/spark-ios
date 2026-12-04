@@ -1,7 +1,7 @@
 {
   "images" : [
     {
-      "filename" : "Slider.png",
+      "filename" : "slider.png",
       "idiom" : "universal"
     },
     {
@@ -11,7 +11,7 @@
           "value" : "dark"
         }
       ],
-      "filename" : "Slider 1.png",
+      "filename" : "slider-dark.png",
       "idiom" : "universal"
     }
   ],

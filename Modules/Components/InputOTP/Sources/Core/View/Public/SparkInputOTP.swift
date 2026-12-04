@@ -7,7 +7,11 @@
 //
 
 import SwiftUI
+#if os(iOS)
 import UIKit
+#else
+import AppKit
+#endif
 import SparkResources
 @_spi(SI_SPI) import SparkCommon
 
@@ -177,10 +181,14 @@ public struct SparkInputOTP: View {
         ZStack {
             // Hidden text field for actual input
             TextField("", text: self.$text)
+                #if os(iOS)
                 .keyboardType(self.codeType.keyboardType)
+                #endif
                 .textContentType(.oneTimeCode)
                 .disableAutocorrection(true)
+                #if os(iOS)
                 .textInputAutocapitalization(.never)
+                #endif
                 .opacity(.zero)
                 .focused(self.$isFocused)
                 .disabled(!self.isEnabled)
@@ -260,7 +268,7 @@ public struct SparkInputOTP: View {
                     self.handleClearAll()
                 }
             }
-            if UIPasteboard.general.hasStrings {
+            if self.pasteboardString != nil {
                 Button(String.accessibilityPasteAction) {
                     self.handlePaste()
                 }
@@ -322,8 +330,16 @@ public struct SparkInputOTP: View {
 
     // MARK: - Private Helpers
 
+    private var pasteboardString: String? {
+        #if os(iOS)
+        return UIPasteboard.general.string
+        #else
+        return NSPasteboard.general.string(forType: .string)
+        #endif
+    }
+
     private func handlePaste() {
-        guard let pastedString = UIPasteboard.general.string else { return }
+        guard let pastedString = self.pasteboardString else { return }
         self.value = pastedString
         self.isFocused = true
     }

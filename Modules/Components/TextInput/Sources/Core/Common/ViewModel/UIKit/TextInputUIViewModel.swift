@@ -6,6 +6,7 @@
 //  Copyright © 2024 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import UIKit
 import SwiftUI
 import Combine
@@ -183,3 +184,4 @@ class TextInputUIViewModel: ObservableObject {
         self.font = self.theme.typography.body1
     }
 }
+#endif

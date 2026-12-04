@@ -19,10 +19,10 @@ struct ColorSectionBusinessViewModel: ColorSectionViewModelable {
         self.name = "Business"
         self.itemViewModels = [
             [
-                .init(name: "business", colorToken: color.business),
-                .init(name: "onBusiness", colorToken: color.onBusiness),
-                .init(name: "businessContainer", colorToken: color.businessContainer),
-                .init(name: "onBusinessContainer", colorToken: color.onBusinessContainer)
+                .init(group: "business", name: "business", colorToken: color.business),
+                .init(group: "business", name: "onBusiness", colorToken: color.onBusiness),
+                .init(group: "business", name: "businessContainer", colorToken: color.businessContainer),
+                .init(group: "business", name: "onBusinessContainer", colorToken: color.onBusinessContainer)
             ]
         ]
     }

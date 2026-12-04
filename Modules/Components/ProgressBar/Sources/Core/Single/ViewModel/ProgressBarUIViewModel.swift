@@ -6,6 +6,7 @@
 //  Copyright © 2025 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import SwiftUI
 import SparkTheming
 
@@ -68,3 +69,4 @@ class ProgressBarUIViewModel: ProgressBarViewModel {
         self.indicatorIsHidden = self.getIsIndicatorHiddenUseCase.execute(value: value)
     }
 }
+#endif

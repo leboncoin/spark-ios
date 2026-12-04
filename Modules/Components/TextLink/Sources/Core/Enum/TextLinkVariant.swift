@@ -6,7 +6,7 @@
 //  Copyright © 2025 Leboncoin. All rights reserved.
 //
 
-import UIKit
+import SwiftUI
 
 /// A text link variant is used to distinguish between different design and appearance options.
 public enum TextLinkVariant: CaseIterable {

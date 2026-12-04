@@ -6,6 +6,7 @@
 //  Copyright © 2023 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import UIKit
 import Combine
 import SwiftUI
@@ -491,3 +492,4 @@ private extension UIControl {
         }
     }
 }
+#endif

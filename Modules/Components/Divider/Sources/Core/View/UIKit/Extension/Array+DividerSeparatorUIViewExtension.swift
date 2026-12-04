@@ -6,6 +6,7 @@
 //  Copyright © 2025 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import SparkTheming
 
 extension Array where Element == DividerSeparatorUIView {
@@ -34,3 +35,4 @@ extension Array where Element == DividerSeparatorUIView {
         }
     }
 }
+#endif

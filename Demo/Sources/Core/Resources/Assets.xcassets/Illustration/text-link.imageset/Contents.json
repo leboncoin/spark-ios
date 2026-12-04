@@ -1,7 +1,7 @@
 {
   "images" : [
     {
-      "filename" : "Textlink.png",
+      "filename" : "textlink.png",
       "idiom" : "universal"
     },
     {
@@ -11,7 +11,7 @@
           "value" : "dark"
         }
       ],
-      "filename" : "Textlink 1.png",
+      "filename" : "textlink.svg",
       "idiom" : "universal"
     }
   ],

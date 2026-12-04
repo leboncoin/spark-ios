@@ -6,6 +6,7 @@
 //  Copyright © 2024 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import Foundation
 import SparkTheming
 
@@ -57,3 +58,4 @@ final class TextEditorUIViewModel: TextInputUIViewModel {
         self.updateVerticalSpacingCounter += 1
     }
 }
+#endif

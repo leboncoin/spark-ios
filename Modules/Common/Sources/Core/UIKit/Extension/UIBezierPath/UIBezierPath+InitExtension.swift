@@ -6,6 +6,7 @@
 //  Copyright © 2025 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import UIKit
 
 extension UIBezierPath {
@@ -135,3 +136,4 @@ extension UIBezierPath {
         path.close()
     }
 }
+#endif

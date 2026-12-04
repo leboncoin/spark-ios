@@ -7,11 +7,28 @@
 //
 
 import SwiftUI
+#if os(iOS)
 import UIKit
+#endif
 @_spi(SI_SPI) import SparkCommon
 import SparkTheming
 import SparkComponentSpinner
 
+#if os(macOS)
+struct FileUploadPreviewImageViewer: View {
+
+    // MARK: - Properties
+
+    let url: URL
+
+    // MARK: - View
+
+    var body: some View {
+        Text("Not available on macOS")
+    }
+}
+
+#else
 struct FileUploadPreviewImageViewer: View {
 
     // MARK: - Properties
@@ -274,3 +291,4 @@ extension ZoomableImageView: UIScrollViewDelegate {
         self.centerImage()
     }
 }
+#endif

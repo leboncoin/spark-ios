@@ -8,6 +8,20 @@
 
 import SwiftUI
 
+// MARK: - Type Alias
+
+#if os(iOS)
+public typealias SparkImpactFeedbackStyle = UIImpactFeedbackGenerator.FeedbackStyle
+#else
+public enum SparkImpactFeedbackStyle: Sendable {
+    case light
+    case medium
+    case heavy
+    case soft
+    case rigid
+}
+#endif
+
 public struct SparkSensoryFeedback: Equatable, Sendable {
 
     // MARK: - Static
@@ -29,7 +43,7 @@ public struct SparkSensoryFeedback: Equatable, Sendable {
     ///
     /// Not all platforms will play different feedback for different weights and
     /// intensities of impact.
-    public static func impact(style: UIImpactFeedbackGenerator.FeedbackStyle = .medium, intensity: Double? = 1.0) -> SparkSensoryFeedback {
+    public static func impact(style: SparkImpactFeedbackStyle = .medium, intensity: Double? = 1.0) -> SparkSensoryFeedback {
         return .init(style: style, intensity: intensity)
     }
 
@@ -55,13 +69,13 @@ public struct SparkSensoryFeedback: Equatable, Sendable {
     // MARK: - Properties
 
     private let id = UUID()
-    fileprivate let style: UIImpactFeedbackGenerator.FeedbackStyle?
+    fileprivate let style: SparkImpactFeedbackStyle?
     fileprivate let intensity: Double?
 
     // MARK: - Initialization
 
     private init(
-        style: UIImpactFeedbackGenerator.FeedbackStyle? = nil,
+        style: SparkImpactFeedbackStyle? = nil,
         intensity: Double? = nil
     ) {
         self.style = style
@@ -85,7 +99,7 @@ public struct SparkSensoryFeedback: Equatable, Sendable {
 
 // MARK: - FeedbackStyle Extension
 
-private extension UIImpactFeedbackGenerator.FeedbackStyle {
+private extension SparkImpactFeedbackStyle {
 
     var sensoryImpactParameters: (weight: SensoryFeedback.Weight, intensity: Double) {
         return switch self {

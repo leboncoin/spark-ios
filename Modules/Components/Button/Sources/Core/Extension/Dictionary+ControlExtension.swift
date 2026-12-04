@@ -6,6 +6,7 @@
 //  Copyright © 2026 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import UIKit
 
 extension Dictionary where Key == UInt {
@@ -53,3 +54,4 @@ extension Dictionary where Key == UInt {
         self.removeValue(forKey: state.rawValue)
     }
 }
+#endif

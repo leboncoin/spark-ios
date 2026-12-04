@@ -7,7 +7,7 @@
 //
 
 import Foundation
-import UIKit
+import SwiftUI
 
 // sourcery: AutoMockable, AutoMockTest
 protocol TextLinkGetUnderlineStyleUseCaseable {

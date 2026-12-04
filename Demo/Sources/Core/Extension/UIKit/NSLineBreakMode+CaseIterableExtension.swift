@@ -6,7 +6,11 @@
 //  Copyright © 2025 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import UIKit
+#else
+import AppKit
+#endif
 
 extension NSLineBreakMode: @retroactive CaseIterable, @retroactive CustomStringConvertible {
 

@@ -7,7 +7,6 @@
 //
 
 import SparkTheming
-import UIKit
 import SwiftUI
 
 struct SparkColors: Colors {

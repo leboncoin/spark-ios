@@ -8,16 +8,28 @@
 
 import SwiftUI
 
-extension View {
+// MARK: - View Modifier
 
-    func illustrationStyle() -> some View {
+private struct IllustrationStyleViewModifier: ViewModifier {
+
+    // MARK: - View
+
+    func body(content: Content) -> some View {
         ZStack {
             Image(.placeholder)
                 .resizable()
                 .aspectRatio(contentMode: .fit)
 
-            self.frame(width: 50, height: 50)
+            content.frame(width: 50, height: 50)
         }
     }
+}
 
+// MARK: - View Extension
+
+extension View {
+
+    func illustrationStyle() -> some View {
+        self.modifier(IllustrationStyleViewModifier())
+    }
 }

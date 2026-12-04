@@ -7,7 +7,7 @@
 //
 
 import Foundation
-import UIKit
+import SwiftUI
 
 // sourcery: AutoMockable, AutoMockTest
 @available(*, deprecated, message: "Not used by the new SparkTextLink or SparkUITextLink")

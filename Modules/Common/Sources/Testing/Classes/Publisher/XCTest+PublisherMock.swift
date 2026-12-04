@@ -6,6 +6,7 @@
 //  Copyright © 2023 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import XCTest
 import Combine
 
@@ -157,3 +158,4 @@ private extension XCTest {
         return "Wrong \(mock.name) sink \(type.rawValue) value on \(function) function, \(file) file, line \(line)"
     }
 }
+#endif

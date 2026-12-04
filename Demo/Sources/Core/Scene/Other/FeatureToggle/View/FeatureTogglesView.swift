@@ -22,11 +22,19 @@ struct FeatureTogglesView: View {
         case rebranding
         case visualIdentification
 
+        var name: String {
+            return switch self {
+            case .appearance: .featureToggleAppearance
+            case .rebranding: .featureToggleRebranding
+            case .visualIdentification: .featureToggleVisualIdentification
+            }
+        }
+
         var description: String {
             return switch self {
-            case .appearance: "Replace some properties on components (Intent, variant, ...) to the new appearance property."
-            case .rebranding: "Use the rebranded tokens/components/...."
-            case .visualIdentification: "Apply a colored background on Spark components (the colors differ between UIKit and SwiftUI)."
+            case .appearance: .featureToggleAppearanceDescription
+            case .rebranding: .featureToggleRebrandingDescription
+            case .visualIdentification: .featureToggleVisualIdentificationDescription
             }
         }
     }
@@ -62,7 +70,7 @@ struct FeatureTogglesView: View {
 
             // External Feature Toggles Section
             if !self.featureToggles.items.isEmpty {
-                Section(header: Text("External Toggles")) {
+                Section(header: Text(String.featureToggleExternal)) {
                     ForEach(self.featureToggles.items) { toggle in
 
                         self.button(

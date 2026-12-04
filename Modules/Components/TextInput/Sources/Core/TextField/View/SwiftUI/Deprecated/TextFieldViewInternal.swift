@@ -6,6 +6,7 @@
 //  Copyright © 2024 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import SwiftUI
 @_spi(SI_SPI) import SparkCommon
 import SparkTheming
@@ -158,3 +159,4 @@ private enum Constants {
     static let clearButtonImageName = "multiply.circle.fill"
     static let clearButtonLabelKey: LocalizedStringKey = "accessibility_clear_button_label"
 }
+#endif

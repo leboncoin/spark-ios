@@ -6,7 +6,11 @@
 //  Copyright © 2025 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import UIKit
+#else
+import AppKit
+#endif
 import SwiftUI
 
 struct RainbowColors: Colors {
@@ -161,13 +165,21 @@ private struct RainbowColorToken: ColorToken {
 
     // MARK: - Properties
 
+    #if os(iOS)
     var uiColor: UIColor
+    #endif
     var color: Color
 
     // MARK: - Initialization
 
+    #if os(iOS)
     init(color: UIColor) {
         self.uiColor = color
         self.color = .init(uiColor: color)
     }
+    #else
+    init(color: NSColor) {
+        self.color = .init(nsColor: color)
+    }
+    #endif
 }

@@ -6,6 +6,7 @@
 //  Copyright © 2023 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import UIKit
 
 @_spi(SI_SPI) public extension UIEdgeInsets {
@@ -27,3 +28,4 @@ import UIKit
         self = .init(top: vertical, left: horizontal, bottom: vertical, right: horizontal)
     }
 }
+#endif

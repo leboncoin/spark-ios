@@ -19,16 +19,11 @@ struct BorderView: View {
     // MARK: - View
 
     var body: some View {
-        List(self.viewModel.sectionViewModels, id: \.self) { sectionViewModel in
-            Section(header: Text(sectionViewModel.name)) {
-                ForEach(sectionViewModel.itemViewModels, id: \.self) { itemViewModel in
-                    BorderItemView(viewModel: itemViewModel)
-                }
-            }
+        ThemeTokenListView(title: .themeBorder, sections: self.viewModel.sections) {
+            BorderItemView(viewModel: $0)
         }
         .onChange(of: self.theme, initial: true) {
             self.viewModel.theme = self.theme.value
         }
-        .navigationBarTitle("Border")
     }
 }

@@ -6,6 +6,7 @@
 //  Copyright © 2026 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import SwiftUI
 import UIKit
 import Testing
@@ -115,3 +116,4 @@ private extension View {
         }
     }
 }
+#endif

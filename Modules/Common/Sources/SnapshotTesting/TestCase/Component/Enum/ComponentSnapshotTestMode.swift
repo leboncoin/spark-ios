@@ -6,6 +6,7 @@
 //  Copyright © 2023 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import UIKit
 
 /// The appearance mode used to render a snapshot.
@@ -38,3 +39,4 @@ import UIKit
         return self.rawValue
     }
 }
+#endif

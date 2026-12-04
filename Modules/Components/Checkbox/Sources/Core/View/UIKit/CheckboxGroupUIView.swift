@@ -6,6 +6,7 @@
 //  Copyright © 2023 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import Combine
 import SwiftUI
 import UIKit
@@ -385,3 +386,4 @@ extension CheckboxGroupUIView {
         self.checkboxes.forEach { $0.intent = self.intent }
     }
 }
+#endif

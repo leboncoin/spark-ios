@@ -6,6 +6,7 @@
 //  Copyright © 2025 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 @testable import SparkComponentIcon
 import SparkTheming
 @_spi(SI_SPI) import SparkThemingTesting
@@ -43,3 +44,4 @@ import SparkTheming
         }
     }
 }
+#endif

@@ -24,6 +24,23 @@ struct FileUploadPreviewPDFViewer: View {
 
 // MARK: - View Representable
 
+#if os(macOS)
+private struct PDFKitViewRepresentable: NSViewRepresentable {
+
+    // MARK: - Properties
+
+    let url: URL
+
+    // MARK: - View
+
+    func makeNSView(context: Context) -> PDFView {
+        return .make(url: self.url)
+    }
+
+    func updateNSView(_ nsView: PDFView, context: Context) {
+    }
+}
+#else
 private struct PDFKitViewRepresentable: UIViewRepresentable {
 
     // MARK: - Properties
@@ -32,13 +49,25 @@ private struct PDFKitViewRepresentable: UIViewRepresentable {
 
     // MARK: - View
 
-    func makeUIView(context: UIViewRepresentableContext<PDFKitViewRepresentable>) -> PDFView {
-        let pdfView = PDFView()
-        pdfView.document = PDFDocument(url: self.url)
-        pdfView.autoScales = true
-        return pdfView
+    func makeUIView(context: Context) -> PDFView {
+        return .make(url: self.url)
     }
 
-    func updateUIView(_ uiView: PDFView, context: UIViewRepresentableContext<PDFKitViewRepresentable>) {
+    func updateUIView(_ uiView: PDFView, context: Context) {
+    }
+}
+#endif
+
+// MARK: - Extension
+
+private extension PDFView {
+
+    // MARK: - Methods
+
+    static func make(url: URL) -> PDFView {
+        let pdfView = PDFView()
+        pdfView.document = PDFDocument(url: url)
+        pdfView.autoScales = true
+        return pdfView
     }
 }

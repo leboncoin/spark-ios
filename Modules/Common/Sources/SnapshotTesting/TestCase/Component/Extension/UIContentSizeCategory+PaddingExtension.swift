@@ -6,6 +6,7 @@
 //  Copyright © 2026 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import UIKit
 
 extension UIContentSizeCategory {
@@ -28,3 +29,4 @@ extension UIContentSizeCategory {
         }
     }
 }
+#endif

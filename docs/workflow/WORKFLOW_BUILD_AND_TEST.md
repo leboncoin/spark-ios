@@ -44,7 +44,7 @@ This workflow runs automatically and manually:
 
 See [GitHub Action Detect Changes Script](../script/SCRIPT_GITHUB_ACTION_DETECT_CHANGES.md) for details.
 
-| Changed files | Build | Tests | Build Demo App |
+| Changed files | Build | Tests | Build Demo App (iOS + macOS) |
 |---|---|---|---|
 | `Modules/Theming`, `Modules/Common`, `.tools`, `Package.swift`, `Package.resolved`, `Makefile`, the detect changes script, this workflow | ✅ | ✅ all | ✅ |
 | `Modules/Components/<X>` | ✅ | ✅ `<X>` + components depending on `<X>` (transitively) | ✅ |
@@ -97,12 +97,25 @@ To check locally: `CHANGED_FILES="Modules/Components/Badge/Sources/Core/A.swift"
 4. **Build** - Executes `make build-demo-app` to build the demo app scheme for the iOS Simulator (`iPhone 17`, `OS=26.2`)
 5. **Upload xcresult file** - On failure, uploads the `.xcresult` bundle as an artifact (`actions/upload-artifact@v6`), retained for 15 days
 
+### 5. Build macOS Demo App Job
+
+**Name**: Build macOS Demo App
+**Runner**: macos-26
+**Condition**: same as the Build Demo App job (`run_demo`)
+
+**Steps**:
+1. **Select Xcode** - Configures Xcode 26.6
+2. **Checkout Action** - Checks out the repository using `actions/checkout@v6`
+3. **Run xcodegen** - Uses `xavierLowmiller/xcodegen-action@1.2.2` to generate the Xcode project from `project.yml`
+4. **Build** - Executes `make build-macos-demo-app` to build the demo app scheme for macOS (`platform=macOS`)
+5. **Upload xcresult file** - On failure, uploads the `SparkDemoApp-macOS.xcresult` bundle as an artifact (`actions/upload-artifact@v6`), retained for 15 days
+
 ## Notes
 
 - All jobs run in parallel on macOS 26 runners
 - Each job independently sets up Xcode; the Build, Unit Test, and Snapshot Test jobs also set up Swift
 - Test jobs have a 15-minute timeout to prevent hanging
-- The Build Demo App job uploads the xcresult bundle as an artifact only when the build fails, to help diagnose the failure
+- The Build Demo App and Build macOS Demo App jobs upload the xcresult bundle as an artifact only when the build fails, to help diagnose the failure
 - Runner information is available at:
   - General: https://github.com/actions/runner-images
   - macOS-specific: https://github.com/actions/runner-images/tree/main/images/macos
@@ -113,7 +126,7 @@ This workflow automatically runs on all pull requests to ensure code quality. It
 - All packages build successfully
 - All unit tests pass
 - All snapshot tests pass
-- The demo app builds successfully
+- The demo app builds successfully (iOS and macOS)
 
 **Automatic Execution**:
 - Runs when a pull request is opened
@@ -126,4 +139,4 @@ This workflow automatically runs on all pull requests to ensure code quality. It
 ## Related Files
 
 - `.script/github-action-detect-changes.swift` - Decides which jobs must run
-- `Makefile` - Contains the `build`, `test-unit`, `test-snapshots`, and `build-demo-app` targets
+- `Makefile` - Contains the `build`, `test-unit`, `test-snapshots`, and `build-demo-app` and `build-macos-demo-app` targets

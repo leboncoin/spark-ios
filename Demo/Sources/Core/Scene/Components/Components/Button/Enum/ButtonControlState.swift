@@ -7,7 +7,9 @@
 //
 
 import Foundation
+#if os(iOS)
 import UIKit
+#endif
 
 enum ButtonControlState: String, CaseIterable {
     case normal
@@ -17,6 +19,7 @@ enum ButtonControlState: String, CaseIterable {
 
     // MARK: - Properties
 
+    #if os(iOS)
     var toUIControlState: UIControl.State {
         switch self {
         case .normal: .normal
@@ -25,4 +28,5 @@ enum ButtonControlState: String, CaseIterable {
         case .selected: .selected
         }
     }
+    #endif
 }

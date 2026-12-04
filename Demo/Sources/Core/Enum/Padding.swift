@@ -9,6 +9,7 @@
 import SwiftUI
 
 enum Padding: CGFloat {
+    case xxSmall = 2
     case xSmall = 4
     case small = 8
     case medium = 16
@@ -46,6 +47,7 @@ struct PaddingViewModifier: ViewModifier {
 
 // MARK: - UIKit Extension
 
+#if os(iOS)
 extension UIEdgeInsets {
 
     init(topPadding: Padding? = nil, leftPadding: Padding? = nil, bottomPadding: Padding? = nil, rightPadding: Padding? = nil) {
@@ -82,3 +84,4 @@ extension CGFloat {
         self.init(padding.rawValue)
     }
 }
+#endif

@@ -6,6 +6,7 @@
 //  Copyright © 2023 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 @testable import SparkComponentProgressBar
 @_spi(SI_SPI) import SparkThemingTesting
 import SparkTheming
@@ -25,3 +26,4 @@ extension ProgressBarColorsDeprecated {
         )
     }
 }
+#endif

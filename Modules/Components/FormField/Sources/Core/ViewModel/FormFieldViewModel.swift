@@ -8,7 +8,6 @@
 
 import Combine
 import SwiftUI
-import UIKit
 import SparkTheming
 @_spi(SI_SPI) import SparkCommon
 

@@ -6,6 +6,7 @@
 //  Copyright © 2025 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import UIKit
 import SparkTheming
 @_spi(SI_SPI) import SparkCommon
@@ -246,3 +247,4 @@ private extension CALayer {
         self.add(fullRotation, forKey: Animation.layerKey)
     }
 }
+#endif

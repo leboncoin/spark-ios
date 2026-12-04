@@ -25,8 +25,10 @@ struct SwitchGetImagesStateUseCase: SwitchGetImagesStateUseCaseable {
     ) -> SwitchImagesState {
         let currentImage: ImageEither
         switch images {
+        #if os(iOS)
         case .left(let images):
             currentImage = .left(isOn ? images.on : images.off)
+        #endif
         case .right(let images):
             currentImage = .right(isOn ? images.on : images.off)
         }

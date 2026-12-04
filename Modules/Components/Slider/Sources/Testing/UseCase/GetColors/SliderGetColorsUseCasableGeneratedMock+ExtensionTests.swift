@@ -6,6 +6,7 @@
 //  Copyright © 2023 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import Foundation
 @testable import SparkComponentSlider
 
@@ -19,3 +20,4 @@ extension SliderGetColorsUseCasableDeprecatedGeneratedMock {
         return mock
     }
 }
+#endif

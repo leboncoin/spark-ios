@@ -6,6 +6,7 @@
 //  Copyright © 2023 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import UIKit
 
 enum SnapshotTraitsBuilder {
@@ -22,3 +23,4 @@ enum SnapshotTraitsBuilder {
         ])
     }
 }
+#endif

@@ -6,6 +6,7 @@
 //  Copyright © 2023 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import Foundation
 @testable import SparkComponentSwitch
 
@@ -23,3 +24,4 @@ extension SwitchToggleState {
         )
     }
 }
+#endif

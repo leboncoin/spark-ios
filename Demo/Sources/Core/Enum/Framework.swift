@@ -10,6 +10,13 @@ enum Framework: String, CaseIterable, Hashable {
     case swiftUI
     case uiKit
 
+    // MARK: - Static Properties
+
+    /// UIKit is not available on macOS.
+    static var allCases: [Framework] {
+        OperatingSystem.value(iOS: [.swiftUI, .uiKit], macOS: [.swiftUI])
+    }
+
     // MARK: - Properties
 
     var isSwiftUI: Bool {
@@ -21,16 +28,16 @@ enum Framework: String, CaseIterable, Hashable {
     }
 
     var name: String {
-        switch self {
+        return switch self {
         case .uiKit: "UIKit"
-        case .swiftUI: "SwiftUI"
+        case .swiftUI: OperatingSystem.value(iOS: "SwiftUI", macOS: String.components)
         }
     }
 
     var icon: String {
-        switch self {
+        return switch self {
         case .uiKit: "u.circle"
-        case .swiftUI: "s.circle"
+        case .swiftUI: OperatingSystem.value(iOS: "s.circle", macOS: "shippingbox")
         }
     }
 }

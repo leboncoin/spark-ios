@@ -6,6 +6,7 @@
 //  Copyright © 2025 Leboncoin. All rights reserved.
 //
 
+#if os(iOS)
 import UIKit
 @_spi(SI_SPI) import SparkCommon
 import SparkTheming
@@ -223,3 +224,4 @@ public final class SparkUIProgressBarIndeterminate: ProgressBarContainerUIView {
         self.layoutIfNeeded()
     }
 }
+#endif

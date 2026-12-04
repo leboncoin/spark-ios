@@ -7,7 +7,6 @@
 //
 
 import SwiftUI
-import UIKit
 
 /// The TypographyFontStyle used by SwiftUI and UIKit
 @frozen public enum TypographyFontStyle: CaseIterable {

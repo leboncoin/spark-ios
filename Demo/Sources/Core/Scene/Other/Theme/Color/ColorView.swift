@@ -19,14 +19,15 @@ struct ColorView: View {
     // MARK: - View
 
     var body: some View {
-        List(self.viewModel.sectionViewModels, id: \.name) { sectionViewModel in
-            NavigationLink(sectionViewModel.name) {
-                ColorSectionView(viewModel: sectionViewModel)
-            }
+        ThemeTokenListView(
+            title: .themeColors,
+            sections: self.viewModel.sections,
+            isSearchable: true
+        ) {
+            ColorItemView(viewModel: $0)
         }
         .onChange(of: self.theme, initial: true) {
             self.viewModel.theme = self.theme.value
         }
-        .navigationBarTitle("Color")
     }
 }
