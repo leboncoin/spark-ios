@@ -2,6 +2,56 @@
 
 ## [Unreleased]
 
+## [2.6.0]
+
+_04/12/2026_
+
+### 💥 Breaking Changes
+
+#### Popover Component
+- Removed `PopoverBackgroundView` and `PopoverBackgroundConfiguration`: the UIKit `PopoverViewController` now always uses the system background ([#1160](https://github.com/leboncoin/spark-ios/pull/1160))
+
+### ✨ New Features
+
+#### DotsIndicator Component
+- Added the SwiftUI DotsIndicator component with sizes, intents and tap interactions ([#1163](https://github.com/leboncoin/spark-ios/pull/1163))
+
+#### SelectionControls Component
+- Added the SwiftUI RadioCard and RadioCardGroup components ([#1167](https://github.com/leboncoin/spark-ios/pull/1167))
+- Added the SwiftUI CheckboxCard and CheckboxCardGroup components, and the error intent on the cards ([#1168](https://github.com/leboncoin/spark-ios/pull/1168))
+
+#### Icon Component
+- Added the `ai` intent ([#1158](https://github.com/leboncoin/spark-ios/pull/1158))
+
+### 🚀 Improvements
+
+#### Icon Component
+- Migrated the SwiftUI icon to `IconToken` exposed through `theme.component.icon` and view modifiers ([#1158](https://github.com/leboncoin/spark-ios/pull/1158))
+
+#### Popover Component
+- Replaced the use cases and view models with `PopoverToken` and view modifiers, and added the `sparkPopover` modifier (the legacy `popover(theme:intent:...)` is deprecated) ([#1160](https://github.com/leboncoin/spark-ios/pull/1160))
+
+#### Chip Component
+- Rebranded the chip with the support intent, the pressed scale animation and the extra content color ([#1166](https://github.com/leboncoin/spark-ios/pull/1166))
+- Migrated the SwiftUI chip to the token and view modifiers architecture ([#1166](https://github.com/leboncoin/spark-ios/pull/1166))
+
+#### Components
+- Replaced the animation constants with the Animation token ([#1164](https://github.com/leboncoin/spark-ios/pull/1164))
+
+### 📚 Documentation
+
+- Clarified the sourcery command usage ([#1161](https://github.com/leboncoin/spark-ios/pull/1161))
+
+### 🔧 Infrastructure & CI/CD
+
+- Renamed the snapshot scenario test cases to readable names and re-recorded the snapshots ([#1169](https://github.com/leboncoin/spark-ios/pull/1169))
+
+### 🧹 Chores
+
+- Asked to create the GitHub pull request in the spark-push skill ([#1159](https://github.com/leboncoin/spark-ios/pull/1159))
+- Added the spark-jira-ticket skill ([#1162](https://github.com/leboncoin/spark-ios/pull/1162))
+- Updated the spark-create-component skill for SwiftUI-only components with tokens ([#1165](https://github.com/leboncoin/spark-ios/pull/1165))
+
 ## [2.5.0]
 
 _18/11/2026_
@@ -240,8 +290,9 @@ _27/03/2025_
 
 <!-- Links -->
 
-[Unreleased]: https://github.com/leboncoin/spark-ios/compare/2.5.0...HEAD
+[Unreleased]: https://github.com/leboncoin/spark-ios/compare/2.6.0...HEAD
 
+[2.6.0]: https://github.com/leboncoin/spark-ios/compare/2.5.0...2.6.0
 [2.5.0]: https://github.com/leboncoin/spark-ios/compare/2.4.0...2.5.0
 [2.4.0]: https://github.com/leboncoin/spark-ios/compare/2.3.0...2.4.0
 [2.3.0]: https://github.com/leboncoin/spark-ios/compare/2.2.1...2.3.0
