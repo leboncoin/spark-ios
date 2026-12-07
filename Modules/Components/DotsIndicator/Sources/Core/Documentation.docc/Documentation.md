@@ -12,6 +12,12 @@ The Dots Indicator shows the current page in a sequence of pages (carousel, onbo
 
 By default, the dots indicator is not interactive. Only the **large** size can have the **tap interaction**: tapping on the leading half shows the previous page and tapping on the trailing half shows the next page.
 
+The dots indicator can also:
+- **Follow the swipe**: with a *position* (the page index plus the fraction of the swipe, `2.53` for example), the active dot narrows and the next dot widens with the drag.
+- **Be automatic**: with an *interval*, the indicator sets the next page after each interval. The ``DotsIndicatorLoop`` sets the page after the last page (**stop** by default, **restart** or **reverse**). The timer can be paused and never runs while VoiceOver is on or the scene is not active.
+
+> Important: With the automatic mode, always display a visible control to pause and resume the automatic change (WCAG 2.2.2).
+
 ### Implementation
 
 - On SwiftUI, you need to use the ``SparkDotsIndicator`` View.
@@ -29,6 +35,12 @@ By default, the dots indicator is not interactive. Only the **large** size can h
 | Support (default) | Surface |
 |:---:|:---:|
 | ![DotsIndicator rendering with support intent.](dotsIndicator_intent_support.png) | ![DotsIndicator rendering with surface intent.](dotsIndicator_intent_surface.png) |
+
+#### Follows the swipe
+
+| Position 2.5 |
+|:---:|
+| ![DotsIndicator rendering with a position of 2.5.](dotsIndicator_position.png) |
 
 #### States
 

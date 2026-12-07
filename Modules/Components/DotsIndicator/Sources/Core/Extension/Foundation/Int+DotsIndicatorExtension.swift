@@ -93,4 +93,38 @@ extension Int {
     func isDotFrameReported(selectedPage: Int, numberOfPages: Int) -> Bool {
         self == 0 || self == numberOfPages - 1 || self == selectedPage
     }
+
+    /// Returns the next page requested by the automatic mode (the current page is *self*)
+    /// and the direction after this page.
+    ///
+    /// - Parameters:
+    ///   - numberOfPages: The number of pages.
+    ///   - loop: The loop mode.
+    ///   - isForward: The current direction (only used by the **reverse** loop).
+    /// - Returns: **nil** when no page must be requested: **stop** loop on the last page, or one page or less.
+    func dotsIndicatorAutoStep(
+        numberOfPages: Int,
+        loop: DotsIndicatorLoop,
+        isForward: Bool
+    ) -> (page: Int, isForward: Bool)? {
+        guard numberOfPages > 1 else {
+            return nil
+        }
+
+        let last = numberOfPages - 1
+        let page = self.clampedPage(numberOfPages: numberOfPages)
+
+        switch loop {
+        case .stop:
+            return page < last ? (page + 1, true) : nil
+        case .restart:
+            return (page < last ? page + 1 : 0, true)
+        case .reverse:
+            if isForward {
+                return page < last ? (page + 1, true) : (page - 1, false)
+            } else {
+                return page > 0 ? (page - 1, false) : (page + 1, true)
+            }
+        }
+    }
 }

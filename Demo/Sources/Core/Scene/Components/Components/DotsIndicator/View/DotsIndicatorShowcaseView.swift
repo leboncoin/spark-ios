@@ -49,6 +49,7 @@ private extension DotsIndicatorShowcaseView {
     @ViewBuilder
     func propertiesView() -> some View {
         self.contentPropertiesView()
+        self.automaticPropertiesView()
         self.stylePropertiesView()
         self.statePropertiesView()
     }
@@ -79,6 +80,37 @@ private extension DotsIndicatorShowcaseView {
             keyPath: \.isInteractive,
             values: [false, true],
             valueName: Self.boolName
+        )
+
+        // Position
+        self.property(
+            title: .dotsIndicatorPositionTitle,
+            description: .dotsIndicatorPositionDescription,
+            model: Model(isFollowingSwipe: true),
+            keyPath: \.position,
+            values: [0, 1.25, 2.5, 4],
+            valueName: { String(format: "%.2f", $0) }
+        )
+    }
+
+    @ViewBuilder
+    func automaticPropertiesView() -> some View {
+        // Automatic
+        self.property(
+            title: .dotsIndicatorAutomaticTitle,
+            description: .dotsIndicatorAutomaticDescription,
+            keyPath: \.isAutomatic,
+            values: [false, true],
+            valueName: Self.boolName
+        )
+
+        // Loop
+        self.property(
+            title: .dotsIndicatorLoopTitle,
+            description: .dotsIndicatorLoopDescription,
+            model: Model(isAutomatic: true),
+            keyPath: \.loop,
+            values: DotsIndicatorLoop.allCases
         )
     }
 
@@ -139,7 +171,7 @@ private extension DotsIndicatorShowcaseView {
             values: { values ?? [$0] },
             valueName: valueName,
             componentView: { value in
-                DotsIndicatorShowcaseComponentView(model: model.with(keyPath, value))
+                DotsIndicatorShowcaseStatefulComponentView(model: model.with(keyPath, value))
             },
             code: { value in
                 let model = model.with(keyPath, value)
@@ -150,5 +182,28 @@ private extension DotsIndicatorShowcaseView {
 
     static func boolName(_ value: Bool) -> String {
         value ? .yes : .no
+    }
+}
+
+// MARK: - Stateful Component View
+
+/// Keep the model of a property value in a *State*:
+/// the current page set by the timer or the interaction is not lost when the property view is rendered again.
+private struct DotsIndicatorShowcaseStatefulComponentView: View {
+
+    // MARK: - Properties
+
+    @State private var model: DotsIndicatorShowcaseModel
+
+    // MARK: - Initialization
+
+    init(model: DotsIndicatorShowcaseModel) {
+        self._model = State(initialValue: model)
+    }
+
+    // MARK: - View
+
+    var body: some View {
+        DotsIndicatorShowcaseComponentView(model: self.model)
     }
 }
