@@ -22,6 +22,7 @@ final class CheckboxCardShowcaseModel: ComponentShowcaseModel {
     var selection: Set<Int> = [0]
     var isDescription: Bool = true
     var isAddon: Bool = false
+    var isSlot: Bool = false
     var isLastCardDisabled: Bool = false
 
     // MARK: - Initialization
@@ -81,6 +82,7 @@ final class CheckboxCardShowcaseModel: ComponentShowcaseModel {
         self.selection = model.selection
         self.isDescription = model.isDescription
         self.isAddon = model.isAddon
+        self.isSlot = model.isSlot
         self.isLastCardDisabled = model.isLastCardDisabled
     }
 }

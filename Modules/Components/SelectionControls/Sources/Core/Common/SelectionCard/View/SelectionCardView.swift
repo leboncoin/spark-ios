@@ -11,26 +11,27 @@ import SwiftUI
 
 /// The internal container shared by the selection cards (``SparkRadioCard`` and ``SparkCheckboxCard``).
 ///
-/// It displays the control (radio or checkbox), the title, the optional description and the optional addon,
-/// and manages the styling of the card (intent, selected, pressed, disabled) from the ``SelectionCardToken``.
-struct SelectionCardView<Control, Addon>: View where Control: View, Addon: View {
+/// It displays the control (radio or checkbox) and either the title, the optional description and the optional addon,
+/// or a custom content (one slot). It manages the styling of the card (intent, selected, pressed, disabled) from the ``SelectionCardToken``.
+struct SelectionCardView<Control, Content>: View where Control: View, Content: View {
 
     // MARK: - Properties
 
     private let orientation: SelectionCardOrientation
     private let intent: SelectionControlsIntent
     private let isControlHidden: Bool
-    private let title: String
+    private let title: String?
     private let description: String?
     private let isSelected: Bool
     private let isPressed: Bool
     private let control: () -> Control
-    private let addon: () -> Addon
+    private let content: () -> Content
 
     @Environment(\.theme) private var theme
 
     // MARK: - Initialization
 
+    /// Creates the card with a title, an optional description and an addon (displayed under the description).
     init(
         orientation: SelectionCardOrientation,
         intent: SelectionControlsIntent,
@@ -40,7 +41,7 @@ struct SelectionCardView<Control, Addon>: View where Control: View, Addon: View 
         isSelected: Bool,
         isPressed: Bool,
         @ViewBuilder control: @escaping () -> Control,
-        @ViewBuilder addon: @escaping () -> Addon
+        @ViewBuilder addon: @escaping () -> Content
     ) {
         self.orientation = orientation
         self.intent = intent
@@ -50,7 +51,28 @@ struct SelectionCardView<Control, Addon>: View where Control: View, Addon: View 
         self.isSelected = isSelected
         self.isPressed = isPressed
         self.control = control
-        self.addon = addon
+        self.content = addon
+    }
+
+    /// Creates the card with a custom content (one slot), without title and description.
+    init(
+        orientation: SelectionCardOrientation,
+        intent: SelectionControlsIntent,
+        isControlHidden: Bool = false,
+        isSelected: Bool,
+        isPressed: Bool,
+        @ViewBuilder control: @escaping () -> Control,
+        @ViewBuilder content: @escaping () -> Content
+    ) {
+        self.orientation = orientation
+        self.intent = intent
+        self.isControlHidden = isControlHidden
+        self.title = nil
+        self.description = nil
+        self.isSelected = isSelected
+        self.isPressed = isPressed
+        self.control = control
+        self.content = content
     }
 
     // MARK: - View
@@ -88,18 +110,24 @@ struct SelectionCardView<Control, Addon>: View where Control: View, Addon: View 
 
     // MARK: - Subviews
 
+    @ViewBuilder
     private func contentView(alignment: HorizontalAlignment) -> some View {
-        VStack(alignment: alignment, spacing: self.theme.selectionCardLayout.contentSpacing) {
-            Text(self.title)
-                .selectionCardTitle()
+        if let title = self.title {
+            VStack(alignment: alignment, spacing: self.theme.selectionCardLayout.contentSpacing) {
+                Text(title)
+                    .selectionCardTitle()
 
-            if let description = self.description {
-                Text(description)
-                    .selectionCardDescription()
+                if let description = self.description {
+                    Text(description)
+                        .selectionCardDescription()
+                }
+
+                self.content()
             }
-
-            self.addon()
+            .fixedSize(horizontal: false, vertical: true)
+        } else {
+            self.content()
+                .fixedSize(horizontal: false, vertical: true)
         }
-        .fixedSize(horizontal: false, vertical: true)
     }
 }

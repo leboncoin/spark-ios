@@ -12,7 +12,8 @@ import SwiftUI
 /// A single card within a ``SparkCheckboxCardGroup``.
 ///
 /// The card displays a checkbox (can be hidden with ``sparkCheckboxCardIsCheckboxHidden(_:)``),
-/// a title, an optional description and an optional addon.
+/// a title, an optional description and an optional addon,
+/// or a custom content (one slot) instead of the title, the description and the addon.
 /// Each card must have a unique tag value that identifies it in the group.
 ///
 /// > The card is only displayed inside a ``SparkCheckboxCardGroup``.
@@ -25,7 +26,7 @@ import SwiftUI
 /// ## Accessibility
 ///
 /// The card is a button, with an accessibility value (*selected* / *not selected*).
-/// The title, the description and the addon are combined in the label of the button.
+/// The title, the description and the addon (or the custom content) are combined in the label of the button.
 /// If the addon is decorative (logo, icon, ...), hide it with `.accessibilityHidden(true)`,
 /// otherwise set an `accessibilityLabel` on it (an `Image(systemName:)` is read with its symbol name).
 ///
@@ -45,6 +46,18 @@ import SwiftUI
 /// }
 /// ```
 ///
+/// ### With a custom content (one slot)
+///
+/// ```swift
+/// SparkCheckboxCard(tag: 0) {
+///     HStack {
+///         Image("visa")
+///             .accessibilityHidden(true)
+///         Text("Carte bancaire")
+///     }
+/// }
+/// ```
+///
 /// ### With the error intent
 ///
 /// The intent is applied on the border of the card and on the control.
@@ -61,14 +74,14 @@ import SwiftUI
 ///     .disabled(true)
 /// ```
 ///
-public struct SparkCheckboxCard<Tag, Addon>: View where Tag: Hashable, Addon: View {
+public struct SparkCheckboxCard<Tag, Content>: View where Tag: Hashable, Content: View {
 
     // MARK: - Properties
 
     private let tag: Tag
-    private let title: String
+    private let title: String?
     private let description: String?
-    private let addon: () -> Addon
+    private let content: () -> Content
 
     @Environment(\.checkboxCardContext) private var context
     @Environment(\.checkboxCardGroup) private var group
@@ -97,7 +110,7 @@ public struct SparkCheckboxCard<Tag, Addon>: View where Tag: Hashable, Addon: Vi
         tag: Tag,
         title: String,
         description: String? = nil
-    ) where Addon == EmptyView {
+    ) where Content == EmptyView {
         self.init(
             tag: tag,
             title: title,
@@ -125,12 +138,39 @@ public struct SparkCheckboxCard<Tag, Addon>: View where Tag: Hashable, Addon: Vi
         tag: Tag,
         title: String,
         description: String? = nil,
-        @ViewBuilder addon: @escaping () -> Addon
+        @ViewBuilder addon: @escaping () -> Content
     ) {
         self.tag = tag
         self.title = title
         self.description = description
-        self.addon = addon
+        self.content = addon
+    }
+
+    /// Creates a checkbox card with a custom content (one slot), without title and description.
+    ///
+    /// - Parameters:
+    ///   - tag: A unique value that identifies this card in the group.
+    ///   - content: A view builder that creates the content of the card, displayed next to the checkbox.
+    ///
+    /// ## Example of usage
+    ///
+    /// ```swift
+    /// SparkCheckboxCard(tag: 0) {
+    ///     HStack {
+    ///         Image("visa")
+    ///             .accessibilityHidden(true)
+    ///         Text("Carte bancaire")
+    ///     }
+    /// }
+    /// ```
+    public init(
+        tag: Tag,
+        @ViewBuilder content: @escaping () -> Content
+    ) {
+        self.tag = tag
+        self.title = nil
+        self.description = nil
+        self.content = content
     }
 
     // MARK: - View
@@ -158,29 +198,48 @@ public struct SparkCheckboxCard<Tag, Addon>: View where Tag: Hashable, Addon: Vi
         return Button {
             self.group.toggle(tag)
         } label: {
-            SelectionCardView(
-                orientation: self.orientation,
-                intent: self.intent,
-                isControlHidden: self.isCheckboxHidden,
-                title: self.title,
-                description: self.description,
-                isSelected: isSelected,
-                isPressed: self.isPressed,
-                control: {
-                    SparkCheckbox(isSelected: .constant(isSelected))
-                        // The card manages the disabled opacity
-                        .environment(\.isEnabled, true)
-                        .checkboxIsPressed(self.isPressed)
-                        .allowsHitTesting(false)
-                        .accessibilityHidden(true)
-                },
-                addon: self.addon
-            )
+            self.selectionCardView(isSelected: isSelected)
         }
         // The pressed state is already animated by the card container (token animation)
         .buttonStyle(PressedButtonStyle(isPressed: self.$isPressed, animationDuration: 0))
         .accessibilityIdentifier(self.accessibilityIdentifier(tag: tag))
         .accessibilityValue(String.accessibilityValue(isSelected: isSelected))
+    }
+
+    @ViewBuilder
+    private func selectionCardView(isSelected: Bool) -> some View {
+        if let title = self.title {
+            SelectionCardView(
+                orientation: self.orientation,
+                intent: self.intent,
+                isControlHidden: self.isCheckboxHidden,
+                title: title,
+                description: self.description,
+                isSelected: isSelected,
+                isPressed: self.isPressed,
+                control: { self.control(isSelected: isSelected) },
+                addon: self.content
+            )
+        } else {
+            SelectionCardView(
+                orientation: self.orientation,
+                intent: self.intent,
+                isControlHidden: self.isCheckboxHidden,
+                isSelected: isSelected,
+                isPressed: self.isPressed,
+                control: { self.control(isSelected: isSelected) },
+                content: self.content
+            )
+        }
+    }
+
+    private func control(isSelected: Bool) -> some View {
+        SparkCheckbox(isSelected: .constant(isSelected))
+            // The card manages the disabled opacity
+            .environment(\.isEnabled, true)
+            .checkboxIsPressed(self.isPressed)
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
     }
 
     // MARK: - Getter
