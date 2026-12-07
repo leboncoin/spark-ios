@@ -29,6 +29,7 @@ struct TabShowcaseView: View {
         ComponentShowcaseView(
             name: .tabTitle,
             documentationLinks: TabDocumentationLinks(),
+            interaction: .selection { "Item \(self.model.selection)" },
             componentView: {
                 TabShowcaseComponentView(model: self.model)
             },

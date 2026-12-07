@@ -10,6 +10,7 @@ import SwiftUI
 
 /// The documentation page of a component:
 /// - the name of the component and a playground,
+/// - the optional interaction section (action or selection),
 /// - one section for each property (title, description, configuration, component and code),
 /// - the appearances (light / dark / high contrast) section,
 /// - the accessibility sizes section.
@@ -26,6 +27,7 @@ struct ComponentShowcaseView<
 
     let name: String
     let documentationLinks: any ComponentLinks
+    let interaction: ComponentShowcaseInteraction?
 
     @State private var showConfiguration = false
     @State private var webLink: ShowcaseWebLink?
@@ -42,12 +44,14 @@ struct ComponentShowcaseView<
     init(
         name: String,
         documentationLinks: any ComponentLinks,
+        interaction: ComponentShowcaseInteraction? = nil,
         @ViewBuilder componentView: @escaping () -> ComponentView,
         @ViewBuilder configurationView: @escaping () -> ConfigurationView,
         @ViewBuilder propertiesView: @escaping () -> PropertiesView
     ) {
         self.name = name
         self.documentationLinks = documentationLinks
+        self.interaction = interaction
         self.componentView = componentView
         self.configurationView = configurationView
         self.propertiesView = propertiesView
@@ -65,6 +69,14 @@ struct ComponentShowcaseView<
                         .bold()
 
                     ComponentShowcasePreviewView {
+                        self.componentView()
+                            .showcaseComponentMaxWidth()
+                    }
+                }
+
+                // Interaction
+                if let interaction {
+                    ComponentShowcaseInteractionView(interaction: interaction) {
                         self.componentView()
                             .showcaseComponentMaxWidth()
                     }

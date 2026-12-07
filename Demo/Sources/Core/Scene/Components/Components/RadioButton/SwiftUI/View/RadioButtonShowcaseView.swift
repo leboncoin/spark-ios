@@ -29,6 +29,7 @@ struct RadioButtonShowcaseView: View {
         ComponentShowcaseView(
             name: .radioButtonTitle,
             documentationLinks: RadioButtonDocumentationLinks(),
+            interaction: .selection { Self.boolName(self.model.isSelected) },
             componentView: {
                 RadioButtonShowcaseComponentView(model: self.model)
             },

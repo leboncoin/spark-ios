@@ -21,6 +21,7 @@ final class TabShowcaseModel: ComponentShowcaseModel {
     var contentType: TabShowcaseContentType = .default
     var isExtraLabel: Bool = false
     var numberOfItems: Int = 3
+    var selection: Int = 1
 
     // MARK: - Initialization
 

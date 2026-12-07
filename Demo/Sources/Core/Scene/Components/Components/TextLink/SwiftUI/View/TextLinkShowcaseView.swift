@@ -29,6 +29,7 @@ struct TextLinkShowcaseView: View {
         ComponentShowcaseView(
             name: .textLinkTitle,
             documentationLinks: TextLinkDocumentationLinks(),
+            interaction: .action,
             componentView: {
                 TextLinkShowcaseComponentView(model: self.model)
             },

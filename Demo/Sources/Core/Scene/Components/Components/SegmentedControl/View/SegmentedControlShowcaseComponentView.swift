@@ -16,16 +16,30 @@ struct SegmentedControlShowcaseComponentView: View {
 
     let model: SegmentedControlShowcaseModel
     private let theme = DemoThemes.shared.mainTheme.value
-    @State private var selection: Int = 0
+
+    private var selection: Binding<Int> {
+        Binding(
+            get: { self.model.selection },
+            set: { self.model.selection = $0 }
+        )
+    }
 
     // MARK: - View
 
     var body: some View {
-        SparkSegmentedControl(selection: self.$selection) {
+        SparkSegmentedControl(selection: self.selection) {
             ForEach(0..<self.model.numberOfItems, id: \.self) { index in
                 self.item(index)
                     .disabled(self.model.isItemDisabled && index == 1)
             }
+        }
+        .onChange(of: self.model.numberOfItems) { _, numberOfItems in
+            // Reset the selection if the selected item was removed
+            if self.model.selection >= numberOfItems { self.model.selection = 0 }
+        }
+        .onChange(of: self.model.numberOfItems) { _, numberOfItems in
+            // Reset the selection if the selected item was removed
+            if self.model.selection >= numberOfItems { self.model.selection = 0 }
         }
         .sparkTheme(self.theme)
         .sparkSegmentedControlRowLength(self.model.rowLength)

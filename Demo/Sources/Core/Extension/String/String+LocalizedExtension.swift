@@ -23,6 +23,8 @@ extension String {
     static let showDetails = String(localized: "show_details", bundle: .module)
     static let hideDetails = String(localized: "hide_details", bundle: .module)
     static let size = String(localized: "size", bundle: .module)
+    static let startAnimation = String(localized: "start_animation", bundle: .module)
+    static let stopAnimation = String(localized: "stop_animation", bundle: .module)
     static let color = String(localized: "color", bundle: .module)
     static let backgroundColor = String(localized: "background_color", bundle: .module)
     static let animation = String(localized: "animation", bundle: .module)
@@ -165,6 +167,15 @@ extension String {
     static let showcaseConfiguration = String(localized: "showcase_configuration", bundle: .module)
     static let showcaseClose = String(localized: "showcase_close", bundle: .module)
     static let showcaseNone = String(localized: "showcase_none", bundle: .module)
+    static let showcaseAction = String(localized: "showcase_action", bundle: .module)
+    static let showcaseActionDescription = String(localized: "showcase_action_description", bundle: .module)
+    static let showcaseSelection = String(localized: "showcase_selection", bundle: .module)
+    static let showcaseSelectionDescription = String(localized: "showcase_selection_description", bundle: .module)
+
+    static func showcaseSelectedValue(_ value: String) -> String {
+        let stringKey = String(localized: "showcase_selected_value", bundle: .module)
+        return String(format: stringKey, value)
+    }
     static let showcaseShowCode = String(localized: "showcase_show_code", bundle: .module)
     static let showcaseHideCode = String(localized: "showcase_hide_code", bundle: .module)
     static let showcaseNoPropertySelected = String(localized: "showcase_no_property_selected", bundle: .module)

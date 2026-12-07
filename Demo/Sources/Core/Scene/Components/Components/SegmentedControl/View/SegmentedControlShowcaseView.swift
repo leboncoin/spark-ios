@@ -29,6 +29,7 @@ struct SegmentedControlShowcaseView: View {
         ComponentShowcaseView(
             name: .segmentedControlTitle,
             documentationLinks: SegmentedControlDocumentationLinks(),
+            interaction: .selection { "\(self.model.text) \(self.model.selection + 1)" },
             componentView: {
                 SegmentedControlShowcaseComponentView(model: self.model)
             },

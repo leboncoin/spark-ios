@@ -17,6 +17,7 @@ final class SegmentedControlShowcaseModel: ComponentShowcaseModel {
 
     var contentType: SegmentedControlContentType = .default
     var numberOfItems: Int = 3
+    var selection: Int = 0
     var text: String = "Item"
     var icon: Iconography = .arrowRight
     var rowLength: Int = 4

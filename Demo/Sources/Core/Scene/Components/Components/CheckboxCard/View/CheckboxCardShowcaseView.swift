@@ -29,6 +29,7 @@ struct CheckboxCardShowcaseView: View {
         ComponentShowcaseView(
             name: .checkboxCardTitle,
             documentationLinks: CheckboxCardDocumentationLinks(),
+            interaction: .selection { self.model.selection.sorted().map(self.model.title(tag:)).joinedOrNil() },
             componentView: {
                 CheckboxCardShowcaseComponentView(model: self.model)
             },

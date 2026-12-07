@@ -29,6 +29,7 @@ struct ButtonShowcaseView: View {
         ComponentShowcaseView(
             name: .buttonTitle,
             documentationLinks: ButtonDocumentationLinks(),
+            interaction: .action,
             componentView: {
                 ButtonShowcaseComponentView(model: self.model)
             },

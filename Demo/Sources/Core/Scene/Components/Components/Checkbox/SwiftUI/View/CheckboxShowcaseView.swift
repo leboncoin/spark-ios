@@ -29,6 +29,7 @@ struct CheckboxShowcaseView: View {
         ComponentShowcaseView(
             name: .checkboxTitle,
             documentationLinks: CheckboxDocumentationLinks(),
+            interaction: .selection { String(describing: self.model.selectionState) },
             componentView: {
                 CheckboxShowcaseComponentView(model: self.model)
             },
