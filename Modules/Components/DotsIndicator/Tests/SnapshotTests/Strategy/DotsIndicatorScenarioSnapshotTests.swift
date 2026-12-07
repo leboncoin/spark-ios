@@ -15,6 +15,7 @@ import UIKit
 enum DotsIndicatorScenarioSnapshotTests: String, CaseIterable {
     case testIntents
     case testCurrentPages
+    case testPositions
     case testNumberOfPages
     case testIsEnabled
     case testModes
@@ -37,6 +38,7 @@ enum DotsIndicatorScenarioSnapshotTests: String, CaseIterable {
         return switch self {
         case .testIntents: self.testIntents()
         case .testCurrentPages: self.testCurrentPages()
+        case .testPositions: self.testPositions()
         case .testNumberOfPages: self.testNumberOfPages()
         case .testIsEnabled: self.testIsEnabled()
         case .testModes: self.testModes()
@@ -72,6 +74,19 @@ enum DotsIndicatorScenarioSnapshotTests: String, CaseIterable {
             .init(
                 scenario: self,
                 currentPage: currentPage
+            )
+        }
+    }
+
+    /// Test Positions
+    ///
+    /// Description: Test some positions which follow the swipe (between two pages, from the last to the first page)
+    ///
+    private func testPositions() -> [DotsIndicatorConfigurationSnapshotTests] {
+        return [CGFloat(1.25), 2.5, 4.5].map { position in
+            .init(
+                scenario: self,
+                position: position
             )
         }
     }
@@ -150,6 +165,15 @@ enum DotsIndicatorScenarioSnapshotTests: String, CaseIterable {
                 documentationName: "intent_\(intent)"
             )
         }
+
+        // Follows the swipe
+        items.append(
+            .init(
+                scenario: self,
+                position: 2.5,
+                documentationName: "position"
+            )
+        )
 
         // The disabled state
         items.append(

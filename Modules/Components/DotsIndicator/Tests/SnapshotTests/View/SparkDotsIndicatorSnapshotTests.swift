@@ -29,10 +29,7 @@ struct SparkDotsIndicatorSnapshotTests: SwiftUIComponentSnapshotTesting {
     @Test("Spark dots indicator snapshot", arguments: DotsIndicatorScenarioSnapshotTests.allCases)
     func test(scenario: DotsIndicatorScenarioSnapshotTests) async {
         for configuration in scenario.configuration() {
-            let view = SparkDotsIndicator(
-                numberOfPages: configuration.numberOfPages,
-                currentPage: configuration.currentPage
-            )
+            let view = self.dotsIndicator(configuration: configuration)
                 .sparkDotsIndicatorSize(configuration.size)
                 .sparkDotsIndicatorIntent(configuration.intent)
                 .disabled(!configuration.isEnabled)
@@ -48,6 +45,16 @@ struct SparkDotsIndicatorSnapshotTests: SwiftUIComponentSnapshotTesting {
                 reverseBackground: configuration.intent == .surface,
                 forDocumentation: scenario.isDocumentation
             )
+        }
+    }
+
+    // MARK: - Methods
+
+    private func dotsIndicator(configuration: DotsIndicatorConfigurationSnapshotTests) -> SparkDotsIndicator {
+        return if let position = configuration.position {
+            SparkDotsIndicator(numberOfPages: configuration.numberOfPages, position: position)
+        } else {
+            SparkDotsIndicator(numberOfPages: configuration.numberOfPages, currentPage: configuration.currentPage)
         }
     }
 }

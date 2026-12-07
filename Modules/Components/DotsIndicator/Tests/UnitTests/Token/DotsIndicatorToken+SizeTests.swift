@@ -44,6 +44,13 @@ struct DotsIndicatorTokenSizeTests {
         #expect(self.token.dotWidth(size: size, isActive: true) == expected)
     }
 
+    @Test("Dot width with progress should return expected value", arguments: [
+        (CGFloat(-1), CGFloat(8)), (0, 8), (0.5, 20), (1, 32), (2, 32)
+    ])
+    func dotWidthWithProgressShouldReturnExpectedValue(progress: CGFloat, expected: CGFloat) {
+        #expect(self.token.dotWidth(size: .medium, progress: progress) == expected)
+    }
+
     @Test("Equatable should return true")
     func equatableShouldReturnTrue() {
         #expect(DotsIndicatorToken.Size() == DotsIndicatorToken.Size())
