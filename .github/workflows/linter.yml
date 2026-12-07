@@ -1,8 +1,10 @@
 name: 🚔 Run linter
 
 on:
-  pull_request:
-    types: [opened, edited, synchronize]
+  # Called by the "⚒️ Build and test" workflow: the other jobs wait for the linter and are skipped if it fails
+  workflow_call:
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
 
 jobs:
   linter:
