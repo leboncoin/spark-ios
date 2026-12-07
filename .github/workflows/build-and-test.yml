@@ -16,8 +16,13 @@ env:
   demo_app_name: SparkDemoApp
 
 jobs:
+  linter:
+    name: Linter
+    uses: ./.github/workflows/linter.yml
+
   changes:
     name: Detect changes
+    needs: linter
     runs-on: macos-26
     outputs:
       run_build: ${{ steps.detect.outputs.run_build }}
