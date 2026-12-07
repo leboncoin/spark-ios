@@ -53,11 +53,11 @@ import SparkTheming
 /// let myToggle = SparkUISwitch(theme: theme)
 /// myToggle.addAction(.init(handler: { action in
 ///     guard let sender = action.sender as? SparkUISwitch else { return }
-///     print("Value changed: \(sender.isOn)")
+///     // Use sender.isOn
 /// }), for: .valueChanged)
 ///
 /// myToggle.addAction(.init(handler: { _ in
-///     print("Tapped")
+///     // Handle the tap
 /// }), for: .touchUpInside)
 /// ```
 /// *Note*: the events are sent only on a user interaction, not when the value is set programmatically.
@@ -67,7 +67,7 @@ import SparkTheming
 /// var subscriptions = Set<AnyCancellable>()
 ///
 /// myToggle.isOnChangedPublisher.sink { value in
-///     print("Is on changed: \(value)")
+///     // Use value
 /// }.store(in: &subscriptions)
 /// ```
 public final class SparkUISwitch: UIControl {

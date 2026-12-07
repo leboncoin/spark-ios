@@ -74,11 +74,11 @@ import SparkTheming
 /// let myCheckboxGroup = SparkUICheckboxGroup<Int>(theme: theme)
 /// myCheckboxGroup.addAction(.init(handler: { action in
 ///     guard let sender = action.sender as? SparkUICheckboxGroup<Int> else { return }
-///     print("Value changed: \(sender.selectedIDs)")
+///     // Use sender.selectedIDs
 /// }), for: .valueChanged)
 ///
 /// myCheckboxGroup.addAction(.init(handler: { _ in
-///     print("Tapped")
+///     // Handle the tap
 /// }), for: .touchUpInside)
 /// ```
 /// *Note*: the **touchUpInside** event is sent with the **valueChanged** event, only when the selection changed after a user interaction.
@@ -88,7 +88,7 @@ import SparkTheming
 /// var subscriptions = Set<AnyCancellable>()
 ///
 /// myCheckboxGroup.selectedIDsChangedPublisher.sink { value in
-///     print("Selected IDs changed: \(value)")
+///     // Use value
 /// }.store(in: &subscriptions)
 /// ```
 public final class SparkUICheckboxGroup<ID>: SelectionControlsGroup<ID> where ID: SelectionControlsGroupID {

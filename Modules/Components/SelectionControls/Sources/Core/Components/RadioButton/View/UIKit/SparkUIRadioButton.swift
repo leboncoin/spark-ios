@@ -52,11 +52,11 @@ import SparkTheming
 /// let myRadioButton = SparkUIRadioButton(theme: theme)
 /// myRadioButton.addAction(.init(handler: { action in
 ///     guard let sender = action.sender as? SparkUIRadioButton else { return }
-///     print("Value changed: \(sender.isSelected)")
+///     // Use sender.isSelected
 /// }), for: .valueChanged)
 ///
 /// myRadioButton.addAction(.init(handler: { _ in
-///     print("Tapped")
+///     // Handle the tap
 /// }), for: .touchUpInside)
 /// ```
 /// *Note*: the events are sent only on a user interaction, not when the value is set programmatically.
@@ -66,7 +66,7 @@ import SparkTheming
 /// var subscriptions = Set<AnyCancellable>()
 ///
 /// myRadioButton.isSelectedChangedPublisher.sink { value in
-///     print("Is selected changed: \(value)")
+///     // Use value
 /// }.store(in: &subscriptions)
 /// ```
 public final class SparkUIRadioButton: UIControl {

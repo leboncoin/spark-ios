@@ -52,11 +52,11 @@ import SparkTheming
 /// let myCheckbox = SparkUICheckbox(theme: theme)
 /// myCheckbox.addAction(.init(handler: { action in
 ///     guard let sender = action.sender as? SparkUICheckbox else { return }
-///     print("Value changed: \(sender.selectionState)")
+///     // Use sender.selectionState
 /// }), for: .valueChanged)
 ///
 /// myCheckbox.addAction(.init(handler: { _ in
-///     print("Tapped")
+///     // Handle the tap
 /// }), for: .touchUpInside)
 /// ```
 /// *Note*: the events are sent only on a user interaction, not when the value is set programmatically.
@@ -66,10 +66,10 @@ import SparkTheming
 /// var subscriptions = Set<AnyCancellable>()
 ///
 /// myCheckbox.selectionStatePublisher.sink { value in
-///     print("Selection state changed: \(value)")
+///     // Use value
 /// }.store(in: &subscriptions)
 /// myCheckbox.isSelectedChangedPublisher.sink { value in
-///     print("Is selected changed: \(value)")
+///     // Use value
 /// }.store(in: &subscriptions)
 /// ```
 public final class SparkUICheckbox: UIControl {

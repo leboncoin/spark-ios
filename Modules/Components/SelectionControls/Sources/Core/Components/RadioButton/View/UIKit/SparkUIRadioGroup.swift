@@ -57,11 +57,11 @@ import SparkTheming
 /// let myRadioGroup = SparkUIRadioGroup<Int>(theme: theme)
 /// myRadioGroup.addAction(.init(handler: { action in
 ///     guard let sender = action.sender as? SparkUIRadioGroup<Int> else { return }
-///     print("Value changed: \(sender.selectedID)")
+///     // Use sender.selectedID
 /// }), for: .valueChanged)
 ///
 /// myRadioGroup.addAction(.init(handler: { _ in
-///     print("Tapped")
+///     // Handle the tap
 /// }), for: .touchUpInside)
 /// ```
 /// *Note*: the **touchUpInside** event is sent with the **valueChanged** event, only when the selection changed after a user interaction.
@@ -71,7 +71,7 @@ import SparkTheming
 /// var subscriptions = Set<AnyCancellable>()
 ///
 /// myRadioGroup.selectedIDChangedPublisher.sink { value in
-///     print("Selected ID changed: \(value)")
+///     // Use value
 /// }.store(in: &subscriptions)
 /// ```
 public final class SparkUIRadioGroup<ID>: SelectionControlsGroup<ID> where ID: SelectionControlsGroupID {
