@@ -19,6 +19,8 @@ struct DotsIndicatorConfigurationSnapshotTests {
 
     var numberOfPages: Int = 5
     var currentPage: Int = 2
+    /// The position (follows the swipe). When it is set, the *currentPage* is ignored.
+    var position: CGFloat?
     var size: DotsIndicatorSize = .default
     var intent: DotsIndicatorIntent = .default
     var isEnabled: Bool = true
@@ -35,7 +37,7 @@ struct DotsIndicatorConfigurationSnapshotTests {
 
         let parts: [String] = [
             "\(self.numberOfPages)" + "Pages",
-            "page" + "\(self.currentPage)",
+            self.position.map { "position" + "\($0)" } ?? "page" + "\(self.currentPage)",
             "\(self.size)" + "Size",
             "\(self.intent)" + "Intent",
             !self.isEnabled ? "disabled" : nil

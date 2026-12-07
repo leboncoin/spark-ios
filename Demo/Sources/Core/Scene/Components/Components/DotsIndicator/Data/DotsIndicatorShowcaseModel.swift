@@ -20,6 +20,12 @@ final class DotsIndicatorShowcaseModel: ComponentShowcaseModel {
     var numberOfPages: Int = 5
     var currentPage: Int = 0
     var isInteractive: Bool = true
+    var isFollowingSwipe: Bool = false
+    var position: CGFloat = 0
+    var isAutomatic: Bool = false
+    var autoInterval: Int = 3
+    var isPaused: Bool = false
+    var loop: DotsIndicatorLoop = .default
 
     // MARK: - Initialization
 
@@ -32,11 +38,17 @@ final class DotsIndicatorShowcaseModel: ComponentShowcaseModel {
 
     convenience init(
         currentPage: Int = 0,
-        isInteractive: Bool = true
+        isInteractive: Bool = true,
+        isFollowingSwipe: Bool = false,
+        position: CGFloat = 0,
+        isAutomatic: Bool = false
     ) {
         self.init()
         self.currentPage = currentPage
         self.isInteractive = isInteractive
+        self.isFollowingSwipe = isFollowingSwipe
+        self.position = position
+        self.isAutomatic = isAutomatic
     }
 
     // MARK: - Methods
@@ -53,5 +65,11 @@ final class DotsIndicatorShowcaseModel: ComponentShowcaseModel {
         self.numberOfPages = model.numberOfPages
         self.currentPage = model.currentPage
         self.isInteractive = model.isInteractive
+        self.isFollowingSwipe = model.isFollowingSwipe
+        self.position = model.position
+        self.isAutomatic = model.isAutomatic
+        self.autoInterval = model.autoInterval
+        self.isPaused = model.isPaused
+        self.loop = model.loop
     }
 }
