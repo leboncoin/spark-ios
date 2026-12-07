@@ -68,6 +68,29 @@ import SparkTheming
 /// ]
 /// myCheckboxGroup.selectedIDs = [1]
 /// ```
+///
+/// To read the value, you can listen the **valueChanged** or **touchUpInside** events:
+/// ```swift
+/// let myCheckboxGroup = SparkUICheckboxGroup<Int>(theme: theme)
+/// myCheckboxGroup.addAction(.init(handler: { action in
+///     guard let sender = action.sender as? SparkUICheckboxGroup<Int> else { return }
+///     // Use sender.selectedIDs
+/// }), for: .valueChanged)
+///
+/// myCheckboxGroup.addAction(.init(handler: { _ in
+///     // Handle the tap
+/// }), for: .touchUpInside)
+/// ```
+/// *Note*: the **touchUpInside** event is sent with the **valueChanged** event, only when the selection changed after a user interaction.
+///
+/// Or subscribe to the publisher:
+/// ```swift
+/// var subscriptions = Set<AnyCancellable>()
+///
+/// myCheckboxGroup.selectedIDsChangedPublisher.sink { value in
+///     // Use value
+/// }.store(in: &subscriptions)
+/// ```
 public final class SparkUICheckboxGroup<ID>: SelectionControlsGroup<ID> where ID: SelectionControlsGroupID {
 
     // MARK: - Components
@@ -246,7 +269,7 @@ public final class SparkUICheckboxGroup<ID>: SelectionControlsGroup<ID> where ID
                 }
 
                 if isChanged {
-                    self.sendActions(for: .valueChanged)
+                    self.sendActions(for: [.valueChanged, .touchUpInside])
                     self.selectedIDsChangedSubject.send(self.selectedIDs)
                 }
 
