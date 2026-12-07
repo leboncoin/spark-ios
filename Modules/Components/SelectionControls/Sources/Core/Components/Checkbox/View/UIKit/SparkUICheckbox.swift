@@ -46,6 +46,32 @@ import SparkTheming
 /// ![Checkbox rendering with a text.](checkbox_with_title.png)
 ///
 /// ![Checkbox rendering with a multiline text.](checkbox_with_mutliline.png)
+///
+/// To read the value, you can listen the **valueChanged** or **touchUpInside** events:
+/// ```swift
+/// let myCheckbox = SparkUICheckbox(theme: theme)
+/// myCheckbox.addAction(.init(handler: { action in
+///     guard let sender = action.sender as? SparkUICheckbox else { return }
+///     print("Value changed: \(sender.selectionState)")
+/// }), for: .valueChanged)
+///
+/// myCheckbox.addAction(.init(handler: { _ in
+///     print("Tapped")
+/// }), for: .touchUpInside)
+/// ```
+/// *Note*: the events are sent only on a user interaction, not when the value is set programmatically.
+///
+/// Or subscribe to the publisher:
+/// ```swift
+/// var subscriptions = Set<AnyCancellable>()
+///
+/// myCheckbox.selectionStatePublisher.sink { value in
+///     print("Selection state changed: \(value)")
+/// }.store(in: &subscriptions)
+/// myCheckbox.isSelectedChangedPublisher.sink { value in
+///     print("Is selected changed: \(value)")
+/// }.store(in: &subscriptions)
+/// ```
 public final class SparkUICheckbox: UIControl {
 
     // MARK: - Type alias
@@ -498,6 +524,7 @@ public final class SparkUICheckbox: UIControl {
         self.updateAccessibilityValue()
 
         // Action
+        self.sendActions(for: .touchUpInside)
         self.sendActions(for: .valueChanged)
         self.selectionStateSubject.send(self.selectionState)
         self.isSelectedChangedSubject.send(self.isSelected)

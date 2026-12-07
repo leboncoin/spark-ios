@@ -47,6 +47,29 @@ import SparkTheming
 /// ![Toggle rendering with a text.](toggle_with_title.png)
 ///
 /// ![Toggle rendering with a multiline text.](toggle_with_mutliline.png)
+///
+/// To read the value, you can listen the **valueChanged** or **touchUpInside** events:
+/// ```swift
+/// let myToggle = SparkUISwitch(theme: theme)
+/// myToggle.addAction(.init(handler: { action in
+///     guard let sender = action.sender as? SparkUISwitch else { return }
+///     print("Value changed: \(sender.isOn)")
+/// }), for: .valueChanged)
+///
+/// myToggle.addAction(.init(handler: { _ in
+///     print("Tapped")
+/// }), for: .touchUpInside)
+/// ```
+/// *Note*: the events are sent only on a user interaction, not when the value is set programmatically.
+///
+/// Or subscribe to the publisher:
+/// ```swift
+/// var subscriptions = Set<AnyCancellable>()
+///
+/// myToggle.isOnChangedPublisher.sink { value in
+///     print("Is on changed: \(value)")
+/// }.store(in: &subscriptions)
+/// ```
 public final class SparkUISwitch: UIControl {
 
     // MARK: - Type alias
@@ -525,6 +548,7 @@ public final class SparkUISwitch: UIControl {
         self.updateAccessibilityValue()
 
         // Action
+        self.sendActions(for: .touchUpInside)
         self.sendActions(for: .valueChanged)
         self.isOnChangedSubject.send(self.isOn)
 
