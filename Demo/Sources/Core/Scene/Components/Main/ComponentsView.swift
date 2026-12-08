@@ -100,39 +100,37 @@ struct ComponentsView: View {
 
     // MARK: - Grid View
 
-    private var gridColumns: [GridItem] {
-        let minimum: CGFloat = self.isCompact ? 150 : 220
-        let maximum: CGFloat = self.isCompact ? 250 : 320
-        return [GridItem(.adaptive(minimum: minimum, maximum: maximum), spacing: 16, alignment: .top)]
+    private var gridLayout: ComponentsAdaptiveGridLayout {
+        .init(
+            minimum: self.isCompact ? 150 : 220,
+            maximum: self.isCompact ? 250 : 320,
+            spacing: 16
+        )
     }
 
     private var grid: some View {
         ScrollView {
-            LazyVGrid(
-                columns: self.gridColumns,
-                alignment: .leading,
-                spacing: 16
-            ) {
+            VStack(alignment: .leading, spacing: 16) {
                 if OperatingSystem.current.isIOS, let latestComponent, self.familly == .all {
-                    Section {
+                    self.gridHeader(.componentsLatest)
+
+                    self.gridLayout {
                         self.gridCell(component: latestComponent)
-                    } header: {
-                        self.gridHeader(.componentsLatest)
                     }
                 }
 
-                Section {
+                self.gridHeader(.componentsAll)
+
+                self.gridLayout {
                     ForEach(self.searchResults, id: \.self) { component in
                         self.gridCell(component: component)
                     }
-                } header: {
-                    self.gridHeader(.componentsAll)
-                } footer: {
-                    Text(String.componentsCount(self.searchResults.count))
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                        .frame(maxWidth: .infinity, alignment: .leading)
                 }
+
+                Text(String.componentsCount(self.searchResults.count))
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
             }
             .padding()
         }
