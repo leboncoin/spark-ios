@@ -2078,6 +2078,40 @@
         }
       }
     },
+    "checkbox_card_slot_description" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A custom content (one slot) displayed next to the checkbox, instead of the title, the description and the addon."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un contenu personnalisé (un slot) affiché à côté du checkbox, à la place du titre, de la description et de l'addon."
+          }
+        }
+      }
+    },
+    "checkbox_card_slot_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slot"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slot"
+          }
+        }
+      }
+    },
     "checkbox_card_title" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -7002,6 +7036,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bouton radio masqué"
+          }
+        }
+      }
+    },
+    "radio_card_slot_description" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A custom content (one slot) displayed next to the radio button, instead of the title, the description and the addon."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un contenu personnalisé (un slot) affiché à côté du bouton radio, à la place du titre, de la description et de l'addon."
+          }
+        }
+      }
+    },
+    "radio_card_slot_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slot"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slot"
           }
         }
       }

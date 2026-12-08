@@ -63,6 +63,15 @@ private extension CheckboxCardShowcaseView {
             values: [2, 3, 4]
         )
 
+        // Slot
+        self.property(
+            title: .checkboxCardSlotTitle,
+            description: .checkboxCardSlotDescription,
+            keyPath: \.isSlot,
+            values: [false, true],
+            valueName: Self.boolName
+        )
+
         // Description
         self.property(
             title: .checkboxCardDescriptionTitle,

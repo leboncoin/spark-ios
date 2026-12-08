@@ -39,6 +39,19 @@ enum RadioCardShowcaseCode: ComponentShowcaseCodeBuilder {
         modifiers: [Modifier] = []
     ) -> String {
         let cards = model.tags.map { tag in
+            guard !model.isSlot else {
+                var card = "    SparkRadioCard(tag: \(tag)) {\n"
+                card += "        HStack {\n"
+                card += "            Image(systemName: \"\(model.icon(tag: tag))\")\n"
+                card += "            Text(\"\(model.title(tag: tag))\")\n"
+                card += "        }\n"
+                card += "    }"
+                if !model.isEnabled(tag: tag) {
+                    card += "\n    .disabled(true)"
+                }
+                return card
+            }
+
             var parameters = ["tag: \(tag)", "title: \"\(model.title(tag: tag))\""]
             if let description = model.description(tag: tag) {
                 parameters.append("description: \"\(description)\"")
