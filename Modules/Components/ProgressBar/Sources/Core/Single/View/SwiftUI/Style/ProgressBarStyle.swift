@@ -9,33 +9,23 @@
 import SwiftUI
 @_spi(SI_SPI) import SparkCommon
 
-struct ProgressBarStyle<IndicatorModifier>: ProgressViewStyle where IndicatorModifier: ViewModifier {
+struct ProgressBarStyle: ProgressViewStyle {
 
     // MARK: - Properties
 
-    private let colors: ProgressBarColors
-    private let cornerRadius: CGFloat
-    private let indicatorModifier: IndicatorModifier?
+    /// *nil* for the determinate progress bar.
+    private let isAnimated: Bool?
 
     // MARK: - Initialization
 
-    init(
-        colors: ProgressBarColors,
-        cornerRadius: CGFloat
-    ) where IndicatorModifier == EmptyModifier {
-        self.colors = colors
-        self.cornerRadius = cornerRadius
-        self.indicatorModifier = nil
+    /// Style of the determinate progress bar.
+    init() {
+        self.isAnimated = nil
     }
 
-    init(
-        colors: ProgressBarColors,
-        cornerRadius: CGFloat,
-        indicatorModifier: IndicatorModifier
-    ) {
-        self.colors = colors
-        self.cornerRadius = cornerRadius
-        self.indicatorModifier = indicatorModifier
+    /// Style of the indeterminate progress bar.
+    init(isAnimated: Bool) {
+        self.isAnimated = isAnimated
     }
 
     // MARK: - Body
@@ -44,17 +34,16 @@ struct ProgressBarStyle<IndicatorModifier>: ProgressViewStyle where IndicatorMod
         let progress = configuration.fractionCompleted ?? 0
 
         GeometryReader { geometry in
-            RoundedRectangle(cornerRadius: self.cornerRadius)
-                .fill(self.colors.trackBackgroundColorToken)
+            Color.clear
+                .progressBarTrack()
                 .frame(width: geometry.size.width)
                 .overlay(alignment: .leading) {
 
                     // Indicator
-                    RoundedRectangle(cornerRadius: self.cornerRadius)
-                        .fill(self.colors.indicatorBackgroundColorToken)
-                        .sparkFrame(height: ProgressBarConstants.height)
+                    Color.clear
+                        .progressBarIndicator()
                         .indicatorStyle(
-                            modifier: self.indicatorModifier,
+                            isAnimated: self.isAnimated,
                             width: geometry.size.width * progress
                         )
                 }
@@ -67,23 +56,14 @@ struct ProgressBarStyle<IndicatorModifier>: ProgressViewStyle where IndicatorMod
 private extension View {
 
     @ViewBuilder
-    func indicatorStyle<IndicatorModifier>(
-        modifier: IndicatorModifier? = nil,
+    func indicatorStyle(
+        isAnimated: Bool?,
         width: CGFloat
-    ) -> some View where IndicatorModifier: ViewModifier {
-        if let modifier {
-            self.modifier(modifier)
+    ) -> some View {
+        if let isAnimated {
+            self.progressBarIndeterminateIndicator(isAnimated: isAnimated)
         } else {
             self.frame(size: width)
         }
-    }
-}
-
-// MARK: - Modifier
-
-struct EmptyModifier: ViewModifier {
-
-    func body(content: Content) -> some View {
-        content
     }
 }

@@ -60,12 +60,6 @@ public struct SparkProgressBar<Value>: View where Value: BinaryFloatingPoint {
 
     private let value: Value
 
-    @Environment(\.theme) private var theme
-    @Environment(\.progressBarIntent) private var intent
-    @Environment(\.progressBarShape) private var shape
-
-    @StateObject private var viewModel = ProgressBarViewModel()
-
     // MARK: - Initialization
 
     /// Create a progress bar with a value.
@@ -101,28 +95,9 @@ public struct SparkProgressBar<Value>: View where Value: BinaryFloatingPoint {
 
     public var body: some View {
         ProgressView(value: self.value)
-            .progressViewStyle(ProgressBarStyle(
-                colors: self.viewModel.colors,
-                cornerRadius: self.viewModel.cornerRadius
-            ))
-            .sparkFrame(height: ProgressBarConstants.height)
+            .progressViewStyle(ProgressBarStyle())
+            .progressBarHeight()
             .accessibilityIdentifier(ProgressBarAccessibilityIdentifier.view)
             .sparkVisualIdentification()
-            .onAppear() {
-                self.viewModel.setup(
-                    theme: self.theme.value,
-                    intent: self.intent,
-                    shape: self.shape
-                )
-            }
-            .onChange(of: self.theme) {
-                self.viewModel.theme = self.theme.value
-            }
-            .onChange(of: self.intent) {
-                self.viewModel.intent = self.intent
-            }
-            .onChange(of: self.shape) {
-                self.viewModel.shape = self.shape
-            }
     }
 }
