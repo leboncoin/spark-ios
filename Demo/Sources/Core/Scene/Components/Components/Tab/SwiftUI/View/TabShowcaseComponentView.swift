@@ -17,15 +17,25 @@ struct TabShowcaseComponentView: View {
 
     let model: TabShowcaseModel
     private let theme = DemoThemes.shared.mainTheme.value
-    @State private var selection: Int = 1
+
+    private var selection: Binding<Int> {
+        Binding(
+            get: { self.model.selection },
+            set: { self.model.selection = $0 }
+        )
+    }
 
     // MARK: - View
 
     var body: some View {
-        SparkTab(selection: self.$selection) {
+        SparkTab(selection: self.selection) {
             ForEach(1...max(self.model.numberOfItems, 2), id: \.self) { index in
                 self.item(at: index)
             }
+        }
+        .onChange(of: self.model.numberOfItems) { _, numberOfItems in
+            // Reset the selection if the selected item was removed
+            if self.model.selection > max(numberOfItems, 2) { self.model.selection = 1 }
         }
         .sparkTheme(self.theme)
         .sparkTabIntent(self.model.intent)

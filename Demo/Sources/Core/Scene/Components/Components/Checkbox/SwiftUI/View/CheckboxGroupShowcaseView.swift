@@ -29,6 +29,7 @@ struct CheckboxGroupShowcaseView: View {
         ComponentShowcaseView(
             name: .checkboxGroupTitle,
             documentationLinks: CheckboxDocumentationLinks(),
+            interaction: .selection { self.model.selectedIDs.sorted().map(self.model.text(id:)).joinedOrNil() },
             componentView: {
                 CheckboxGroupShowcaseComponentView(model: self.model)
             },

@@ -29,6 +29,7 @@ struct RadioGroupShowcaseView: View {
         ComponentShowcaseView(
             name: .radioGroupTitle,
             documentationLinks: RadioButtonDocumentationLinks(),
+            interaction: .selection { self.model.selectedID.map(self.model.text(id:)) },
             componentView: {
                 RadioGroupShowcaseComponentView(model: self.model)
             },

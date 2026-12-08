@@ -29,6 +29,7 @@ struct RatingInputShowcaseView: View {
         ComponentShowcaseView(
             name: .ratingInputTitle,
             documentationLinks: RatingDocumentationLinks(),
+            interaction: .selection { "\(Int(self.model.value))" },
             componentView: {
                 RatingInputShowcaseComponentView(model: self.model)
             },

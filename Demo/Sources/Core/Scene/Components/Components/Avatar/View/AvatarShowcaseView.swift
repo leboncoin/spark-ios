@@ -29,6 +29,7 @@ struct AvatarShowcaseView: View {
         ComponentShowcaseView(
             name: .avatarTitle,
             documentationLinks: AvatarDocumentationLinks(),
+            interaction: self.model.isAction ? .action : nil,
             componentView: {
                 AvatarShowcaseComponentView(model: self.model)
             },

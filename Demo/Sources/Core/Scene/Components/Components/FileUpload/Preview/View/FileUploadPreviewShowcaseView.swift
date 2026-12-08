@@ -29,6 +29,7 @@ struct FileUploadPreviewShowcaseView: View {
         ComponentShowcaseView(
             name: .fileUploadPreviewTitle,
             documentationLinks: FileUploadPreviewDocumentationLinks(),
+            interaction: .action,
             componentView: {
                 FileUploadPreviewShowcaseComponentView(model: self.model)
             },

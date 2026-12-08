@@ -29,6 +29,7 @@ struct ToggleShowcaseView: View {
         ComponentShowcaseView(
             name: .toggleTitle,
             documentationLinks: ToggleDocumentationLinks(),
+            interaction: .selection { Self.boolName(self.model.isOn) },
             componentView: {
                 ToggleShowcaseComponentView(model: self.model)
             },

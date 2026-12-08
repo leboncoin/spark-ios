@@ -29,6 +29,7 @@ struct ChipShowcaseView: View {
         ComponentShowcaseView(
             name: .chipTitle,
             documentationLinks: ChipDocumentationLinks(),
+            interaction: self.model.isAction ? .action : nil,
             componentView: {
                 ChipShowcaseComponentView(model: self.model)
             },

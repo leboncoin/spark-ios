@@ -29,6 +29,7 @@ struct RadioCardShowcaseView: View {
         ComponentShowcaseView(
             name: .radioCardTitle,
             documentationLinks: RadioCardDocumentationLinks(),
+            interaction: .selection { self.model.title(tag: self.model.selection) },
             componentView: {
                 RadioCardShowcaseComponentView(model: self.model)
             },

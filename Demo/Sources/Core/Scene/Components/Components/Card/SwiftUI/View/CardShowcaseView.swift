@@ -29,6 +29,7 @@ struct CardShowcaseView: View {
         ComponentShowcaseView(
             name: .cardTitle,
             documentationLinks: CardDocumentationLinks(),
+            interaction: self.model.isAction ? .action : nil,
             componentView: {
                 CardShowcaseComponentView(model: self.model)
             },

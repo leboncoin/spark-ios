@@ -25,6 +25,7 @@ struct AwarenessCardShowcaseComponentView: View {
 
     var body: some View {
         self.awarenessCard()
+            .fixedSize(horizontal: false, vertical: true)
             .sparkTheme(self.theme)
             .sparkCardIntent(self.model.intent)
             .disabled(!self.model.isEnabled.value)
