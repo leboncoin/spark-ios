@@ -2,6 +2,36 @@
 
 ## [Unreleased]
 
+## [2.7.0]
+
+_08/12/2026_
+
+### ✨ New Features
+
+#### macOS
+- Made Spark compatible with macOS ([#1170](https://github.com/leboncoin/spark-ios/pull/1170))
+
+#### DotsIndicator Component
+- Added the automatic mode, the loop modes and the swipe position ([#1173](https://github.com/leboncoin/spark-ios/pull/1173))
+
+#### SelectionControls Component
+- Added the `touchUpInside` event sent on tap for the UIKit views ([#1171](https://github.com/leboncoin/spark-ios/pull/1171))
+- Added a one slot content init to the checkbox and radio cards ([#1174](https://github.com/leboncoin/spark-ios/pull/1174))
+
+### 🚀 Improvements
+
+#### ProgressBar Component
+- Migrated the SwiftUI components to the Token + ViewModifier architecture ([#1176](https://github.com/leboncoin/spark-ios/pull/1176))
+
+### 📱 Demo App Improvements
+
+- Added action and selection sections to the SwiftUI showcase pages ([#1175](https://github.com/leboncoin/spark-ios/pull/1175))
+- Fixed the components grid scroll jumping on macOS ([#1177](https://github.com/leboncoin/spark-ios/pull/1177))
+
+### 🔧 Infrastructure & CI/CD
+
+- Updated the workflows to run the linter before the build and test jobs ([#1172](https://github.com/leboncoin/spark-ios/pull/1172))
+
 ## [2.6.0]
 
 _04/12/2026_
@@ -290,8 +320,9 @@ _27/03/2025_
 
 <!-- Links -->
 
-[Unreleased]: https://github.com/leboncoin/spark-ios/compare/2.6.0...HEAD
+[Unreleased]: https://github.com/leboncoin/spark-ios/compare/2.7.0...HEAD
 
+[2.7.0]: https://github.com/leboncoin/spark-ios/compare/2.6.0...2.7.0
 [2.6.0]: https://github.com/leboncoin/spark-ios/compare/2.5.0...2.6.0
 [2.5.0]: https://github.com/leboncoin/spark-ios/compare/2.4.0...2.5.0
 [2.4.0]: https://github.com/leboncoin/spark-ios/compare/2.3.0...2.4.0
