@@ -50,6 +50,25 @@ struct DotsIndicatorTokenColorsTests {
         #expect(result.equals(self.theme.colors.base.surface.opacity(self.theme.dims.dim2)))
     }
 
+    @Test("Dot with full progress should return the active dot color", arguments: DotsIndicatorIntent.allCases)
+    func dotWithFullProgressShouldReturnActiveDotColor(intent: DotsIndicatorIntent) {
+        let result = self.token.dot(intent: intent, progress: 1)
+        #expect(result.equals(self.token.dot(intent: intent, isActive: true)))
+    }
+
+    @Test("Dot with no progress should return the inactive dot color", arguments: DotsIndicatorIntent.allCases)
+    func dotWithNoProgressShouldReturnInactiveDotColor(intent: DotsIndicatorIntent) {
+        let result = self.token.dot(intent: intent, progress: 0)
+        #expect(result.equals(self.token.dot(intent: intent, isActive: false)))
+    }
+
+    @Test("Dot with half progress should return the interpolated dimmed color")
+    func dotWithHalfProgressShouldReturnInterpolatedDimmedColor() {
+        let dim = self.theme.dims.dim2
+        let result = self.token.dot(intent: .support, progress: 0.5)
+        #expect(result.equals(self.theme.colors.support.support.opacity(dim + (1 - dim) * 0.5)))
+    }
+
     @Test("Long press background should return the dimmed active dot color", arguments: DotsIndicatorIntent.allCases)
     func longPressBackgroundShouldReturnDimmedActiveDotColor(intent: DotsIndicatorIntent) {
         let result = self.token.longPressBackground(intent: intent)

@@ -75,7 +75,12 @@ struct SparkCheckboxCardGroupSnapshotTests: SwiftUIComponentSnapshotTesting {
         } else {
             SparkCheckboxCardGroup(selection: .constant(Set(configuration.selectedIndexes))) {
                 ForEach(0..<3, id: \.self) { index in
-                    if configuration.content.hasAddon {
+                    if configuration.content.isSlot {
+                        SparkCheckboxCard(tag: index) {
+                            SlotView(title: self.title(at: index, configuration: configuration))
+                        }
+                        .disabled(configuration.disabledIndexes.contains(index))
+                    } else if configuration.content.hasAddon {
                         SparkCheckboxCard(
                             tag: index,
                             title: self.title(at: index, configuration: configuration),
@@ -124,6 +129,32 @@ struct SparkCheckboxCardGroupSnapshotTests: SwiftUIComponentSnapshotTesting {
             "Payez avec votre portefeuille numérique."
         ]
         return descriptions[index % descriptions.count]
+    }
+}
+
+// MARK: - Slot
+
+private struct SlotView: View {
+
+    // MARK: - Properties
+
+    let title: String
+
+    // MARK: - View
+
+    var body: some View {
+        HStack(spacing: 8) {
+            Image(systemName: "creditcard")
+                .accessibilityHidden(true)
+            Text(self.title)
+                .font(.body.bold())
+            Spacer(minLength: 0)
+            Text("Slot")
+                .font(.caption)
+                .padding(.horizontal, 8)
+                .padding(.vertical, 2)
+                .background(Capsule().fill(.green.opacity(0.2)))
+        }
     }
 }
 

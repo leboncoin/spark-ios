@@ -51,6 +51,29 @@ import SparkTheming
 /// ]
 /// myRadioGroup.selectedID = 1
 /// ```
+///
+/// To read the value, you can listen the **valueChanged** or **touchUpInside** events:
+/// ```swift
+/// let myRadioGroup = SparkUIRadioGroup<Int>(theme: theme)
+/// myRadioGroup.addAction(.init(handler: { action in
+///     guard let sender = action.sender as? SparkUIRadioGroup<Int> else { return }
+///     // Use sender.selectedID
+/// }), for: .valueChanged)
+///
+/// myRadioGroup.addAction(.init(handler: { _ in
+///     // Handle the tap
+/// }), for: .touchUpInside)
+/// ```
+/// *Note*: the **touchUpInside** event is sent with the **valueChanged** event, only when the selection changed after a user interaction.
+///
+/// Or subscribe to the publisher:
+/// ```swift
+/// var subscriptions = Set<AnyCancellable>()
+///
+/// myRadioGroup.selectedIDChangedPublisher.sink { value in
+///     // Use value
+/// }.store(in: &subscriptions)
+/// ```
 public final class SparkUIRadioGroup<ID>: SelectionControlsGroup<ID> where ID: SelectionControlsGroupID {
 
     // MARK: - Components
@@ -238,7 +261,7 @@ public final class SparkUIRadioGroup<ID>: SelectionControlsGroup<ID> where ID: S
                 }
 
                 if isChanged {
-                    self.sendActions(for: .valueChanged)
+                    self.sendActions(for: [.valueChanged, .touchUpInside])
                     self.selectedIDChangedSubject.send(self.selectedID)
                 }
 

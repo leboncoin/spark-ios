@@ -107,4 +107,47 @@ struct IntDotsIndicatorExtensionTests {
     func isDotFrameReportedShouldReturnExpectedValue(index: Int, expected: Bool) {
         #expect(index.isDotFrameReported(selectedPage: 2, numberOfPages: 5) == expected)
     }
+
+    @Test("Auto step with stop loop should return expected step", arguments: [
+        (0, 1, true), (3, 4, true)
+    ])
+    func autoStepWithStopLoopShouldReturnExpectedStep(page: Int, expectedPage: Int, expectedIsForward: Bool) {
+        let step = page.dotsIndicatorAutoStep(numberOfPages: 5, loop: .stop, isForward: true)
+        #expect(step?.page == expectedPage)
+        #expect(step?.isForward == expectedIsForward)
+    }
+
+    @Test("Auto step with stop loop on the last page should return nil")
+    func autoStepWithStopLoopOnTheLastPageShouldReturnNil() {
+        #expect(4.dotsIndicatorAutoStep(numberOfPages: 5, loop: .stop, isForward: true) == nil)
+    }
+
+    @Test("Auto step with restart loop should return expected step", arguments: [
+        (0, 1), (3, 4), (4, 0), (9, 0)
+    ])
+    func autoStepWithRestartLoopShouldReturnExpectedStep(page: Int, expectedPage: Int) {
+        let step = page.dotsIndicatorAutoStep(numberOfPages: 5, loop: .restart, isForward: true)
+        #expect(step?.page == expectedPage)
+        #expect(step?.isForward == true)
+    }
+
+    @Test("Auto step with reverse loop should return expected step", arguments: [
+        (0, true, 1, true), (3, true, 4, true), (4, true, 3, false),
+        (3, false, 2, false), (1, false, 0, false), (0, false, 1, true)
+    ])
+    func autoStepWithReverseLoopShouldReturnExpectedStep(
+        page: Int,
+        isForward: Bool,
+        expectedPage: Int,
+        expectedIsForward: Bool
+    ) {
+        let step = page.dotsIndicatorAutoStep(numberOfPages: 5, loop: .reverse, isForward: isForward)
+        #expect(step?.page == expectedPage)
+        #expect(step?.isForward == expectedIsForward)
+    }
+
+    @Test("Auto step with one page or less should return nil", arguments: zip([0, 1], DotsIndicatorLoop.allCases))
+    func autoStepWithOnePageOrLessShouldReturnNil(numberOfPages: Int, loop: DotsIndicatorLoop) {
+        #expect(0.dotsIndicatorAutoStep(numberOfPages: numberOfPages, loop: loop, isForward: true) == nil)
+    }
 }

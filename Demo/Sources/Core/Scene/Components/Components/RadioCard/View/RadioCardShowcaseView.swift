@@ -64,6 +64,15 @@ private extension RadioCardShowcaseView {
             values: [2, 3, 4]
         )
 
+        // Slot
+        self.property(
+            title: .radioCardSlotTitle,
+            description: .radioCardSlotDescription,
+            keyPath: \.isSlot,
+            values: [false, true],
+            valueName: Self.boolName
+        )
+
         // Description
         self.property(
             title: .radioCardDescriptionTitle,

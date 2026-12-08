@@ -35,9 +35,22 @@ public extension DotsIndicatorToken {
         ///
         /// The inactive dot is a circle, the active dot width is its height multiplied by ``activeDotWidthRatio``.
         public func dotWidth(size: DotsIndicatorSize, isActive: Bool) -> CGFloat {
-            let height = self.dotHeight(size: size)
+            return self.dotWidth(size: size, progress: isActive ? 1 : 0)
+        }
 
-            return isActive ? height * self.activeDotWidthRatio : height
+        /// The width of a dot from its progress toward the active state.
+        ///
+        /// The width goes from the inactive width (progress **0**) to the active width (progress **1**).
+        /// Used when the dots follow a swipe (*position* initializers).
+        ///
+        /// - Parameters:
+        ///   - size: The size of the dots indicator.
+        ///   - progress: The progress of the dot toward the active state, clamped between **0** and **1**.
+        public func dotWidth(size: DotsIndicatorSize, progress: CGFloat) -> CGFloat {
+            let height = self.dotHeight(size: size)
+            let progress = Swift.min(Swift.max(progress, 0), 1)
+
+            return height + (height * self.activeDotWidthRatio - height) * progress
         }
     }
 }

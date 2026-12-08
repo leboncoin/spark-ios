@@ -8,17 +8,17 @@
 
 import SwiftUI
 
-/// A dot of the dots indicator (active or inactive).
+/// A dot of the dots indicator, from inactive (progress **0**) to active (progress **1**).
 struct DotsIndicatorDot: View {
 
     // MARK: - Properties
 
-    let isActive: Bool
+    let progress: CGFloat
 
     // MARK: - View
 
     var body: some View {
         Rectangle()
-            .dotsIndicatorDot(isActive: self.isActive)
+            .dotsIndicatorDot(progress: self.progress)
     }
 }

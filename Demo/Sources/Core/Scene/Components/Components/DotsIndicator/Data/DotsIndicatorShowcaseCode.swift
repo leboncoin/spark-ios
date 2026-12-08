@@ -36,12 +36,25 @@ enum DotsIndicatorShowcaseCode: ComponentShowcaseCodeBuilder {
         _ model: DotsIndicatorShowcaseModel,
         modifiers: [Modifier] = []
     ) -> String {
-        let currentPage = model.isInteractive ? "$currentPage" : "\(model.currentPage)"
+        let position = String(format: "%.2f", model.position)
 
         var code = "SparkDotsIndicator(\n"
-        code += "    numberOfPages: \(model.numberOfPages),\n"
-        code += "    currentPage: \(currentPage)\n"
-        code += ")"
+        code += "    numberOfPages: \(model.numberOfPages)"
+        if model.isAutomatic {
+            code += ",\n    currentPage: $currentPage"
+            code += ",\n    interval: .seconds(\(model.autoInterval))"
+            code += ",\n    isPaused: \(model.isPaused)"
+            code += ",\n    loop: .\(model.loop)"
+            if model.isFollowingSwipe {
+                code += ",\n    position: \(position)"
+            }
+        } else if model.isFollowingSwipe {
+            code += ",\n    position: \(position)"
+        } else {
+            let currentPage = model.isInteractive ? "$currentPage" : "\(model.currentPage)"
+            code += ",\n    currentPage: \(currentPage)"
+        }
+        code += "\n)"
         code += "\n.sparkTheme(theme)"
 
         for modifier in modifiers {

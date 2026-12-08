@@ -10,22 +10,15 @@ This GitHub Actions workflow runs SwiftLint to enforce code style and quality st
 
 ## Triggers
 
-This workflow runs automatically on pull requests:
+This workflow is a reusable workflow:
 
-- **Pull Request**: `pull_request`
-  - Trigger: Automatically runs on pull requests
-  - Types: `opened`, `edited`, `synchronize`
-  - Purpose: Enforce code quality and style standards before merging
-  - Ensures consistent code style across all components
+- **Workflow Call**: `workflow_call`
+  - Called by the [Build and test workflow](WORKFLOW_BUILD_AND_TEST.md) as its first job, on every pull request (`opened`, `edited`, `synchronize`)
+  - **Gate**: all the other jobs (detect changes, build, tests, build demo app) wait for the linter and are **skipped if it fails**
+- **Manual Dispatch**: `workflow_dispatch`
+  - Can be run manually from the Actions tab
 
 ## Usage
-
-This workflow automatically runs on all pull requests to maintain code quality:
-
-**Automatic Execution**:
-- Runs when a pull request is opened
-- Runs when a pull request is edited
-- Runs when new commits are pushed to a pull request branch (synchronize)
 
 **What It Validates**:
 - Code style consistency

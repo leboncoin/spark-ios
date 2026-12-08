@@ -50,6 +50,7 @@ struct CheckboxCardShowcaseConfigurationView: View {
             value: self.$model.numberOfCards,
             bounds: 2...4
         )
+        ToggleConfigurationItemView(name: "is slot", isOn: self.$model.isSlot)
         ToggleConfigurationItemView(name: "is description", isOn: self.$model.isDescription)
         ToggleConfigurationItemView(name: "is addon", isOn: self.$model.isAddon)
         ToggleConfigurationItemView(name: "is last card disabled", isOn: self.$model.isLastCardDisabled)

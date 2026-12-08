@@ -46,7 +46,19 @@ struct RadioCardShowcaseComponentView: View {
 
     @ViewBuilder
     private func card(tag: Int) -> some View {
-        if self.model.isAddon {
+        if self.model.isSlot {
+            // Custom content (one slot)
+            SparkRadioCard(tag: tag) {
+                HStack(spacing: 12) {
+                    Image(systemName: self.model.icon(tag: tag))
+                        .font(.title2)
+                        .foregroundStyle(.secondary)
+                        .accessibilityHidden(true)
+                    Text(self.model.title(tag: tag))
+                        .font(.headline)
+                }
+            }
+        } else if self.model.isAddon {
             // Title, optional description, with addon
             SparkRadioCard(
                 tag: tag,

@@ -2078,6 +2078,40 @@
         }
       }
     },
+    "checkbox_card_slot_description" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A custom content (one slot) displayed next to the checkbox, instead of the title, the description and the addon."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un contenu personnalisé (un slot) affiché à côté du checkbox, à la place du titre, de la description et de l'addon."
+          }
+        }
+      }
+    },
+    "checkbox_card_slot_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slot"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slot"
+          }
+        }
+      }
+    },
     "checkbox_card_title" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3818,6 +3852,38 @@
         }
       }
     },
+    "dots_indicator_automatic_description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "With an interval, a timer moves to the next page. The timer is paused when the component is disabled, VoiceOver is running or the app is in background."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avec un intervalle, un timer passe à la page suivante. Le timer est mis en pause quand le composant est désactivé, que VoiceOver est actif ou que l'app est en arrière-plan."
+          }
+        }
+      }
+    },
+    "dots_indicator_automatic_title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatic"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatique"
+          }
+        }
+      }
+    },
     "dots_indicator_current_page_description" : {
       "localizations" : {
         "en" : {
@@ -3914,6 +3980,38 @@
         }
       }
     },
+    "dots_indicator_loop_description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What the automatic mode does on the last page: stop, restart from the first page or go back in reverse."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce que fait le mode automatique sur la dernière page : s'arrêter, recommencer à la première page ou repartir en sens inverse."
+          }
+        }
+      }
+    },
+    "dots_indicator_loop_title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Loop"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Boucle"
+          }
+        }
+      }
+    },
     "dots_indicator_number_of_pages_description" : {
       "localizations" : {
         "en" : {
@@ -3942,6 +4040,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nombre de pages"
+          }
+        }
+      }
+    },
+    "dots_indicator_position_description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "With a fractional position (e.g. 1.5), the dots follow the swipe of the pages: the size and the color of the dots are interpolated without animation."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avec une position décimale (ex : 1.5), les points suivent le swipe des pages : la taille et la couleur des points sont interpolées sans animation."
+          }
+        }
+      }
+    },
+    "dots_indicator_position_title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Position"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Position"
           }
         }
       }
@@ -6906,6 +7036,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bouton radio masqué"
+          }
+        }
+      }
+    },
+    "radio_card_slot_description" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A custom content (one slot) displayed next to the radio button, instead of the title, the description and the addon."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un contenu personnalisé (un slot) affiché à côté du bouton radio, à la place du titre, de la description et de l'addon."
+          }
+        }
+      }
+    },
+    "radio_card_slot_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slot"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slot"
           }
         }
       }

@@ -13,7 +13,7 @@ private struct DotsIndicatorDotViewModifier: ViewModifier {
 
     // MARK: - Properties
 
-    let isActive: Bool
+    let progress: CGFloat
 
     @Environment(\.theme) private var theme
     @Environment(\.dotsIndicatorSize) private var size
@@ -23,9 +23,9 @@ private struct DotsIndicatorDotViewModifier: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            .foregroundStyle(self.theme.colors.dot(intent: self.intent, isActive: self.isActive))
+            .foregroundStyle(self.theme.colors.dot(intent: self.intent, progress: self.progress))
             .sparkFrame(
-                width: self.theme.size.dotWidth(size: self.size, isActive: self.isActive),
+                width: self.theme.size.dotWidth(size: self.size, progress: self.progress),
                 height: self.theme.size.dotHeight(size: self.size)
             )
             .sparkCornerRadius(self.theme.border.radius)
@@ -34,7 +34,7 @@ private struct DotsIndicatorDotViewModifier: ViewModifier {
 
 extension View {
 
-    func dotsIndicatorDot(isActive: Bool) -> some View {
-        self.modifier(DotsIndicatorDotViewModifier(isActive: isActive))
+    func dotsIndicatorDot(progress: CGFloat) -> some View {
+        self.modifier(DotsIndicatorDotViewModifier(progress: progress))
     }
 }

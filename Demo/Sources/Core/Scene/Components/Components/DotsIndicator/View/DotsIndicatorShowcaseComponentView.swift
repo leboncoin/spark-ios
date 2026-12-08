@@ -35,16 +35,36 @@ struct DotsIndicatorShowcaseComponentView: View {
 
     @ViewBuilder
     private func dotsIndicator() -> some View {
-        switch self.model.isInteractive {
+        let position: CGFloat? = self.model.isFollowingSwipe ? self.model.position : nil
+
+        switch (self.model.isAutomatic, self.model.isFollowingSwipe, self.model.isInteractive) {
+        // Automatic (with an optional position)
+        case (true, _, _):
+            SparkDotsIndicator(
+                numberOfPages: self.model.numberOfPages,
+                currentPage: self.$model.currentPage,
+                interval: .seconds(self.model.autoInterval),
+                isPaused: self.model.isPaused,
+                loop: self.model.loop,
+                position: position
+            )
+
+        // Follows the swipe
+        case (false, true, _):
+            SparkDotsIndicator(
+                numberOfPages: self.model.numberOfPages,
+                position: self.model.position
+            )
+
         // Interactive
-        case true:
+        case (false, false, true):
             SparkDotsIndicator(
                 numberOfPages: self.model.numberOfPages,
                 currentPage: self.$model.currentPage
             )
 
         // Not interactive
-        case false:
+        case (false, false, false):
             SparkDotsIndicator(
                 numberOfPages: self.model.numberOfPages,
                 currentPage: self.model.currentPage

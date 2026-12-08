@@ -56,10 +56,46 @@ struct DotsIndicatorShowcaseConfigurationView: View {
             bounds: 0...max(self.model.numberOfPages - 1, 0),
             step: 1
         )
+        if !self.model.isAutomatic && !self.model.isFollowingSwipe {
+            ToggleConfigurationItemView(
+                name: "is interactive",
+                isOn: self.$model.isInteractive
+            )
+        }
         ToggleConfigurationItemView(
-            name: "is interactive",
-            isOn: self.$model.isInteractive
+            name: "is following swipe (position)",
+            isOn: self.$model.isFollowingSwipe
         )
+        if self.model.isFollowingSwipe {
+            SliderConfigurationItemView(
+                name: "position",
+                selectedValue: self.$model.position,
+                range: 0...CGFloat(max(self.model.numberOfPages - 1, 0)),
+                step: 0.05,
+                showValue: true
+            )
+        }
+        ToggleConfigurationItemView(
+            name: "is automatic",
+            isOn: self.$model.isAutomatic
+        )
+        if self.model.isAutomatic {
+            StepperConfigurationItemView(
+                name: "interval (seconds)",
+                value: self.$model.autoInterval,
+                bounds: 1...10,
+                step: 1
+            )
+            ToggleConfigurationItemView(
+                name: "is paused",
+                isOn: self.$model.isPaused
+            )
+            EnumConfigurationItemView(
+                name: "loop",
+                values: DotsIndicatorLoop.allCases,
+                selectedValue: self.$model.loop
+            )
+        }
     }
 }
 
