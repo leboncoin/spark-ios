@@ -8,7 +8,8 @@
 
 import Foundation
 
+/// Used only by the UIKit views. The SwiftUI views use the ``ProgressBarToken``.
 enum ProgressBarConstants {
     /// The height of the track & indicators
-    static let height: CGFloat = 4
+    static let height: CGFloat = ProgressBarToken.Size().height
 }

@@ -52,13 +52,7 @@ public struct SparkProgressBarIndeterminate: View {
 
     // MARK: - Properties
 
-    @Environment(\.theme) private var theme
-    @Environment(\.progressBarIntent) private var intent
-    @Environment(\.progressBarShape) private var shape
-
     private let isAnimated: Bool
-
-    @StateObject private var viewModel = ProgressBarIndeterminateViewModel()
 
     // MARK: - Initialization
 
@@ -90,34 +84,10 @@ public struct SparkProgressBarIndeterminate: View {
 
     public var body: some View {
         ProgressView()
-            .progressViewStyle(ProgressBarStyle(
-                colors: self.viewModel.colors,
-                cornerRadius: self.viewModel.cornerRadius,
-                indicatorModifier: ProgressBarIndeterminateModifier(viewModel: self.viewModel)
-            ))
-            .sparkFrame(height: ProgressBarConstants.height)
+            .progressViewStyle(ProgressBarStyle(isAnimated: self.isAnimated))
+            .progressBarHeight()
             .accessibilityIdentifier(ProgressBarAccessibilityIdentifier.view)
             .accessibilityHidden(true)
             .sparkVisualIdentification()
-            .onAppear() {
-                self.viewModel.setup(
-                    theme: self.theme.value,
-                    intent: self.intent,
-                    shape: self.shape,
-                    isAnimated: self.isAnimated
-                )
-            }
-            .onChange(of: self.theme) {
-                self.viewModel.theme = self.theme.value
-            }
-            .onChange(of: self.intent) {
-                self.viewModel.intent = self.intent
-            }
-            .onChange(of: self.shape) {
-                self.viewModel.shape = self.shape
-            }
-            .onChange(of: self.isAnimated) {
-                self.viewModel.isAnimated = self.isAnimated
-            }
     }
 }

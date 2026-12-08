@@ -24,5 +24,6 @@ struct ProgressBarIndeterminateShowcaseComponentView: View {
             .sparkTheme(self.theme)
             .sparkProgressBarIntent(self.model.intent)
             .sparkProgressBarShape(self.model.shape)
+            .frame(maxWidth: 200)
     }
 }

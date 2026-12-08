@@ -8,11 +8,12 @@
 
 import Foundation
 
+/// Used only by the UIKit views. The SwiftUI views use the ``ProgressBarToken``.
 enum ProgressBarIndeterminateConstants {
     enum Animation {
         /// Animation duration is 400ms
-        static let duration = 0.4
+        static let duration = ProgressBarToken.Animation().duration
         /// Animation max width ratio is 0.5 (component half the width)
-        static let maxWidthRatio = 0.5
+        static let maxWidthRatio = ProgressBarToken.Size().indeterminateIndicatorMaxWidthRatio
     }
 }
