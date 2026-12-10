@@ -7,11 +7,23 @@
     "figma": "https://www.figma.com/design/0QchRdipAVuvVoDfTjLrgQ/Spark-Component-Specs?node-id=127-1880"
   },
   {
+    "title": "CheckboxCard Component",
+    "description": "A selectable card used to select or deselect multiple options in a list",
+    "image": "selection-card-checkbox",
+    "figma": "https://www.figma.com/design/0QchRdipAVuvVoDfTjLrgQ/Spark-Component-Specs?node-id=71842-28249"
+  },
+  {
     "title": "RadioButton Component",
     "description": "A small circle used to select only one option from a list of choices",
     "image": "radio-button",
     "zeroheight": "https://zeroheight.com/1186e1705/p/98058f-radio-button",
     "figma": "https://www.figma.com/design/0QchRdipAVuvVoDfTjLrgQ/Spark-Component-Specs?node-id=127-6137"
+  },
+  {
+    "title": "RadioCard Component",
+    "description": "A selectable card used to select only one option from a list of choices",
+    "image": "selection-card-radio",
+    "figma": "https://www.figma.com/design/0QchRdipAVuvVoDfTjLrgQ/Spark-Component-Specs?node-id=71842-28249"
   },
   {
     "title": "Toggle Component",
