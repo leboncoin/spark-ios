@@ -40,7 +40,7 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      max-width: 1200px;
+      max-width: 1600px;
       margin: 50px auto;
       padding: 20px 20px 100px 20px;
       line-height: 1.6;
@@ -150,9 +150,35 @@
       font-size: 18px;
     }
 
+    .search-bar {
+      width: 100%;
+      max-width: 400px;
+      padding: 12px 16px;
+      margin-bottom: 30px;
+      font-size: 16px;
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      background: var(--card-bg);
+      color: var(--text-color);
+      box-sizing: border-box;
+      outline: none;
+    }
+
+    .search-bar:focus {
+      border-color: var(--link-color);
+    }
+
+    .no-results {
+      color: var(--subtitle-color);
+    }
+
+    .package-card[hidden] {
+      display: none;
+    }
+
     .package-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 30px;
       list-style: none;
       padding: 0;
@@ -180,7 +206,6 @@
 
     .card-image-container {
       width: 100%;
-      height: 200px;
       overflow: hidden;
       background: var(--card-bg);
       display: flex;
@@ -194,8 +219,8 @@
 
     .card-image {
       width: 100%;
-      height: 100%;
-      object-fit: contain;
+      height: auto;
+      display: block;
     }
 
     .card-content {
@@ -251,6 +276,24 @@
       margin: auto;
     }
 
+    @media (max-width: 1300px) {
+      .package-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 1100px) {
+      .package-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 900px) {
+      .package-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
     @media (max-width: 768px) {
       .package-grid {
         grid-template-columns: 1fr;
@@ -269,6 +312,8 @@
     </button>
   </div>
   <p class="intro">Welcome to the Spark's documentation.</p>
+  <input type="search" class="search-bar" id="searchBar" placeholder="Search a component..." aria-label="Search a component" autocomplete="off">
+  <p class="no-results" id="noResults" hidden>No result found.</p>
   <ul class="package-grid" id="packageGrid">
     <!-- Cards will be dynamically generated here -->
   </ul>
@@ -314,10 +359,24 @@
         const response = await fetch('packages.json');
         const packages = await response.json();
 
+        // Sort by title: "Spark", "Theming", "Common" first, "Demo" last
+        const pinnedFirst = ['Spark', 'Theming', 'Common'];
+        const pinnedLast = ['Demo'];
+        const rank = (title) => {
+          if (pinnedFirst.includes(title)) return pinnedFirst.indexOf(title) - pinnedFirst.length;
+          if (pinnedLast.includes(title)) return 1 + pinnedLast.indexOf(title);
+          return 0;
+        };
+        packages.sort((a, b) =>
+          rank(a.title) - rank(b.title) ||
+          a.title.localeCompare(b.title, 'en', { sensitivity: 'base' })
+        );
+
         packages.forEach(pkg => {
           // Create card element
           const card = document.createElement('li');
           card.className = 'package-card';
+          card.dataset.title = pkg.title.toLowerCase();
 
           const link = document.createElement('a');
           link.href = pkg.path;
@@ -450,6 +509,20 @@
       updateImages(theme);
       localStorage.setItem('theme', theme);
     };
+
+    // Filter cards by name
+    const searchBar = document.getElementById('searchBar');
+    const noResults = document.getElementById('noResults');
+    searchBar.addEventListener('input', () => {
+      const query = searchBar.value.trim().toLowerCase();
+      let visibleCount = 0;
+      packageGrid.querySelectorAll('.package-card').forEach(card => {
+        const isVisible = card.dataset.title.includes(query);
+        card.hidden = !isVisible;
+        if (isVisible) visibleCount++;
+      });
+      noResults.hidden = visibleCount > 0;
+    });
 
     // Initialize theme and load packages
     applyTheme(getThemePreference());
