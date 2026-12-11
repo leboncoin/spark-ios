@@ -359,8 +359,8 @@
         const response = await fetch('packages.json');
         const packages = await response.json();
 
-        // Sort by title: "Spark", "Theming", "Common" first, "Demo" last
-        const pinnedFirst = ['Spark', 'Theming', 'Common'];
+        // Sort by title: "Spark", "Theming", "Resources", "Common" first, "Demo" last
+        const pinnedFirst = ['Spark', 'Theming', 'Resources', 'Common'];
         const pinnedLast = ['Demo'];
         const rank = (title) => {
           if (pinnedFirst.includes(title)) return pinnedFirst.indexOf(title) - pinnedFirst.length;
