@@ -416,6 +416,23 @@ All component development skills support parameter-based targeting:
 
 ---
 
+## Demo Skills
+
+### spark-run-demo
+
+**Purpose**: Launch the demo app.
+
+**Usage**: `/spark-run-demo` (macOS) or `/spark-run-demo ios`
+
+**Workflow**:
+1. Runs `xcodegen`
+2. Opens `Spark.xcodeproj` in Xcode
+3. Builds and launches `SparkDemoApp` on macOS (default) or on the iOS Simulator
+
+---
+
+
+
 ## Git & Deployment Skills
 
 ### spark-push
