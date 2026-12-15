@@ -269,7 +269,7 @@ public struct SparkSlider<TitleLabel, ValueLabel, MinValueLabel, MaxValueLabel, 
         SparkVStack(alignment: .leading, spacing: self.viewModel.spacing) {
 
             // Optional Header
-            if !(self.titleLabel() is EmptyView) || !(self.valueLabel() is EmptyView) {
+            if !self.titleLabel().isEmptyView || !self.valueLabel().isEmptyView {
                 SparkAdaptiveStack(spacing: self.viewModel.spacing) {
                     self.titleLabel()
                         .font(self.viewModel.typographies.titleFontToken)
@@ -284,7 +284,7 @@ public struct SparkSlider<TitleLabel, ValueLabel, MinValueLabel, MaxValueLabel, 
                 }
             }
 
-            if self.isFloatingValueLabel && !(self.valueLabel() is EmptyView) {
+            if self.isFloatingValueLabel && !self.valueLabel().isEmptyView {
                 GeometryReader { geometry in
                     ZStack(alignment: .leading) {
 
@@ -295,7 +295,7 @@ public struct SparkSlider<TitleLabel, ValueLabel, MinValueLabel, MaxValueLabel, 
                         }
 
                         // Optional Value Label
-                        if self.isFloatingValueLabel && !(self.valueLabel() is EmptyView) {
+                        if self.isFloatingValueLabel && !self.valueLabel().isEmptyView {
                             self.valueStyledLabel()
                                 .viewSize { newSize in
                                     self.floatingValueLabelSize = newSize
@@ -319,7 +319,7 @@ public struct SparkSlider<TitleLabel, ValueLabel, MinValueLabel, MaxValueLabel, 
             }
 
             // Optional Range Labels
-            if !(self.minValueLabel() is EmptyView) || !(self.maxValueLabel() is EmptyView) {
+            if !self.minValueLabel().isEmptyView || !self.maxValueLabel().isEmptyView {
                 SparkHStack(spacing: self.viewModel.spacing) {
                     self.minValueLabel()
 
