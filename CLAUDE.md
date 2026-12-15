@@ -87,6 +87,7 @@ Always use the matching skill (`.claude/skills`):
 | Tag + GitHub release | `spark-release` |
 | Jira ticket (iOS Spark) | `spark-jira-ticket` |
 | Before push / push | `spark-check-before-push`, `spark-push` |
+| Launch the demo app (macOS by default, or iOS) | `spark-run-demo` |
 
 # Best practices
 
