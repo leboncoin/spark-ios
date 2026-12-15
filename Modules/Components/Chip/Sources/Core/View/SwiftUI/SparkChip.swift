@@ -259,7 +259,7 @@ public struct SparkChip<Label, ExtraContent>: View where Label: View, ExtraConte
 
     @ViewBuilder
     private func labelContent() -> some View {
-        if !(self.label is EmptyView && self.extraContent is EmptyView) {
+        if !(self.label.isEmptyView && self.extraContent.isEmptyView) {
             SparkHStack(spacing: self.theme.layout.extraContentSpacing) {
                 self.label
                     .chipContent(isPressed: self.isPressed)

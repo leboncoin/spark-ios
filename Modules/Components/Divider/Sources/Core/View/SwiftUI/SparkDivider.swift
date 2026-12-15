@@ -214,7 +214,7 @@ public struct SparkDivider<Label>: View where Label: View {
 
     public var body: some View {
         self.contentStack {
-            if (self.label() is EmptyView) {
+            if self.label().isEmptyView {
 
                 // Separator only
                 self.separator()
