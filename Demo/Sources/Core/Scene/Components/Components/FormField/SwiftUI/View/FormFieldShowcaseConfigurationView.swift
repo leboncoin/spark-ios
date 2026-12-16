@@ -26,9 +26,6 @@ struct FormFieldShowcaseConfigurationView: View {
             },
             mainItemsView: {
                 self.configurationItemsView()
-            },
-            otherAccessibilityItemsView: {
-                self.otherAccessibilityItemsView()
             }
         )
     }
@@ -43,63 +40,28 @@ struct FormFieldShowcaseConfigurationView: View {
             selectedValue: self.$model.componentType
         )
         EnumConfigurationItemView(
-            name: "feedback state",
-            values: FormFieldFeedbackState.allCases,
-            selectedValue: self.$model.feedbackState
+            name: "state",
+            values: FormFieldState.allCases,
+            selectedValue: self.$model.state
         )
         TextFieldConfigurationItemView(name: "title", text: self.$model.title)
         ToggleConfigurationItemView(name: "is required", isOn: self.$model.isRequired)
-        TextFieldConfigurationItemView(name: "helper", text: self.$model.helper)
-        OptionalEnumConfigurationItemView(
-            name: "helper icon",
-            values: Iconography.allCases,
-            selectedValue: self.$model.helperIcon
-        )
-        OptionalEnumConfigurationItemView(
-            name: "clear button icon",
-            values: Iconography.allCases,
-            selectedValue: self.$model.clearButtonIcon
-        )
 
-        if self.model.clearButtonIcon != nil {
-            TextFieldConfigurationItemView(
-                name: "clear button title",
-                text: self.$model.clearButtonTitle
+        if self.model.isRequired {
+            EnumConfigurationItemView(
+                name: "required style",
+                values: FormFieldRequiredStyle.allCases,
+                selectedValue: self.$model.requiredStyle
             )
         }
+
+        TextFieldConfigurationItemView(name: "description", text: self.$model.descriptionText)
+        TextFieldConfigurationItemView(name: "helper", text: self.$model.helper)
+        ToggleConfigurationItemView(name: "is clear button", isOn: self.$model.isClearButton)
 
         if self.model.componentType.isSecondaryHelper {
             ToggleConfigurationItemView(name: "is counter", isOn: self.$model.isCounter)
         }
-    }
-
-    @ViewBuilder
-    private func otherAccessibilityItemsView() -> some View {
-        TextFieldConfigurationItemView(
-            name: "title accessibility label",
-            text: self.$model.titleAccessibilityLabel,
-            orientation: .vertical
-        )
-        TextFieldConfigurationItemView(
-            name: "clear button accessibility label",
-            text: self.$model.clearButtonAccessibilityLabel,
-            orientation: .vertical
-        )
-        TextFieldConfigurationItemView(
-            name: "helper accessibility label",
-            text: self.$model.helperAccessibilityLabel,
-            orientation: .vertical
-        )
-        TextFieldConfigurationItemView(
-            name: "secondary helper accessibility label",
-            text: self.$model.secondaryHelperAccessibilityLabel,
-            orientation: .vertical
-        )
-        TextFieldConfigurationItemView(
-            name: "secondary helper accessibility value",
-            text: self.$model.secondaryHelperAccessibilityValue,
-            orientation: .vertical
-        )
     }
 }
 

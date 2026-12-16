@@ -9,39 +9,26 @@
 import Foundation
 @_spi(SI_SPI) import SparkComponentFormField
 
-/// Build the code to implement a form field from a model.
+/// Build the code to implement a ``SparkFormField`` from a model.
 enum FormFieldShowcaseCode: ComponentShowcaseCodeBuilder {
 
     // MARK: - Modifier
 
     enum Modifier: ComponentShowcaseCodeModifier {
-        case clearButton
-        case counter
+        case state
+        case isRequired
+        case requiredStyle
         case isEnabled
 
         // MARK: - Methods
 
         func code(_ model: FormFieldShowcaseModel) -> String {
             return switch self {
-            case .clearButton: Self.clearButtonCode(model)
-            case .counter: ".counter(on: text, limit: \(model.counterLimit))"
+            case .state: ".sparkFormFieldState(.\(model.state))"
+            case .isRequired: ".sparkFormFieldIsRequired(\(model.isRequired))"
+            case .requiredStyle: ".sparkFormFieldRequiredStyle(.\(model.requiredStyle))"
             case .isEnabled: ".disabled(\(!model.isEnabled.value))"
             }
-        }
-
-        private static func clearButtonCode(_ model: FormFieldShowcaseModel) -> String {
-            guard let icon = model.clearButtonIcon else {
-                return ".clearButton(icon: nil, action: {})"
-            }
-
-            var code = ".clearButton(\n"
-            if !model.clearButtonTitle.isEmpty {
-                code += "    title: \"\(model.clearButtonTitle)\",\n"
-            }
-            code += "    icon: Image(\"\(icon.rawValue)\"),\n"
-            code += "    action: {}\n"
-            code += ")"
-            return code
         }
     }
 
@@ -51,25 +38,27 @@ enum FormFieldShowcaseCode: ComponentShowcaseCodeBuilder {
         _ model: FormFieldShowcaseModel,
         modifiers: [Modifier] = []
     ) -> String {
-        var parameters = ["    theme: theme"]
-        if model.feedbackState != .default {
-            parameters.append("    feedbackState: .\(model.feedbackState)")
-        }
+        var parameters = [String]()
         if !model.title.isEmpty {
             parameters.append("    title: \"\(model.title)\"")
+        }
+        if !model.descriptionText.isEmpty {
+            parameters.append("    description: \"\(model.descriptionText)\"")
         }
         if !model.helper.isEmpty {
             parameters.append("    helper: \"\(model.helper)\"")
         }
-        if let helperIcon = model.helperIcon {
-            parameters.append("    helperImage: Image(\"\(helperIcon.rawValue)\")")
+        if model.isCounter, model.componentType.isSecondaryHelper {
+            parameters.append("    counter: SparkFormFieldCounter(value: text.count, limit: \(model.counterLimit))")
         }
-        if model.isRequired {
-            parameters.append("    isRequired: true")
+        if model.isClearButton {
+            parameters.append("    clearAction: { text = \"\" }")
         }
 
-        var code = "FormFieldView(\n"
-        code += parameters.joined(separator: ",\n") + "\n"
+        var code = "SparkFormField("
+        if !parameters.isEmpty {
+            code += "\n" + parameters.joined(separator: ",\n") + "\n"
+        }
         code += ") {\n"
         code += "    " + self.componentCode(model.componentType) + "\n"
         code += "}"

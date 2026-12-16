@@ -20,7 +20,8 @@ import SwiftUI
 struct ComponentShowcaseView<
     ComponentView: View,
     ConfigurationView: View,
-    PropertiesView: View
+    PropertiesView: View,
+    AccessibilitySizesComponentView: View
 >: View {
 
     // MARK: - Properties
@@ -38,16 +39,20 @@ struct ComponentShowcaseView<
     private let componentView: () -> ComponentView
     private let configurationView: () -> ConfigurationView
     private let propertiesView: () -> PropertiesView
+    private let accessibilitySizesComponentView: () -> AccessibilitySizesComponentView
 
     // MARK: - Initialization
 
+    /// - Parameters:
+    ///   - accessibilitySizesComponentView: The component displayed in the accessibility sizes section.
     init(
         name: String,
         documentationLinks: any ComponentLinks,
         interaction: ComponentShowcaseInteraction? = nil,
         @ViewBuilder componentView: @escaping () -> ComponentView,
         @ViewBuilder configurationView: @escaping () -> ConfigurationView,
-        @ViewBuilder propertiesView: @escaping () -> PropertiesView
+        @ViewBuilder propertiesView: @escaping () -> PropertiesView,
+        @ViewBuilder accessibilitySizesComponentView: @escaping () -> AccessibilitySizesComponentView
     ) {
         self.name = name
         self.documentationLinks = documentationLinks
@@ -55,6 +60,7 @@ struct ComponentShowcaseView<
         self.componentView = componentView
         self.configurationView = configurationView
         self.propertiesView = propertiesView
+        self.accessibilitySizesComponentView = accessibilitySizesComponentView
     }
 
     // MARK: - View
@@ -103,7 +109,7 @@ struct ComponentShowcaseView<
                     description: .showcaseDynamicTypeDescription
                 ) {
                     ComponentShowcaseDynamicTypeView {
-                        self.componentView()
+                        self.accessibilitySizesComponentView()
                             .showcaseComponentMaxWidth()
                     }
                 }
@@ -165,6 +171,31 @@ struct ComponentShowcaseView<
                 .presentationDetents([.medium, .large])
                 .presentationDragIndicator(.visible)
         }
+    }
+}
+
+// MARK: - Initialization
+
+extension ComponentShowcaseView where AccessibilitySizesComponentView == ComponentView {
+
+    /// The accessibility sizes section displays the playground component.
+    init(
+        name: String,
+        documentationLinks: any ComponentLinks,
+        interaction: ComponentShowcaseInteraction? = nil,
+        @ViewBuilder componentView: @escaping () -> ComponentView,
+        @ViewBuilder configurationView: @escaping () -> ConfigurationView,
+        @ViewBuilder propertiesView: @escaping () -> PropertiesView
+    ) {
+        self.init(
+            name: name,
+            documentationLinks: documentationLinks,
+            interaction: interaction,
+            componentView: componentView,
+            configurationView: configurationView,
+            propertiesView: propertiesView,
+            accessibilitySizesComponentView: componentView
+        )
     }
 }
 
