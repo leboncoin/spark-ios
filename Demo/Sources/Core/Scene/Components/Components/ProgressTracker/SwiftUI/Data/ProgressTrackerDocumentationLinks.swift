@@ -12,6 +12,6 @@ struct ProgressTrackerDocumentationLinks: ComponentLinks {
 
     // MARK: - Properties
 
-    let figmaLink: String? = "https://www.figma.com/design/0QchRdipAVuvVoDfTjLrgQ/Spark-Component-Specs?node-id=12212-6713"
+    let figmaLink: String? = "https://www.figma.com/design/0QchRdipAVuvVoDfTjLrgQ/Spark-Component-Specs?node-id=41021-14133"
     let documentationLink: String? = "https://leboncoin.github.io/spark-ios/sparkcomponentprogresstracker/documentation/sparkcomponentprogresstracker/documentation"
 }

@@ -7,9 +7,9 @@
 //
 
 import SwiftUI
+import SparkCommon
 @_spi(SI_SPI) import SparkComponentProgressTracker
 
-/// The Spark progress tracker built from a ``ProgressTrackerShowcaseModel``.
 struct ProgressTrackerShowcaseComponentView: View {
 
     // MARK: - Type Alias
@@ -20,10 +20,10 @@ struct ProgressTrackerShowcaseComponentView: View {
 
     let model: ProgressTrackerShowcaseModel
 
-    private var currentPageIndex: Binding<Int> {
+    private var currentStep: Binding<Int> {
         Binding(
-            get: { self.model.currentPageIndex },
-            set: { self.model.currentPageIndex = $0 }
+            get: { self.model.currentStep },
+            set: { self.model.currentStep = $0 }
         )
     }
 
@@ -31,95 +31,105 @@ struct ProgressTrackerShowcaseComponentView: View {
 
     var body: some View {
         self.component()
-            .interactionState(self.model.interactionState)
-            .useFullWidth(self.model.useFullWidth)
-            .completedIndicatorImage(.init(icon: self.model.completedIndicatorIcon))
-            .demoDisabledPage(self.model)
-            .demoContentType(self.model)
-            .demoCurrentPageIndicatorImage(self.model)
+            .sparkTheme(self.model.theme.value)
+            .sparkProgressTrackerIntent(self.model.intent)
+            .sparkProgressTrackerVariant(self.model.variant)
+            .sparkProgressTrackerIndicatorSize(self.model.indicatorSize.value)
+            .sparkProgressTrackerIsSeparatorHidden(self.model.isSeparatorHidden)
+            .sparkProgressTrackerIsUpcomingStepSelectable(self.model.isUpcomingStepSelectable)
             .disabled(!self.model.isEnabled.value)
     }
 
-    private func component() -> ProgressTrackerView {
-        switch self.model.showLabel {
-        // With labels
-        case true:
-            ProgressTrackerView(
-                theme: self.model.theme.value,
-                intent: self.model.intent,
-                variant: self.model.variant,
-                size: self.model.size,
-                labels: self.model.labels,
-                orientation: self.model.orientation,
-                currentPageIndex: self.currentPageIndex
-            )
-
-        // Without labels
-        case false:
-            ProgressTrackerView(
-                theme: self.model.theme.value,
-                intent: self.model.intent,
-                variant: self.model.variant,
-                size: self.model.size,
-                numberOfPages: self.model.numberOfPages,
-                orientation: self.model.orientation,
-                currentPageIndex: self.currentPageIndex
-            )
-        }
-    }
-}
-
-// MARK: - Extension
-
-private extension ProgressTrackerView {
-
-    func demoDisabledPage(_ model: ProgressTrackerShowcaseModel) -> Self {
-        if let index = model.disabledPageIndex, index < model.numberOfPages {
-            self.disable(true, forIndex: index)
-        } else {
-            self
-        }
-    }
-
-    func demoCurrentPageIndicatorImage(_ model: ProgressTrackerShowcaseModel) -> Self {
-        if let icon = model.currentPageIndicatorIcon {
-            self.currentPageIndicatorImage(.init(icon: icon), forIndex: model.currentPageIndex)
-        } else {
-            self
-        }
-    }
-
-    func demoContentType(_ model: ProgressTrackerShowcaseModel) -> Self {
-        switch model.contentType {
-        // Default page number
-        case .page:
-            return self.showDefaultPageNumber(true)
-
-        // Nothing
-        case .none:
-            return self.showDefaultPageNumber(false)
-
-        // Text
-        case .text:
-            var copy = self
-            for index in 0..<model.numberOfPages {
-                copy = copy.indicatorLabel(
-                    ProgressTrackerShowcaseModel.indicatorText(index),
-                    forIndex: index
-                )
+    @ViewBuilder
+    private func component() -> some View {
+        switch self.model.orientation {
+        // Horizontal (interactive)
+        case .horizontal:
+            SparkHProgressTracker(selection: self.currentStep) {
+                self.items()
             }
-            return copy
 
-        // Icon
-        case .icon:
-            var copy = self
-            for index in 0..<model.numberOfPages {
-                copy = copy.indicatorImage(
-                    .init(icon: ProgressTrackerShowcaseModel.indicatorIcon),
-                    forIndex: index
-                )
+        // Vertical (not interactive)
+        case .vertical:
+            SparkVProgressTracker(selection: self.model.currentStep) {
+                self.items()
             }
-            return copy
+        }
+    }
+
+    private func items() -> some View {
+        ForEach(0..<self.model.numberOfSteps, id: \.self) { index in
+            self.item(index: index)
+                .disabled(self.model.disabledStep == index)
+        }
+    }
+
+    @ViewBuilder
+    private func item(index: Int) -> some View {
+        let text = ProgressTrackerShowcaseLabel.text(index: index)
+
+        switch (self.model.indicator.content(index: index), self.model.label) {
+        // Custom indicator, no label
+        case (nil, .none):
+            SparkProgressTrackerItem(tag: index) {
+                self.customIndicator()
+            } label: {
+                EmptyView()
+            }
+
+        // Custom indicator, text label
+        case (nil, .text):
+            SparkProgressTrackerItem(tag: index, text: text) {
+                self.customIndicator()
+            }
+
+        // Custom indicator, custom label
+        case (nil, .custom):
+            SparkProgressTrackerItem(tag: index) {
+                self.customIndicator()
+            } label: {
+                self.customLabel(text: text, index: index)
+            }
+
+        // Spec indicator, no label
+        case (let indicator?, .none):
+            SparkProgressTrackerItem(tag: index, indicator: indicator)
+
+        // Spec indicator, text label
+        case (let indicator?, .text):
+            SparkProgressTrackerItem(tag: index, indicator: indicator, text: text)
+
+        // Spec indicator, custom label
+        case (let indicator?, .custom):
+            SparkProgressTrackerItem(tag: index, indicator: indicator) {
+                self.customLabel(text: text, index: index)
+            }
+        }
+    }
+
+    private func customIndicator() -> some View {
+        Image(systemName: "star")
+    }
+
+    @ViewBuilder
+    private func customLabel(text: String, index: Int) -> some View {
+        switch self.model.orientation {
+        case .horizontal:
+            Text(text)
+                .italic()
+                .underline()
+
+        case .vertical:
+            SparkVStack(
+                alignment: .leading,
+                spacing: self.model.theme.value.layout.spacing.small
+            ) {
+                Text(text)
+                    .bold()
+                Text(ProgressTrackerShowcaseLabel.description(index: index))
+                    .font(.body)
+                Image(systemName: "photo")
+            }
         }
     }
 }

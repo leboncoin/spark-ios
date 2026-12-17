@@ -9,25 +9,22 @@
 import SwiftUI
 @_spi(SI_SPI) import SparkComponentProgressTracker
 
-/// The values used to display a progress tracker in the documentation page.
 @Observable
 final class ProgressTrackerShowcaseModel: ComponentShowcaseModel {
 
     // MARK: - Properties
 
-    var intent: ProgressTrackerIntent = .main
-    var variant: ProgressTrackerVariant = .tinted
-    var size: ProgressTrackerSize = .medium
     var orientation: ProgressTrackerOrientation = .horizontal
-    var interactionState: ProgressTrackerInteractionState = .none
-    var contentType: ProgressTrackerContentType = .page
-    var showLabel: Bool = true
-    var numberOfPages: Int = 3
-    var currentPageIndex: Int = 1
-    var disabledPageIndex: Int?
-    var useFullWidth: Bool = false
-    var completedIndicatorIcon: Iconography?
-    var currentPageIndicatorIcon: Iconography?
+    var intent: ProgressTrackerIntent = .support
+    var variant: ProgressTrackerVariant = .tinted
+    var indicatorSize: ProgressTrackerShowcaseIndicatorSize = .large
+    var indicator: ProgressTrackerShowcaseIndicator = .automatic
+    var label: ProgressTrackerShowcaseLabel = .text
+    var numberOfSteps: Int = 4
+    var currentStep: Int = 1
+    var disabledStep: Int?
+    var isSeparatorHidden: Bool = false
+    var isUpcomingStepSelectable: Bool = true
 
     // MARK: - Initialization
 
@@ -38,11 +35,11 @@ final class ProgressTrackerShowcaseModel: ComponentShowcaseModel {
 
     convenience init(
         orientation: ProgressTrackerOrientation = .horizontal,
-        currentPageIndex: Int = 1
+        currentStep: Int = 1
     ) {
         self.init()
         self.orientation = orientation
-        self.currentPageIndex = currentPageIndex
+        self.currentStep = currentStep
     }
 
     // MARK: - Methods
@@ -54,33 +51,16 @@ final class ProgressTrackerShowcaseModel: ComponentShowcaseModel {
             return
         }
 
+        self.orientation = model.orientation
         self.intent = model.intent
         self.variant = model.variant
-        self.size = model.size
-        self.orientation = model.orientation
-        self.interactionState = model.interactionState
-        self.contentType = model.contentType
-        self.showLabel = model.showLabel
-        self.numberOfPages = model.numberOfPages
-        self.currentPageIndex = model.currentPageIndex
-        self.disabledPageIndex = model.disabledPageIndex
-        self.useFullWidth = model.useFullWidth
-        self.completedIndicatorIcon = model.completedIndicatorIcon
-        self.currentPageIndicatorIcon = model.currentPageIndicatorIcon
+        self.indicatorSize = model.indicatorSize
+        self.indicator = model.indicator
+        self.label = model.label
+        self.numberOfSteps = model.numberOfSteps
+        self.currentStep = model.currentStep
+        self.disabledStep = model.disabledStep
+        self.isSeparatorHidden = model.isSeparatorHidden
+        self.isUpcomingStepSelectable = model.isUpcomingStepSelectable
     }
-
-    // MARK: - Getter
-
-    /// The labels of the pages.
-    var labels: [String] {
-        (0..<self.numberOfPages).map { "Page \($0 + 1)" }
-    }
-
-    /// The indicator text of a page (used by the *text* content type).
-    static func indicatorText(_ index: Int) -> String {
-        "A\(index + 1)"
-    }
-
-    /// The indicator icon of the pages (used by the *icon* content type).
-    static let indicatorIcon: Iconography = .check
 }

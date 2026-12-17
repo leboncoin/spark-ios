@@ -20,15 +20,41 @@ struct ProgressTrackerShowcaseView: View {
 
     // MARK: - Properties
 
+    /// The orientation of the progress tracker (one demo page for each orientation).
+    let orientation: ProgressTrackerOrientation
+
     /// The model of the playground progress tracker, updated from the configuration sheet.
-    @State private var model = Model()
+    @State private var model: Model
+
+    // MARK: - Initialization
+
+    init(orientation: ProgressTrackerOrientation) {
+        self.orientation = orientation
+        self._model = State(initialValue: Model(orientation: orientation))
+    }
+
+    private var name: String {
+        return switch self.orientation {
+        case .horizontal: .progressTrackerHorizontalTitle
+        case .vertical: .progressTrackerVerticalTitle
+        }
+    }
+
+    /// Only the horizontal progress tracker is interactive.
+    private var interaction: ComponentShowcaseInteraction? {
+        return switch self.orientation {
+        case .horizontal: .selection { ProgressTrackerShowcaseLabel.text(index: self.model.currentStep) }
+        case .vertical: nil
+        }
+    }
 
     // MARK: - View
 
     var body: some View {
         ComponentShowcaseView(
-            name: .progressTrackerTitle,
+            name: self.name,
             documentationLinks: ProgressTrackerDocumentationLinks(),
+            interaction: self.interaction,
             componentView: {
                 ProgressTrackerShowcaseComponentView(model: self.model)
             },
@@ -50,45 +76,44 @@ private extension ProgressTrackerShowcaseView {
     func propertiesView() -> some View {
         self.contentPropertiesView()
         self.stylePropertiesView()
-        self.indicatorPropertiesView()
         self.statePropertiesView()
     }
 
     @ViewBuilder
     func contentPropertiesView() -> some View {
-        // Show label
+        // Number of steps
         self.property(
-            title: .progressTrackerShowLabelTitle,
-            description: .progressTrackerShowLabelDescription,
-            keyPath: \.showLabel,
-            values: [true, false],
-            valueName: Self.boolName
+            title: .progressTrackerNumberOfStepsTitle,
+            description: .progressTrackerNumberOfStepsDescription,
+            model: Model(orientation: self.orientation, currentStep: 0),
+            keyPath: \.numberOfSteps,
+            values: [2, 4, 6]
         )
 
-        // Number of pages
+        // Current step
         self.property(
-            title: .progressTrackerNumberOfPagesTitle,
-            description: .progressTrackerNumberOfPagesDescription,
-            model: Model(currentPageIndex: 0),
-            keyPath: \.numberOfPages,
-            values: [2, 3, 4, 5]
+            title: .progressTrackerCurrentStepTitle,
+            description: .progressTrackerCurrentStepDescription,
+            keyPath: \.currentStep,
+            values: [0, 1, 3]
         )
 
-        // Current page
+        // Indicator
         self.property(
-            title: .progressTrackerCurrentPageTitle,
-            description: .progressTrackerCurrentPageDescription,
-            keyPath: \.currentPageIndex,
-            values: [0, 1, 2]
+            title: .progressTrackerIndicatorContentTitle,
+            description: .progressTrackerIndicatorContentDescription,
+            keyPath: \.indicator,
+            values: ProgressTrackerShowcaseIndicator.allCases,
+            valueName: { $0.rawValue }
         )
 
-        // Content type
+        // Label
         self.property(
-            title: .progressTrackerContentTypeTitle,
-            description: .progressTrackerContentTypeDescription,
-            keyPath: \.contentType,
-            values: ProgressTrackerContentType.allCases,
-            modifiers: { _ in [.contentType] }
+            title: .progressTrackerLabelTitle,
+            description: .progressTrackerLabelDescription,
+            keyPath: \.label,
+            values: ProgressTrackerShowcaseLabel.allCases,
+            valueName: { $0.rawValue }
         )
     }
 
@@ -99,7 +124,8 @@ private extension ProgressTrackerShowcaseView {
             title: .progressTrackerIntentTitle,
             description: .progressTrackerIntentDescription,
             keyPath: \.intent,
-            values: ProgressTrackerIntent.allCases
+            values: ProgressTrackerIntent.allCases,
+            modifiers: { _ in [.intent] }
         )
 
         // Variant
@@ -107,80 +133,42 @@ private extension ProgressTrackerShowcaseView {
             title: .progressTrackerVariantTitle,
             description: .progressTrackerVariantDescription,
             keyPath: \.variant,
-            values: ProgressTrackerVariant.allCases
+            values: ProgressTrackerVariant.allCases,
+            modifiers: { _ in [.variant] }
         )
 
-        // Size
-        self.property(
-            title: .progressTrackerSizeTitle,
-            description: .progressTrackerSizeDescription,
-            keyPath: \.size,
-            values: ProgressTrackerSize.allCases
-        )
+        // Indicator size (vertical only)
+        if self.orientation == .vertical {
+            self.property(
+                title: .progressTrackerIndicatorSizeTitle,
+                description: .progressTrackerIndicatorSizeDescription,
+                keyPath: \.indicatorSize,
+                values: ProgressTrackerShowcaseIndicatorSize.allCases,
+                valueName: { $0.rawValue },
+                modifiers: { _ in [.indicatorSize] }
+            )
+        }
 
-        // Orientation
+        // Separator hidden
         self.property(
-            title: .progressTrackerOrientationTitle,
-            description: .progressTrackerOrientationDescription,
-            keyPath: \.orientation,
-            values: ProgressTrackerOrientation.allCases
-        )
-
-        // Use full width
-        self.property(
-            title: .progressTrackerUseFullWidthTitle,
-            description: .progressTrackerUseFullWidthDescription,
-            model: Model(orientation: .horizontal),
-            keyPath: \.useFullWidth,
+            title: .progressTrackerIsSeparatorHiddenTitle,
+            description: .progressTrackerIsSeparatorHiddenDescription,
+            keyPath: \.isSeparatorHidden,
             values: [false, true],
             valueName: Self.boolName,
-            modifiers: { _ in [.useFullWidth] }
-        )
-    }
-
-    @ViewBuilder
-    func indicatorPropertiesView() -> some View {
-        // Completed indicator icon
-        self.property(
-            title: .progressTrackerCompletedIndicatorIconTitle,
-            description: .progressTrackerCompletedIndicatorIconDescription,
-            model: Model(currentPageIndex: 2),
-            keyPath: \.completedIndicatorIcon,
-            values: [nil, .check, .starFill],
-            valueName: { $0?.rawValue ?? .showcaseNone },
-            modifiers: { _ in [.completedIndicatorImage] }
-        )
-
-        // Current indicator icon
-        self.property(
-            title: .progressTrackerCurrentIndicatorIconTitle,
-            description: .progressTrackerCurrentIndicatorIconDescription,
-            keyPath: \.currentPageIndicatorIcon,
-            values: [nil, .check, .starFill],
-            valueName: { $0?.rawValue ?? .showcaseNone },
-            modifiers: { $0.currentPageIndicatorIcon != nil ? [.currentPageIndicatorImage] : [] }
+            modifiers: { _ in [.isSeparatorHidden] }
         )
     }
 
     @ViewBuilder
     func statePropertiesView() -> some View {
-        // Interaction state
+        // Disabled step
         self.property(
-            title: .progressTrackerInteractionStateTitle,
-            description: .progressTrackerInteractionStateDescription,
-            keyPath: \.interactionState,
-            values: ProgressTrackerInteractionState.allCases,
-            modifiers: { _ in [.interactionState] }
-        )
-
-        // Disabled page
-        self.property(
-            title: .progressTrackerDisabledPageTitle,
-            description: .progressTrackerDisabledPageDescription,
-            keyPath: \.disabledPageIndex,
+            title: .progressTrackerDisabledStepTitle,
+            description: .progressTrackerDisabledStepDescription,
+            keyPath: \.disabledStep,
             values: [nil, 0, 2],
-            valueName: { $0.map { "\($0)" } ?? .showcaseNone },
-            modifiers: { $0.disabledPageIndex != nil ? [.disabledPage] : [] }
+            valueName: { $0.map { "\($0)" } ?? .showcaseNone }
         )
 
         // Enabled
@@ -204,13 +192,15 @@ private extension ProgressTrackerShowcaseView {
     func property<Value: Hashable>(
         title: String,
         description: String,
-        model: Model = .init(),
+        model: Model? = nil,
         keyPath: WritableKeyPath<Model, Value>,
         values: [Value]?,
         valueName: @escaping (Value) -> String = { String(describing: $0) },
         modifiers: @escaping (Model) -> [Code.Modifier] = { _ in [] }
     ) -> some View {
-        ComponentShowcasePropertyView(
+        let model = model ?? Model(orientation: self.orientation)
+
+        return ComponentShowcasePropertyView(
             title: title,
             description: description,
             value: model[keyPath: keyPath],

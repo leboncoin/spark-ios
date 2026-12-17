@@ -1,6 +1,6 @@
 # Progress Tracker
 
-The folder here contains only the **iOS ProgressTracker** for _SwiftUI_ and _UIKit_.
+The folder here contains only the **iOS ProgressTracker** for _SwiftUI_ (`SparkHProgressTracker`, `SparkVProgressTracker`) and the deprecated views (`ProgressTrackerView`, `ProgressTrackerUIControl`).
 
 ## Specifications
 

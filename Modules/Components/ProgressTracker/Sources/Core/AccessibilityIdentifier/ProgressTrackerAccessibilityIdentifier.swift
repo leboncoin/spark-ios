@@ -18,11 +18,20 @@ public enum ProgressTrackerAccessibilityIdentifier {
 
     public static let label = "\(Self.identifier)-label"
 
+    /// The identifier of a step (indicator and label)
+    /// of the ``SparkHProgressTracker`` and the ``SparkVProgressTracker``.
+    public static let step = "\(Self.identifier)-step"
+
     public static func indicator(forIndex index: Int) -> String {
         return "\(Self.indicator)-\(index)"
     }
 
     public static func label(forIndex index: Int) -> String {
         return "\(Self.label)-\(index)"
+    }
+
+    /// The identifier of the step at the index.
+    public static func step(forIndex index: Int) -> String {
+        return "\(Self.step)-\(index)"
     }
 }

@@ -9,51 +9,27 @@
 import Foundation
 @_spi(SI_SPI) import SparkComponentProgressTracker
 
-/// Build the code to implement a progress tracker from a model.
 enum ProgressTrackerShowcaseCode: ComponentShowcaseCodeBuilder {
 
     // MARK: - Modifier
 
     enum Modifier: ComponentShowcaseCodeModifier {
-        case interactionState
-        case useFullWidth
-        case completedIndicatorImage
-        case disabledPage
-        case contentType
-        case currentPageIndicatorImage
+        case intent
+        case variant
+        case indicatorSize
+        case isSeparatorHidden
         case isEnabled
 
         // MARK: - Methods
 
         func code(_ model: ProgressTrackerShowcaseModel) -> String {
             return switch self {
-            case .interactionState: ".interactionState(.\(model.interactionState))"
-            case .useFullWidth: ".useFullWidth(\(model.useFullWidth))"
-            case .completedIndicatorImage: ".completedIndicatorImage(\(Self.image(model.completedIndicatorIcon)))"
-            case .disabledPage: ".disable(true, forIndex: \(model.disabledPageIndex ?? 0))"
-            case .contentType: Self.contentTypeCode(model)
-            case .currentPageIndicatorImage: ".currentPageIndicatorImage(\(Self.image(model.currentPageIndicatorIcon)), forIndex: \(model.currentPageIndex))"
+            case .intent: ".sparkProgressTrackerIntent(.\(model.intent))"
+            case .variant: ".sparkProgressTrackerVariant(.\(model.variant))"
+            case .indicatorSize: ".sparkProgressTrackerIndicatorSize(\(model.indicatorSize.code))"
+            case .isSeparatorHidden: ".sparkProgressTrackerIsSeparatorHidden(\(model.isSeparatorHidden))"
             case .isEnabled: ".disabled(\(!model.isEnabled.value))"
             }
-        }
-
-        private static func image(_ icon: Iconography?) -> String {
-            icon.map { "Image(\"\($0.rawValue)\")" } ?? "nil"
-        }
-
-        private static func contentTypeCode(_ model: ProgressTrackerShowcaseModel) -> String {
-            let indexes = 0..<model.numberOfPages
-            let lines: [String] = switch model.contentType {
-            case .page: [".showDefaultPageNumber(true)"]
-            case .none: [".showDefaultPageNumber(false)"]
-            case .text: indexes.map { index in
-                ".indicatorLabel(\"\(ProgressTrackerShowcaseModel.indicatorText(index))\", forIndex: \(index))"
-            }
-            case .icon: indexes.map { index in
-                ".indicatorImage(\(Self.image(ProgressTrackerShowcaseModel.indicatorIcon)), forIndex: \(index))"
-            }
-            }
-            return lines.joined(separator: "\n")
         }
     }
 
@@ -63,26 +39,66 @@ enum ProgressTrackerShowcaseCode: ComponentShowcaseCodeBuilder {
         _ model: ProgressTrackerShowcaseModel,
         modifiers: [Modifier] = []
     ) -> String {
-        let pages = if model.showLabel {
-            "labels: [\(model.labels.map { "\"\($0)\"" }.joined(separator: ", "))]"
-        } else {
-            "numberOfPages: \(model.numberOfPages)"
+        var code = switch model.orientation {
+        case .horizontal: "SparkHProgressTracker(selection: $selection) {\n"
+        case .vertical: "SparkVProgressTracker(selection: selection) {\n"
         }
 
-        var code = "ProgressTrackerView(\n"
-        code += "    theme: theme,\n"
-        code += "    intent: .\(model.intent),\n"
-        code += "    variant: .\(model.variant),\n"
-        code += "    size: .\(model.size),\n"
-        code += "    \(pages),\n"
-        code += "    orientation: .\(model.orientation),\n"
-        code += "    currentPageIndex: $currentPageIndex\n"
-        code += ")"
+        for index in 0..<model.numberOfSteps {
+            code += Self.itemCode(model, index: index)
+                .split(separator: "\n")
+                .map { "    " + $0 }
+                .joined(separator: "\n") + "\n"
+        }
+
+        code += "}"
+        code += "\n.sparkTheme(theme)"
 
         for modifier in modifiers {
             code += "\n" + modifier.code(model)
         }
 
         return code
+    }
+
+    // MARK: - Private Methods
+
+    private static func itemCode(_ model: ProgressTrackerShowcaseModel, index: Int) -> String {
+        let text = "\"\(ProgressTrackerShowcaseLabel.text(index: index))\""
+        let indicator = Self.indicatorCode(model.indicator, index: index).map { ", indicator: \($0)" } ?? ""
+        let customIndicator = "Image(systemName: \"star\")"
+        let customLabel = switch model.orientation {
+        case .horizontal:
+            "Text(\(text))\n        .italic()\n        .underline()"
+        case .vertical:
+            "SparkVStack(alignment: .leading, spacing: theme.layout.spacing.small) {\n        Text(\(text))\n            .bold()\n        Text(\"\(ProgressTrackerShowcaseLabel.description(index: index))\")\n            .font(.body)\n        Image(systemName: \"photo\")\n    }"
+        }
+        let disabled = model.disabledStep == index ? "\n.disabled(true)" : ""
+
+        let code = switch (model.indicator, model.label) {
+        case (.custom, .none):
+            "SparkProgressTrackerItem(tag: \(index)) {\n    \(customIndicator)\n} label: {\n    EmptyView()\n}"
+        case (.custom, .text):
+            "SparkProgressTrackerItem(tag: \(index), text: \(text)) {\n    \(customIndicator)\n}"
+        case (.custom, .custom):
+            "SparkProgressTrackerItem(tag: \(index)) {\n    \(customIndicator)\n} label: {\n    \(customLabel)\n}"
+        case (_, .none):
+            "SparkProgressTrackerItem(tag: \(index)\(indicator))"
+        case (_, .text):
+            "SparkProgressTrackerItem(tag: \(index)\(indicator), text: \(text))"
+        case (_, .custom):
+            "SparkProgressTrackerItem(tag: \(index)\(indicator)) {\n    \(customLabel)\n}"
+        }
+
+        return code + disabled
+    }
+
+    private static func indicatorCode(_ indicator: ProgressTrackerShowcaseIndicator, index: Int) -> String? {
+        return switch indicator {
+        case .automatic, .custom: nil
+        case .empty: ".empty"
+        case .icon: ".icon(Image(\"starFill\"))"
+        case .text: ".text(\"\(ProgressTrackerShowcaseIndicator.text(index: index))\")"
+        }
     }
 }

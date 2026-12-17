@@ -9,7 +9,6 @@
 import SwiftUI
 @_spi(SI_SPI) import SparkComponentProgressTracker
 
-/// The configuration of the playground progress tracker.
 struct ProgressTrackerShowcaseConfigurationView: View {
 
     // MARK: - Properties
@@ -28,7 +27,7 @@ struct ProgressTrackerShowcaseConfigurationView: View {
                 self.configurationItemsView()
             },
             otherSectionItemsView: {
-                self.pagesItemsView()
+                self.stepsItemsView()
             }
         )
     }
@@ -47,76 +46,70 @@ struct ProgressTrackerShowcaseConfigurationView: View {
             values: ProgressTrackerVariant.allCases,
             selectedValue: self.$model.variant
         )
-        EnumConfigurationItemView(
-            name: "size",
-            values: ProgressTrackerSize.allCases,
-            selectedValue: self.$model.size
-        )
-        EnumConfigurationItemView(
-            name: "orientation",
-            values: ProgressTrackerOrientation.allCases,
-            selectedValue: self.$model.orientation
-        )
 
-        if self.model.orientation == .horizontal {
-            ToggleConfigurationItemView(name: "use full width", isOn: self.$model.useFullWidth)
+        if self.model.orientation == .vertical {
+            EnumConfigurationItemView(
+                name: "indicator size",
+                values: ProgressTrackerShowcaseIndicatorSize.allCases,
+                selectedValue: self.$model.indicatorSize
+            )
         }
 
         EnumConfigurationItemView(
-            name: "interaction",
-            values: ProgressTrackerInteractionState.allCases,
-            selectedValue: self.$model.interactionState
+            name: "indicator",
+            values: ProgressTrackerShowcaseIndicator.allCases,
+            selectedValue: self.$model.indicator
         )
         EnumConfigurationItemView(
-            name: "content type",
-            values: ProgressTrackerContentType.allCases,
-            selectedValue: self.$model.contentType
+            name: "label",
+            values: ProgressTrackerShowcaseLabel.allCases,
+            selectedValue: self.$model.label
         )
-        ToggleConfigurationItemView(name: "show label", isOn: self.$model.showLabel)
-        OptionalEnumConfigurationItemView(
-            name: "completed indicator icon",
-            values: Iconography.allCases,
-            selectedValue: self.$model.completedIndicatorIcon
+        ToggleConfigurationItemView(
+            name: "is separator hidden",
+            isOn: self.$model.isSeparatorHidden
         )
-        OptionalEnumConfigurationItemView(
-            name: "current indicator icon",
-            values: Iconography.allCases,
-            selectedValue: self.$model.currentPageIndicatorIcon
-        )
+
+        if self.model.orientation == .horizontal {
+            ToggleConfigurationItemView(
+                name: "is upcoming step selectable",
+                isOn: self.$model.isUpcomingStepSelectable
+            )
+        }
     }
 
     @ViewBuilder
-    private func pagesItemsView() -> some View {
-        Section("Pages") {
+    private func stepsItemsView() -> some View {
+        Section("Steps") {
             StepperConfigurationItemView(
-                name: "no. of pages",
-                value: self.$model.numberOfPages,
-                bounds: 2...5
+                name: "no. of steps",
+                value: self.$model.numberOfSteps,
+                bounds: 2...6
             )
             StepperConfigurationItemView(
-                name: "current page",
-                value: self.$model.currentPageIndex,
-                bounds: 0...(self.model.numberOfPages - 1)
+                name: "current step",
+                value: self.$model.currentStep,
+                bounds: 0...(self.model.numberOfSteps - 1)
             )
             StepperConfigurationItemView(
-                name: "disabled page",
-                value: self.disabledPageIndex,
-                bounds: -1...(self.model.numberOfPages - 1)
+                name: "disabled step",
+                value: self.disabledStep,
+                bounds: -1...(self.model.numberOfSteps - 1)
             )
         }
     }
 
     // MARK: - Binding
 
-    /// The disabled page index, -1 when no page is disabled.
-    private var disabledPageIndex: Binding<Int> {
+    /// The disabled step index, -1 when no step is disabled.
+    private var disabledStep: Binding<Int> {
         Binding(
-            get: { self.model.disabledPageIndex ?? -1 },
-            set: { self.model.disabledPageIndex = $0 >= 0 ? $0 : nil }
+            get: { self.model.disabledStep ?? -1 },
+            set: { self.model.disabledStep = $0 >= 0 ? $0 : nil }
         )
     }
 }
 
 #Preview {
-    ProgressTrackerShowcaseConfigurationView(model: .init())
+    ProgressTrackerShowcaseConfigurationView(model: .init(orientation: .horizontal))
 }

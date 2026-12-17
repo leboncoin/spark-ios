@@ -497,6 +497,7 @@ let package = Package(
             name: "SparkComponentProgressTracker",
             dependencies: [
                 "SparkCommon",
+                "SparkResources",
                 "SparkTheming"
             ],
             path: "Modules/Components/ProgressTracker/Sources/Core"

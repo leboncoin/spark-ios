@@ -21,4 +21,10 @@ struct ProgressTrackerAccessibilityIdentifierTests {
     func labelIdentifier() {
         #expect(ProgressTrackerAccessibilityIdentifier.label(forIndex: 99) == "spark-progress-tracker-label-99")
     }
+
+    @Test("Step identifier")
+    func stepIdentifier() {
+        #expect(ProgressTrackerAccessibilityIdentifier.step == "spark-progress-tracker-step")
+        #expect(ProgressTrackerAccessibilityIdentifier.step(forIndex: 99) == "spark-progress-tracker-step-99")
+    }
 }

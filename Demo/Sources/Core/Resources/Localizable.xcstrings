@@ -6194,162 +6194,146 @@
         }
       }
     },
-    "progress_tracker_completed_indicator_icon_description" : {
+    "progress_tracker_current_step_description" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The image displayed in the indicators of the already visited pages."
+            "value" : "The previous steps are completed and the next ones are upcoming. On the horizontal progress tracker, only the current and the previous steps can be tapped."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "L'image affichée dans les indicateurs des pages déjà visitées."
+            "value" : "Les étapes précédentes sont terminées et les suivantes sont à venir. Sur le progress tracker horizontal, seules l'étape courante et les précédentes sont cliquables."
           }
         }
       }
     },
-    "progress_tracker_completed_indicator_icon_title" : {
+    "progress_tracker_current_step_title" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Completed indicator icon"
+            "value" : "Current step"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Icône des indicateurs complétés"
+            "value" : "Étape courante"
           }
         }
       }
     },
-    "progress_tracker_content_type_description" : {
+    "progress_tracker_disabled_step_description" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The content displayed inside each indicator: the page number, an icon, a short text or nothing."
+            "value" : "A step can be disabled with the disabled modifier on its item."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le contenu affiché dans chaque indicateur : le numéro de page, une icône, un texte court ou rien."
+            "value" : "Une étape peut être désactivée avec le modificateur disabled sur son item."
           }
         }
       }
     },
-    "progress_tracker_content_type_title" : {
+    "progress_tracker_disabled_step_title" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Indicator content"
+            "value" : "Disabled step"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Contenu des indicateurs"
+            "value" : "Étape désactivée"
           }
         }
       }
     },
-    "progress_tracker_current_indicator_icon_description" : {
+    "progress_tracker_horizontal_title" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The image displayed in the indicator of the current page."
+            "value" : "Progress Tracker Horizontal"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "L'image affichée dans l'indicateur de la page courante."
+            "value" : "Progress Tracker Horizontal"
           }
         }
       }
     },
-    "progress_tracker_current_indicator_icon_title" : {
+    "progress_tracker_indicator_content_description" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Current indicator icon"
+            "value" : "The indicator displays a content of the specification (automatic, empty, icon or text) or a custom view."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Icône de l'indicateur courant"
+            "value" : "L'indicateur affiche un contenu de la spécification (automatique, vide, icône ou texte) ou une vue personnalisée."
           }
         }
       }
     },
-    "progress_tracker_current_page_description" : {
+    "progress_tracker_indicator_content_title" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The index of the current page, bound to the progress tracker. The previous pages are displayed as completed."
+            "value" : "Indicator"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "L'index de la page courante, lié au progress tracker. Les pages précédentes sont affichées comme complétées."
+            "value" : "Indicateur"
           }
         }
       }
     },
-    "progress_tracker_current_page_title" : {
+    "progress_tracker_indicator_size_description" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Current page"
+            "value" : "The size of the indicators of the vertical progress tracker. The horizontal progress tracker is always large."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Page courante"
+            "value" : "La taille des indicateurs du progress tracker vertical. Le progress tracker horizontal est toujours en taille large."
           }
         }
       }
     },
-    "progress_tracker_disabled_page_description" : {
+    "progress_tracker_indicator_size_title" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A page can be disabled individually: its indicator is dimmed and it can't be selected."
+            "value" : "Indicator size"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Une page peut être désactivée individuellement : son indicateur est grisé et elle ne peut pas être sélectionnée."
-          }
-        }
-      }
-    },
-    "progress_tracker_disabled_page_title" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Disabled page"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Page désactivée"
+            "value" : "Taille de l'indicateur"
           }
         }
       }
@@ -6386,210 +6370,98 @@
         }
       }
     },
-    "progress_tracker_interaction_state_description" : {
+    "progress_tracker_is_separator_hidden_description" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Defines how the user can change the current page: not at all, page by page, by dragging, or freely."
+            "value" : "Hide the track displayed between the indicators."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Définit comment l'utilisateur peut changer la page courante : pas du tout, page par page, en glissant ou librement."
+            "value" : "Masque la piste affichée entre les indicateurs."
           }
         }
       }
     },
-    "progress_tracker_interaction_state_title" : {
+    "progress_tracker_is_separator_hidden_title" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Interaction"
+            "value" : "Separator hidden"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Interaction"
+            "value" : "Séparateur masqué"
           }
         }
       }
     },
-    "progress_tracker_number_of_pages_description" : {
+    "progress_tracker_label_description" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The number of indicators (pages) of the progress tracker."
+            "value" : "The label of each step can be a text, a custom view or nothing."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le nombre d'indicateurs (pages) du progress tracker."
+            "value" : "Le libellé de chaque étape peut être un texte, une vue personnalisée ou rien."
           }
         }
       }
     },
-    "progress_tracker_number_of_pages_title" : {
+    "progress_tracker_label_title" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Number of pages"
+            "value" : "Label"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nombre de pages"
+            "value" : "Libellé"
           }
         }
       }
     },
-    "progress_tracker_orientation_description" : {
+    "progress_tracker_number_of_steps_description" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The progress tracker can be displayed horizontally or vertically."
+            "value" : "The number of steps of the process. At least two steps and no more than six are recommended."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le progress tracker peut être affiché horizontalement ou verticalement."
+            "value" : "Le nombre d'étapes du processus. Au moins deux étapes et pas plus de six sont recommandées."
           }
         }
       }
     },
-    "progress_tracker_orientation_title" : {
+    "progress_tracker_number_of_steps_title" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Orientation"
+            "value" : "Number of steps"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Orientation"
-          }
-        }
-      }
-    },
-    "progress_tracker_show_label_description" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Displays a label for each page, below the indicator in horizontal orientation and next to it in vertical orientation."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Affiche un libellé pour chaque page, sous l'indicateur en orientation horizontale et à côté en orientation verticale."
-          }
-        }
-      }
-    },
-    "progress_tracker_show_label_title" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Labels"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Libellés"
-          }
-        }
-      }
-    },
-    "progress_tracker_size_description" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The size of the indicators."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La taille des indicateurs."
-          }
-        }
-      }
-    },
-    "progress_tracker_size_title" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Size"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Taille"
-          }
-        }
-      }
-    },
-    "progress_tracker_title" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Progress Tracker"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Progress Tracker"
-          }
-        }
-      }
-    },
-    "progress_tracker_use_full_width_description" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "In horizontal orientation, the progress tracker uses all the available width instead of the minimum required."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "En orientation horizontale, le progress tracker utilise toute la largeur disponible au lieu du minimum nécessaire."
-          }
-        }
-      }
-    },
-    "progress_tracker_use_full_width_title" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Full width"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pleine largeur"
+            "value" : "Nombre d'étapes"
           }
         }
       }
@@ -6622,6 +6494,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Variante"
+          }
+        }
+      }
+    },
+    "progress_tracker_vertical_title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Progress Tracker Vertical"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Progress Tracker Vertical"
           }
         }
       }
