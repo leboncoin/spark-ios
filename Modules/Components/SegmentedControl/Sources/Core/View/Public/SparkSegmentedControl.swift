@@ -204,8 +204,17 @@ public struct SparkSegmentedControl<SelectionValue, Content>: View where Selecti
 
     @State private var showAccessibilityList = false
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.accessibilityReduceMotion) private var isReduceMotionEnabled
 
-    @Namespace private var animation
+    @State private var itemFrames: [AnyHashable: CGRect] = [:]
+    @State private var dragLocation: CGPoint?
+    @State private var isDragStartedOnSelection: Bool?
+
+    private static var coordinateSpaceName: String { "spark-segmented-control" }
+
+    private var selectedTag: AnyHashable? {
+        self.flattedTags.first { $0.base as? SelectionValue == self.selection }
+    }
 
     // MARK: - Initialization
 
@@ -257,21 +266,14 @@ public struct SparkSegmentedControl<SelectionValue, Content>: View where Selecti
 
                         let isSelected = self.selection == tag.base as? SelectionValue
 
-                        ZStack {
-                            // Background indicator for selected item
-                            if isSelected {
-                                Rectangle()
-                                    .fill(self.theme.colors.selectedItemBackground)
-                                    .segmentedControlSelectedItemBorder()
-                                    .matchedGeometryEffect(id: "indicator", in: self.animation)
-                            }
-
-                            // Item button
-                            self.itemButton(
-                                tag: tag,
-                                isSelected: isSelected
-                            )
-                        }
+                        self.itemButton(
+                            tag: tag,
+                            isSelected: isSelected
+                        )
+                        .anchorPreference(
+                            key: SegmentedControlItemFramesPreferenceKey.self,
+                            value: .bounds
+                        ) { [tag: $0] }
                         .padding(.vertical, self.theme.layout.padding)
                         .id(tag)
 
@@ -304,6 +306,26 @@ public struct SparkSegmentedControl<SelectionValue, Content>: View where Selecti
                 }
             }
         }
+        .coordinateSpace(.named(Self.coordinateSpaceName))
+        // The anchors are resolved at render time, so the indicator always matches the laid out items.
+        .backgroundPreferenceValue(SegmentedControlItemFramesPreferenceKey.self) { anchors in
+            GeometryReader { proxy in
+                let frames = anchors.mapValues { proxy[$0] }
+
+                self.indicator(frames: frames)
+                    .onAppear {
+                        self.itemFrames = frames
+                    }
+                    .onChange(of: frames) { _, newValue in
+                        self.itemFrames = newValue
+                    }
+            }
+        }
+        .highPriorityGesture(
+            self.dragGesture(),
+            // On accessibility sizes, the buttons gestures (with the long press) are kept.
+            including: self.dynamicTypeSize.isAccessibilitySize ? .subviews : .all
+        )
         .segmentedControlBackground()
         .segmentedControlBorder()
         .segmentedControlFrame()
@@ -330,6 +352,87 @@ public struct SparkSegmentedControl<SelectionValue, Content>: View where Selecti
         .id("spark-segmented-control-\(self.rowLength)")
     }
 
+    // MARK: - Indicator
+
+    @ViewBuilder
+    private func indicator(frames: [AnyHashable: CGRect]) -> some View {
+        if let frame = self.indicatorFrame(frames: frames) {
+            Rectangle()
+                .fill(self.theme.colors.selectedItemBackground)
+                .segmentedControlSelectedItemBorder()
+                .frame(width: frame.width, height: frame.height)
+                .scaleEffect(self.theme.scaleEffect.indicator(isDragging: self.dragLocation != nil))
+                .offset(x: frame.minX, y: frame.minY)
+                // With Reduce Motion, the indicator doesn't slide: a new indicator fades in on the selected item.
+                .id(self.isReduceMotionEnabled ? self.selectedTag : nil)
+                .transition(.opacity)
+        }
+    }
+
+    private func indicatorFrame(frames: [AnyHashable: CGRect]) -> CGRect? {
+        SegmentedControlIndicator.frame(
+            selectedTag: self.selectedTag,
+            dragLocation: self.dragLocation,
+            rows: self.tags,
+            frames: frames
+        )
+    }
+
+    private func tag(at location: CGPoint) -> AnyHashable? {
+        SegmentedControlIndicator.tag(
+            at: location,
+            tags: self.flattedTags,
+            frames: self.itemFrames
+        )
+    }
+
+    // MARK: - Gesture
+
+    /// Like the native component:
+    /// - a press on the selected item lifts the indicator, which follows the finger,
+    /// - a press on another item highlights it,
+    /// - on release, the hovered item is selected and the indicator springs to it.
+    private func dragGesture() -> some Gesture {
+        DragGesture(minimumDistance: 0, coordinateSpace: .named(Self.coordinateSpaceName))
+            .onChanged { value in
+                if self.isDragStartedOnSelection == nil {
+                    self.isDragStartedOnSelection = !self.isReduceMotionEnabled &&
+                        self.tag(at: value.startLocation) == self.selectedTag
+                }
+
+                if self.isDragStartedOnSelection == true {
+                    withAnimation(self.dragLocation == nil ? self.theme.animation.selection : self.theme.animation.drag) {
+                        self.dragLocation = value.location
+                    }
+                } else {
+                    let hoveredTag = self.tag(at: value.location)
+                    let pressedTag = hoveredTag.flatMap { self.disabledTags.contains($0) ? nil : $0 }
+                    if self.pressedId != pressedTag {
+                        self.pressedId = pressedTag
+                    }
+                }
+            }
+            .onEnded { value in
+                let hoveredTag = self.tag(at: value.location)
+
+                self.pressedId = nil
+                self.isDragStartedOnSelection = nil
+                withAnimation(self.theme.animation.selection(isReduceMotionEnabled: self.isReduceMotionEnabled)) {
+                    self.dragLocation = nil
+
+                    if !self.showAccessibilityList,
+                       let hoveredTag,
+                       !self.disabledTags.contains(hoveredTag),
+                       let tagValue = hoveredTag.base as? SelectionValue,
+                       self.selection != tagValue {
+                        self.selection = tagValue
+                    }
+                }
+            }
+    }
+
+    // MARK: - Item
+
     private func itemButton(
         tag: AnyHashable,
         isSelected: Bool
@@ -337,7 +440,7 @@ public struct SparkSegmentedControl<SelectionValue, Content>: View where Selecti
         let index = self.flattedTags.firstIndex(of: tag) ?? -1
 
         return Button {
-            withOptionalAnimation(self.theme.animation.selection) {
+            withAnimation(self.theme.animation.selection(isReduceMotionEnabled: self.isReduceMotionEnabled)) {
                 if !self.showAccessibilityList,
                    let tagValue = tag.base as? SelectionValue,
                    self.selection != tagValue {
@@ -386,7 +489,7 @@ public struct SparkSegmentedControl<SelectionValue, Content>: View where Selecti
                     let isSelected = self.selection == tag.base as? SelectionValue
 
                     Button {
-                        withOptionalAnimation(self.theme.animation.selection) {
+                        withAnimation(self.theme.animation.selection(isReduceMotionEnabled: self.isReduceMotionEnabled)) {
                             if let tagValue = tag.base as? SelectionValue,
                                self.selection != tagValue {
                                 self.selection = tagValue

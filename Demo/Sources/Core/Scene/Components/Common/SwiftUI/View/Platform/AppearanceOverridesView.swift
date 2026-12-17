@@ -38,6 +38,9 @@ extension AppearanceOverridesView: UIViewControllerRepresentable {
 
     func makeUIViewController(context: Context) -> UIHostingController<AnyView> {
         let controller = UIHostingController(rootView: self.rootView())
+        // The content size can change after the first layout (e.g. a component collecting its items
+        // through preferences): the intrinsic content size is invalidated so SwiftUI measures it again.
+        controller.sizingOptions = .intrinsicContentSize
         controller.view.backgroundColor = .secondarySystemGroupedBackground
         self.updateTraits(controller)
         return controller

@@ -32,6 +32,7 @@ struct ComponentShowcasePropertyView<
     private let valueName: (Value) -> String
     private let componentView: (Value) -> ComponentView
     private let code: (Value) -> String
+    private let componentMaxWidth: CGFloat
 
     // MARK: - Initialization
 
@@ -43,6 +44,7 @@ struct ComponentShowcasePropertyView<
     ///   - valueName: The name of a value, displayed below the component.
     ///   - componentView: The component with the value.
     ///   - code: The code to implement the property with the value, displayed in the right panel.
+    ///   - componentMaxWidth: The maximum width of the component. Increase it for a wide configuration (ex: many items on one line).
     init(
         title: String,
         description: String? = nil,
@@ -50,7 +52,8 @@ struct ComponentShowcasePropertyView<
         values: @escaping (Value) -> [Value],
         valueName: @escaping (Value) -> String = { String(describing: $0) },
         @ViewBuilder componentView: @escaping (Value) -> ComponentView,
-        code: @escaping (Value) -> String
+        code: @escaping (Value) -> String,
+        componentMaxWidth: CGFloat = .showcaseScrollComponentMaxWidth
     ) {
         self.title = title
         self.description = description
@@ -59,6 +62,7 @@ struct ComponentShowcasePropertyView<
         self.valueName = valueName
         self.componentView = componentView
         self.code = code
+        self.componentMaxWidth = componentMaxWidth
     }
 
     // MARK: - View
@@ -96,7 +100,7 @@ struct ComponentShowcasePropertyView<
 
         return VStack(spacing: .small) {
             self.componentView(value)
-                .showcaseComponentMaxWidth()
+                .showcaseComponentMaxWidth(self.componentMaxWidth)
                 .padding(.all, .large)
                 .frame(minWidth: 100, minHeight: 100)
                 .background(Color.demoSecondaryGroupedBackground)

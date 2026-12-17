@@ -26,7 +26,7 @@ private struct SegmentedControlItemScaleViewModifier: ViewModifier {
                 isEnabled: self.isEnabled
             ))
             .optionalAnimation(
-                self.theme.animation.selection,
+                self.theme.animation.pressed,
                 value: self.isPressed
             )
     }

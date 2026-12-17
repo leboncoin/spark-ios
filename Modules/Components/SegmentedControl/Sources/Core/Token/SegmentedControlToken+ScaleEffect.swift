@@ -21,5 +21,10 @@ public extension SegmentedControlToken {
         public func item(isPressed: Bool, isEnabled: Bool) -> CGFloat {
             return isPressed && isEnabled ? 1.05 : 1.0
         }
+
+        /// The scale effect of the selected indicator. The indicator is scaled while it is dragged.
+        public func indicator(isDragging: Bool) -> CGFloat {
+            return isDragging ? 1.05 : 1.0
+        }
     }
 }

@@ -34,6 +34,11 @@ struct SegmentedControlTokenScaleEffectTests {
 
     // MARK: - Equatable Tests
 
+    @Test("Indicator should return expected scale effect", arguments: [(true, 1.05), (false, 1.0)])
+    func indicatorShouldReturnExpectedScaleEffect(isDragging: Bool, expected: CGFloat) {
+        #expect(SegmentedControlToken.ScaleEffect().indicator(isDragging: isDragging) == expected)
+    }
+
     @Test("Equatable should return true")
     func equatableShouldReturnTrue() {
         #expect(SegmentedControlToken.ScaleEffect() == SegmentedControlToken.ScaleEffect())

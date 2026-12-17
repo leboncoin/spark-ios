@@ -92,7 +92,7 @@ struct ComponentShowcaseView<
                 ) {
                     ComponentShowcaseAppearanceView {
                         self.componentView()
-                            .showcaseComponentMaxWidth()
+                            .showcaseComponentMaxWidth(.showcaseScrollComponentMaxWidth)
                     }
                 }
 

@@ -82,7 +82,8 @@ private extension SegmentedControlShowcaseView {
             model: Model(numberOfItems: 6),
             keyPath: \.rowLength,
             values: [0, 3, 4],
-            modifiers: { _ in [.rowLength] }
+            modifiers: { _ in [.rowLength] },
+            componentMaxWidth: 400
         )
     }
 
@@ -122,7 +123,8 @@ private extension SegmentedControlShowcaseView {
         keyPath: WritableKeyPath<Model, Value>,
         values: [Value]?,
         valueName: @escaping (Value) -> String = { String(describing: $0) },
-        modifiers: @escaping (Model) -> [Code.Modifier] = { _ in [] }
+        modifiers: @escaping (Model) -> [Code.Modifier] = { _ in [] },
+        componentMaxWidth: CGFloat = .showcaseScrollComponentMaxWidth
     ) -> some View {
         ComponentShowcasePropertyView(
             title: title,
@@ -136,7 +138,8 @@ private extension SegmentedControlShowcaseView {
             code: { value in
                 let model = model.with(keyPath, value)
                 return Code.code(model, modifiers: modifiers(model))
-            }
+            },
+            componentMaxWidth: componentMaxWidth
         )
     }
 

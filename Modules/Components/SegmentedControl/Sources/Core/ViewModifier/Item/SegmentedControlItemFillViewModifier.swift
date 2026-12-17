@@ -38,7 +38,7 @@ private struct SegmentedControlItemFillViewModifier: ViewModifier {
                         }
                     }
                     .optionalAnimation(
-                        self.isSelected ? nil : self.theme.animation.selection,
+                        self.isSelected ? nil : self.theme.animation.pressed,
                         value: colorToken.color
                     )
             )
