@@ -4958,23 +4958,110 @@
         }
       }
     },
-    "form_field_clear_button_icon_description" : {
+    "form_field_clear_button_case_description" : {
+      "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Adds a clear button at the top trailing of the form field, with this icon. If the icon is nil, no clear button is displayed."
+            "value" : "Description"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ajoute un bouton d'effacement en haut à droite du champ de formulaire, avec cette icône. Si l'icône est nil, aucun bouton n'est affiché."
+            "value" : "Description"
           }
         }
       }
     },
-    "form_field_clear_button_icon_title" : {
+    "form_field_clear_button_case_only" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seul"
+          }
+        }
+      }
+    },
+    "form_field_clear_button_case_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Title"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Titre"
+          }
+        }
+      }
+    },
+    "form_field_clear_button_case_title_and_description" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Title + Description"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Titre + Description"
+          }
+        }
+      }
+    },
+    "form_field_clear_button_case_without" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Without"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sans"
+          }
+        }
+      }
+    },
+    "form_field_clear_button_description" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adds a clear button at the top trailing of the form field. Only the action is set by the consumer."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajoute un bouton d'effacement en haut à droite du champ de formulaire. Seule l'action est définie par le consommateur."
+          }
+        }
+      }
+    },
+    "form_field_clear_button_title" : {
+      "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -4986,38 +5073,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bouton d'effacement"
-          }
-        }
-      }
-    },
-    "form_field_clear_button_title_description" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The title of the clear button. If nil, a default localized title is displayed (clear/effacer)."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Le titre du bouton d'effacement. Si nil, un titre localisé par défaut est affiché (clear/effacer)."
-          }
-        }
-      }
-    },
-    "form_field_clear_button_title_title" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Clear button title"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Titre du bouton d'effacement"
           }
         }
       }
@@ -5055,17 +5110,18 @@
       }
     },
     "form_field_counter_description" : {
+      "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Displays a counter (X/Y) in the secondary helper, with the text length and a limit. Only relevant for text inputs."
+            "value" : "Displays a SparkFormFieldCounter (X/Y) at the bottom trailing of the form field, with the text length and a limit. Only relevant for text inputs."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Affiche un compteur (X/Y) dans l'aide secondaire, avec la longueur du texte et une limite. Uniquement pertinent pour les saisies de texte."
+            "value" : "Affiche un SparkFormFieldCounter (X/Y) en bas à droite du champ de formulaire, avec la longueur du texte et une limite. Uniquement pertinent pour les saisies de texte."
           }
         }
       }
@@ -5086,82 +5142,53 @@
         }
       }
     },
-    "form_field_feedback_state_description" : {
+    "form_field_description_description" : {
+      "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The feedback state of the form field. The error state changes the colors of the helper and its icon."
+            "value" : "The description displayed between the title and the component. Optional."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "L'état de retour du champ de formulaire. L'état d'erreur change les couleurs de l'aide et de son icône."
+            "value" : "La description affichée entre le titre et le composant. Optionnelle."
           }
         }
       }
     },
-    "form_field_feedback_state_title" : {
+    "form_field_description_title" : {
+      "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Feedback state"
+            "value" : "Description"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "État de retour"
+            "value" : "Description"
           }
         }
       }
     },
     "form_field_helper_description" : {
+      "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The helper message displayed below the component. Optional."
+            "value" : "The helper message displayed below the component. Its icon depends on the state. Optional."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le message d'aide affiché sous le composant. Optionnel."
-          }
-        }
-      }
-    },
-    "form_field_helper_icon_description" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The icon displayed before the helper message. Optional."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "L'icône affichée avant le message d'aide. Optionnelle."
-          }
-        }
-      }
-    },
-    "form_field_helper_icon_title" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Helper icon"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Icône d'aide"
+            "value" : "Le message d'aide affiché sous le composant. Son icône dépend de l'état. Optionnel."
           }
         }
       }
@@ -5183,17 +5210,18 @@
       }
     },
     "form_field_is_required_description" : {
+      "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Adds an asterisk at the end of the title to indicate that the field is required."
+            "value" : "Adds a required marker at the end of the title (set with the .sparkFormFieldIsRequired modifier)."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ajoute un astérisque à la fin du titre pour indiquer que le champ est obligatoire."
+            "value" : "Ajoute un marqueur obligatoire à la fin du titre (défini avec le modifier .sparkFormFieldIsRequired)."
           }
         }
       }
@@ -5210,6 +5238,74 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Obligatoire"
+          }
+        }
+      }
+    },
+    "form_field_required_style_description" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The style of the required marker: an asterisk (*) or a text ((required)). Set with the .sparkFormFieldRequiredStyle modifier."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le style du marqueur obligatoire : un astérisque (*) ou un texte ((obligatoire)). Défini avec le modifier .sparkFormFieldRequiredStyle."
+          }
+        }
+      }
+    },
+    "form_field_required_style_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Required style"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Style obligatoire"
+          }
+        }
+      }
+    },
+    "form_field_state_description" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The state of the form field (default, success, alert, error). It changes the icon of the helper, and its color for the error. Set with the .sparkFormFieldState modifier."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L'état du champ de formulaire (default, success, alert, error). Il change l'icône de l'aide, et sa couleur pour l'erreur. Défini avec le modifier .sparkFormFieldState."
+          }
+        }
+      }
+    },
+    "form_field_state_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "State"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "État"
           }
         }
       }

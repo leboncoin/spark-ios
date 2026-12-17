@@ -16,24 +16,16 @@ final class FormFieldShowcaseModel: ComponentShowcaseModel {
     // MARK: - Properties
 
     var componentType: FormFieldComponentType = .textField
-    var feedbackState: FormFieldFeedbackState = .default
+    var state: FormFieldState = .default
     var title: String = "My Title"
+    var descriptionText: String = ""
     var isRequired: Bool = false
+    var requiredStyle: FormFieldRequiredStyle = .default
     var helper: String = "My Helper"
-    var helperIcon: Iconography?
-    var clearButtonIcon: Iconography?
-    var clearButtonTitle: String = ""
+    var isClearButton: Bool = false
     var isCounter: Bool = false
 
     let counterLimit: Int = 100
-
-    // MARK: - Accessibility Properties
-
-    var titleAccessibilityLabel: String = ""
-    var clearButtonAccessibilityLabel: String = ""
-    var helperAccessibilityLabel: String = ""
-    var secondaryHelperAccessibilityLabel: String = ""
-    var secondaryHelperAccessibilityValue: String = ""
 
     // MARK: - Initialization
 
@@ -44,12 +36,29 @@ final class FormFieldShowcaseModel: ComponentShowcaseModel {
     }
 
     convenience init(
-        clearButtonIcon: Iconography? = nil,
-        isCounter: Bool = false
+        title: String = "My Title",
+        descriptionText: String = "",
+        isRequired: Bool = false,
+        isClearButton: Bool = false
     ) {
         self.init()
-        self.clearButtonIcon = clearButtonIcon
-        self.isCounter = isCounter
+        self.title = title
+        self.descriptionText = descriptionText
+        self.isRequired = isRequired
+        self.isClearButton = isClearButton
+    }
+
+    // MARK: - Static Properties
+
+    /// A form field with all the contents (title, description, required, helper, counter and clear button).
+    static var full: FormFieldShowcaseModel {
+        let model = FormFieldShowcaseModel(
+            descriptionText: "My Description",
+            isRequired: true,
+            isClearButton: true
+        )
+        model.isCounter = true
+        return model
     }
 
     // MARK: - Methods
@@ -62,18 +71,13 @@ final class FormFieldShowcaseModel: ComponentShowcaseModel {
         }
 
         self.componentType = model.componentType
-        self.feedbackState = model.feedbackState
+        self.state = model.state
         self.title = model.title
+        self.descriptionText = model.descriptionText
         self.isRequired = model.isRequired
+        self.requiredStyle = model.requiredStyle
         self.helper = model.helper
-        self.helperIcon = model.helperIcon
-        self.clearButtonIcon = model.clearButtonIcon
-        self.clearButtonTitle = model.clearButtonTitle
+        self.isClearButton = model.isClearButton
         self.isCounter = model.isCounter
-        self.titleAccessibilityLabel = model.titleAccessibilityLabel
-        self.clearButtonAccessibilityLabel = model.clearButtonAccessibilityLabel
-        self.helperAccessibilityLabel = model.helperAccessibilityLabel
-        self.secondaryHelperAccessibilityLabel = model.secondaryHelperAccessibilityLabel
-        self.secondaryHelperAccessibilityValue = model.secondaryHelperAccessibilityValue
     }
 }

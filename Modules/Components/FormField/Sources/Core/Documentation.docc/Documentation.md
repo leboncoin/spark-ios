@@ -1,6 +1,6 @@
 # SparkComponentFormField
 
-The Spark FormField provide context to your form elements easily, unifying an a proper way to show a label, required marker, help & status messages or counter in any input/field components. 
+The Spark FormField provide context to your form elements easily, unifying an a proper way to show a label, required marker, description, help & status messages or counter in any input/field components. 
 
 ## Overview
 
@@ -8,19 +8,48 @@ The component is available on **UIKit** and **SwiftUI** and requires at least **
 
 ### Implementation
 
-- On SwiftUI, you need to use the ``FormFieldView`` View.
+- On SwiftUI, you need to use the ``SparkFormField`` View (``FormFieldView`` is deprecated).
+- On SwiftUI, the contents (title, description, helper, counter) are set either all with **Strings** or all with **custom views** (slots). It is not possible to mix Strings and slots in the same init.
+- On SwiftUI, the counter **must be** a ``SparkFormFieldCounter`` (other views are not supported).
+- On SwiftUI, the clear button is displayed by the form field when a `clearAction` is set on the init.
+
+### Configuration (SwiftUI)
+
+- ``sparkFormFieldState(_:)``: the ``FormFieldState`` (default, info, success, alert, error). It sets the helper color and icon.
+- ``sparkFormFieldIsRequired(_:)``: displays the required marker after the title.
+- ``sparkFormFieldRequiredStyle(_:)``: the ``FormFieldRequiredStyle`` of the marker, **\*** or **(required)**.
+- `disabled(_:)`: dims the texts of the form field.
 - On UIKit, you need to use the ``FormFieldUIView`` UIView.
 
 ### Rendering
 
-With a title and helper
+With a title and description
 ![Component rendering.](component.png)
+
+With a title and helper
+![Component rendering.](component_helper.png)
 
 With a counter (only for TextField & TextEditor/TextView) 
 ![Component rendering.](component_counter.png)
 
 With a clear button 
 ![Component rendering.](component_clear_button.png)
+
+With all the addons (title, required marker, description, clear button, helper and counter)
+![Component rendering.](component_full.png)
+
+### Token
+
+If you need to create a custom form field component, you can use the ``FormFieldToken`` struct, available from the theme with `theme.component.formField`, to access theme-based style values.
+
+The ``FormFieldToken`` provides:
+- **Colors** (``FormFieldToken/Colors``): title, required marker, description, clear button, helper and counter color tokens
+- **Typography** (``FormFieldToken/Typography``): title, required marker, description, clear button, helper and counter font tokens
+- **Opacity** (``FormFieldToken/Opacity``): opacity of the texts when the form field is disabled
+- **Layout** (``FormFieldToken/Layout``): spacing between the subviews
+- **Size constants** (``FormFieldToken/Size``): size of the helper image and the clear button icon
+
+> Tip: If you only need specific tokens, you can use the individual categories directly. For example, use `theme.component.formField.colors` if you only need color tokens.
 
 ## A11y
 
@@ -29,6 +58,7 @@ With a clear button
 The reading order is as follows:
 - Title
 - Clear Button
+- Description (SwiftUI only)
 - Content
 - Helper
 - Secondary Helper
@@ -58,7 +88,9 @@ You can update accessibility Label and Value:
     - ``FormFieldUIView/helperLabel``
     - ``FormFieldUIView/secondaryHelperLabel``
 
-- SwiftUI: 
+- SwiftUI (``SparkFormField``): use the slot inits and set the accessibility directly on your views.
+
+- SwiftUI (deprecated ``FormFieldView``):
     - Title: ``FormFieldView/titleAccessibilityLabel(_:)``
     - Clear Button: ``FormFieldView/clearButtonAccessibilityLabel(_:)``
     - Helper: ``FormFieldView/helperAccessibilityLabel(_:)``

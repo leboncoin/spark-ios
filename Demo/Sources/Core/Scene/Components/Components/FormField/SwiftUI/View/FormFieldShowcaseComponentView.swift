@@ -17,8 +17,6 @@ struct FormFieldShowcaseComponentView: View {
     let model: FormFieldShowcaseModel
     private let theme = DemoThemes.shared.mainTheme.value
 
-    @State private var isAlertPresented = false
-
     @State private var checkboxSelectedIDs: [Int] = []
     @State private var radioButtonSelectedID: Int?
     @State private var stepperValue: Int = 50
@@ -28,58 +26,162 @@ struct FormFieldShowcaseComponentView: View {
 
     var body: some View {
         self.formField()
+            .sparkFormFieldState(self.model.state)
+            .sparkFormFieldIsRequired(self.model.isRequired)
+            .sparkFormFieldRequiredStyle(self.model.requiredStyle)
             .sparkTheme(self.theme)
             .disabled(!self.model.isEnabled.value)
-            .alertAction(.displayTapFrom("FormField"), showAlert: self.$isAlertPresented)
     }
 
     // MARK: - Form Field
 
-    private func formField() -> FormFieldView<some View> {
-        var formField = FormFieldView(
-            theme: self.theme,
-            feedbackState: self.model.feedbackState,
-            title: self.model.title.nilIfEmpty,
-            helper: self.model.helper.nilIfEmpty,
-            helperImage: self.model.helperIcon.map { Image(icon: $0) },
-            isRequired: self.model.isRequired,
-            component: {
-                self.component()
-            }
-        )
+    /// The form field never mixes Strings and slots, and has no optional String:
+    /// the init depends on the displayed contents.
+    @ViewBuilder
+    private func formField() -> some View {
+        let title = self.model.title.nilIfEmpty
+        let description = self.model.descriptionText.nilIfEmpty
+        let helper = self.model.helper.nilIfEmpty
+        let counter = self.counter()
+        let clearAction = self.clearActionIfNeeded()
 
-        // Clear button
-        if let icon = self.model.clearButtonIcon {
-            formField = formField.clearButton(
-                title: self.model.clearButtonTitle.nilIfEmpty,
-                icon: Image(icon: icon),
-                action: { self.isAlertPresented = true }
+        switch (title, description, helper, counter) {
+        case (let title?, let description?, let helper?, let counter?):
+            SparkFormField(
+                title: title,
+                description: description,
+                helper: helper,
+                counter: counter,
+                clearAction: clearAction,
+                content: { self.component() }
+            )
+        case (let title?, let description?, let helper?, nil):
+            SparkFormField(
+                title: title,
+                description: description,
+                helper: helper,
+                clearAction: clearAction,
+                content: { self.component() }
+            )
+        case (let title?, let description?, nil, let counter?):
+            SparkFormField(
+                title: title,
+                description: description,
+                counter: counter,
+                clearAction: clearAction,
+                content: { self.component() }
+            )
+        case (let title?, let description?, nil, nil):
+            SparkFormField(
+                title: title,
+                description: description,
+                clearAction: clearAction,
+                content: { self.component() }
+            )
+        case (let title?, nil, let helper?, let counter?):
+            SparkFormField(
+                title: title,
+                helper: helper,
+                counter: counter,
+                clearAction: clearAction,
+                content: { self.component() }
+            )
+        case (let title?, nil, let helper?, nil):
+            SparkFormField(
+                title: title,
+                helper: helper,
+                clearAction: clearAction,
+                content: { self.component() }
+            )
+        case (let title?, nil, nil, let counter?):
+            SparkFormField(
+                title: title,
+                counter: counter,
+                clearAction: clearAction,
+                content: { self.component() }
+            )
+        case (let title?, nil, nil, nil):
+            SparkFormField(
+                title: title,
+                clearAction: clearAction,
+                content: { self.component() }
+            )
+        case (nil, let description?, let helper?, let counter?):
+            SparkFormField(
+                description: description,
+                helper: helper,
+                counter: counter,
+                clearAction: clearAction,
+                content: { self.component() }
+            )
+        case (nil, let description?, let helper?, nil):
+            SparkFormField(
+                description: description,
+                helper: helper,
+                clearAction: clearAction,
+                content: { self.component() }
+            )
+        case (nil, let description?, nil, let counter?):
+            SparkFormField(
+                description: description,
+                counter: counter,
+                clearAction: clearAction,
+                content: { self.component() }
+            )
+        case (nil, let description?, nil, nil):
+            SparkFormField(
+                description: description,
+                clearAction: clearAction,
+                content: { self.component() }
+            )
+        case (nil, nil, let helper?, let counter?):
+            SparkFormField(
+                helper: helper,
+                counter: counter,
+                clearAction: clearAction,
+                content: { self.component() }
+            )
+        case (nil, nil, let helper?, nil):
+            SparkFormField(
+                helper: helper,
+                clearAction: clearAction,
+                content: { self.component() }
+            )
+        case (nil, nil, nil, let counter?):
+            SparkFormField(
+                counter: counter,
+                clearAction: clearAction,
+                content: { self.component() }
+            )
+        case (nil, nil, nil, nil):
+            SparkFormField(
+                clearAction: clearAction,
+                content: { self.component() }
             )
         }
+    }
 
-        // Counter
-        if self.model.isCounter, self.model.componentType.isSecondaryHelper {
-            formField = formField.counter(on: self.text, limit: self.model.counterLimit)
-        }
-
-        // Accessibility
-        if let label = self.model.titleAccessibilityLabel.nilIfEmpty {
-            formField = formField.titleAccessibilityLabel(label)
-        }
-        if let label = self.model.clearButtonAccessibilityLabel.nilIfEmpty {
-            formField = formField.clearButtonAccessibilityLabel(label)
-        }
-        if let label = self.model.helperAccessibilityLabel.nilIfEmpty {
-            formField = formField.helperAccessibilityLabel(label)
-        }
-        if let label = self.model.secondaryHelperAccessibilityLabel.nilIfEmpty {
-            formField = formField.secondaryHelperAccessibilityLabel(label)
-        }
-        if let value = self.model.secondaryHelperAccessibilityValue.nilIfEmpty {
-            formField = formField.secondaryHelperAccessibilityValue(value)
+    private func counter() -> SparkFormFieldCounter? {
+        guard self.model.isCounter, self.model.componentType.isSecondaryHelper else {
+            return nil
         }
 
-        return formField
+        return SparkFormFieldCounter(value: self.text.count, limit: self.model.counterLimit)
+    }
+
+    private func clearActionIfNeeded() -> (@MainActor () -> Void)? {
+        guard self.model.isClearButton else {
+            return nil
+        }
+
+        return { self.clearAction() }
+    }
+
+    private func clearAction() {
+        self.checkboxSelectedIDs = []
+        self.radioButtonSelectedID = nil
+        self.stepperValue = 50
+        self.text = ""
     }
 
     // MARK: - Component

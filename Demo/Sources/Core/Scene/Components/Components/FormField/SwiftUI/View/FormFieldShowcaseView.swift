@@ -37,6 +37,9 @@ struct FormFieldShowcaseView: View {
             },
             propertiesView: {
                 self.propertiesView()
+            },
+            accessibilitySizesComponentView: {
+                FormFieldShowcaseComponentView(model: .full)
             }
         )
     }
@@ -49,6 +52,7 @@ private extension FormFieldShowcaseView {
     @ViewBuilder
     func propertiesView() -> some View {
         self.contentPropertiesView()
+        self.requiredPropertiesView()
         self.stylePropertiesView()
         self.clearButtonPropertiesView()
         self.counterPropertiesView()
@@ -75,13 +79,13 @@ private extension FormFieldShowcaseView {
             valueName: { $0.isEmpty ? .showcaseNone : $0 }
         )
 
-        // Is required
+        // Description
         self.property(
-            title: .formFieldIsRequiredTitle,
-            description: .formFieldIsRequiredDescription,
-            keyPath: \.isRequired,
-            values: [false, true],
-            valueName: Self.boolName
+            title: .formFieldDescriptionTitle,
+            description: .formFieldDescriptionDescription,
+            keyPath: \.descriptionText,
+            values: ["", "My Description"],
+            valueName: { $0.isEmpty ? .showcaseNone : $0 }
         )
 
         // Helper
@@ -92,49 +96,57 @@ private extension FormFieldShowcaseView {
             values: nil,
             valueName: { $0.isEmpty ? .showcaseNone : $0 }
         )
+    }
 
-        // Helper icon
+    @ViewBuilder
+    func requiredPropertiesView() -> some View {
+        // Is required
         self.property(
-            title: .formFieldHelperIconTitle,
-            description: .formFieldHelperIconDescription,
-            keyPath: \.helperIcon,
-            values: [nil, .infoOutline],
-            valueName: { $0?.rawValue ?? .showcaseNone }
+            title: .formFieldIsRequiredTitle,
+            description: .formFieldIsRequiredDescription,
+            keyPath: \.isRequired,
+            values: [false, true],
+            valueName: Self.boolName,
+            modifiers: { $0.isRequired ? [.isRequired] : [] }
+        )
+
+        // Required style
+        self.property(
+            title: .formFieldRequiredStyleTitle,
+            description: .formFieldRequiredStyleDescription,
+            model: Model(isRequired: true),
+            keyPath: \.requiredStyle,
+            values: FormFieldRequiredStyle.allCases,
+            modifiers: { _ in [.isRequired, .requiredStyle] }
         )
     }
 
     @ViewBuilder
     func stylePropertiesView() -> some View {
-        // Feedback state
+        // State
         self.property(
-            title: .formFieldFeedbackStateTitle,
-            description: .formFieldFeedbackStateDescription,
-            keyPath: \.feedbackState,
-            values: FormFieldFeedbackState.allCases
+            title: .formFieldStateTitle,
+            description: .formFieldStateDescription,
+            keyPath: \.state,
+            values: FormFieldState.allCases,
+            modifiers: { $0.state != .default ? [.state] : [] }
         )
     }
 
-    @ViewBuilder
     func clearButtonPropertiesView() -> some View {
-        // Clear button icon
-        self.property(
-            title: .formFieldClearButtonIconTitle,
-            description: .formFieldClearButtonIconDescription,
-            keyPath: \.clearButtonIcon,
-            values: [nil, .circleCrossOutline],
-            valueName: { $0?.rawValue ?? .showcaseNone },
-            modifiers: { $0.clearButtonIcon != nil ? [.clearButton] : [] }
-        )
-
-        // Clear button title
-        self.property(
-            title: .formFieldClearButtonTitleTitle,
-            description: .formFieldClearButtonTitleDescription,
-            model: Model(clearButtonIcon: .circleCrossOutline),
-            keyPath: \.clearButtonTitle,
-            values: ["", "Reset"],
-            valueName: { $0.isEmpty ? .showcaseNone : $0 },
-            modifiers: { _ in [.clearButton] }
+        // Clear button
+        ComponentShowcasePropertyView(
+            title: .formFieldClearButtonTitle,
+            description: .formFieldClearButtonDescription,
+            value: ClearButtonCase.none,
+            values: { _ in ClearButtonCase.allCases },
+            valueName: { $0.name },
+            componentView: { value in
+                FormFieldShowcaseComponentView(model: value.model)
+            },
+            code: { value in
+                Code.code(value.model, modifiers: [])
+            }
         )
     }
 
@@ -146,8 +158,7 @@ private extension FormFieldShowcaseView {
             description: .formFieldCounterDescription,
             keyPath: \.isCounter,
             values: [false, true],
-            valueName: Self.boolName,
-            modifiers: { $0.isCounter ? [.counter] : [] }
+            valueName: Self.boolName
         )
     }
 
@@ -198,5 +209,37 @@ private extension FormFieldShowcaseView {
 
     static func boolName(_ value: Bool) -> String {
         value ? .yes : .no
+    }
+}
+
+// MARK: - Clear Button Case
+
+private enum ClearButtonCase: CaseIterable, Hashable {
+    case none
+    case title
+    case titleAndDescription
+    case description
+    case only
+
+    // MARK: - Properties
+
+    var name: String {
+        return switch self {
+        case .none: .formFieldClearButtonCaseWithout
+        case .title: .formFieldClearButtonCaseTitle
+        case .titleAndDescription: .formFieldClearButtonCaseTitleAndDescription
+        case .description: .formFieldClearButtonCaseDescription
+        case .only: .formFieldClearButtonCaseOnly
+        }
+    }
+
+    var model: FormFieldShowcaseModel {
+        return switch self {
+        case .none: .init(isClearButton: false)
+        case .title: .init(isClearButton: true)
+        case .titleAndDescription: .init(descriptionText: "My Description", isClearButton: true)
+        case .description: .init(title: "", descriptionText: "My Description", isClearButton: true)
+        case .only: .init(title: "", isClearButton: true)
+        }
     }
 }

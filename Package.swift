@@ -391,6 +391,7 @@ let package = Package(
             dependencies: [
                 "SparkCommon",
                 "SparkComponentTextInput",
+                "SparkResources",
                 "SparkTheming"
             ],
             path: "Modules/Components/FormField/Sources/Core"
